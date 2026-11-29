@@ -60,6 +60,12 @@
         :class="{ 'buyer-notify-item--unread': !n.read_at }"
         @click="openNotification(n)"
       >
+        <img
+          v-if="notificationImageUrl(n)"
+          :src="notificationImageUrl(n) || undefined"
+          alt=""
+          class="buyer-notify-item__image"
+        />
         <div class="buyer-notify-item__head">
           <span class="buyer-notify-item__icon" aria-hidden="true">
             <Icon icon="solar:bell-bing-broken" />
@@ -112,6 +118,7 @@ import { Icon } from '@iconify/vue'
 import { notificationsApi } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import { adminWebPath, bizWebPath } from '@/config/cross-app-links'
+import { notificationImageUrl, notificationLink } from '@/composables/useBuyerNotifications'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
 import BuyerSectionHeader from '@/components/buyer/experience/BuyerSectionHeader.vue'
 
@@ -246,6 +253,11 @@ async function openNotification(n: { id: number; read_at?: string | null; data?:
       // ignore
     }
   }
+  const target = notificationLink(n)
+  if (target && target !== '/offer/' && JSON.stringify(target) !== JSON.stringify({ name: 'account.notifications' })) {
+    void router.push(target as never)
+    return
+  }
   const data = n.data ?? {}
   const flashSlug = data.flash_sale_slug ?? data.slug
   if (flashSlug) {
@@ -298,6 +310,15 @@ onMounted(async () => {
 <style scoped>
 .buyer-notify-item {
   cursor: pointer;
+}
+
+.buyer-notify-item__image {
+  width: 100%;
+  height: 9rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--buyer-chip-bg);
 }
 
 .buyer-notify-item--unread {

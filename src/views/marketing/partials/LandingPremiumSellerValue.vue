@@ -49,7 +49,6 @@ const { t } = useI18n()
 
 const valueItems = [
   { key: 'payouts', icon: 'solar:wallet-money-bold', titleKey: 'landing.sellerValue.payoutsTitle', descKey: 'landing.sellerValue.payoutsDesc' },
-  { key: 'deni', icon: 'solar:notebook-bold', titleKey: 'landing.sellerValue.deniTitle', descKey: 'landing.sellerValue.deniDesc' },
   { key: 'whatsapp', icon: 'solar:chat-round-dots-bold', titleKey: 'landing.sellerValue.whatsappTitle', descKey: 'landing.sellerValue.whatsappDesc' },
   { key: 'lowdata', icon: 'solar:smartphone-2-bold', titleKey: 'landing.sellerValue.lowDataTitle', descKey: 'landing.sellerValue.lowDataDesc' },
   { key: 'crm', icon: 'solar:document-text-bold', titleKey: 'landing.sellerValue.crmTitle', descKey: 'landing.sellerValue.crmDesc' },

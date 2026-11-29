@@ -50,13 +50,21 @@
                   :class="{ 'buyer-notify-overlay__item--unread': !n.read_at }"
                   @click="onOpen(n)"
                 >
-                  <span class="buyer-notify-overlay__icon" aria-hidden="true">
-                    <Icon icon="solar:bell-bold" />
-                  </span>
-                  <span class="buyer-notify-overlay__content">
-                    <span class="buyer-notify-overlay__title">{{ n.title || 'Notification' }}</span>
-                    <span v-if="n.message" class="buyer-notify-overlay__message">{{ n.message }}</span>
-                    <span class="buyer-notify-overlay__time">{{ formatRelativeDate(n.created_at) }}</span>
+                  <img
+                    v-if="notificationImageUrl(n)"
+                    :src="notificationImageUrl(n) || undefined"
+                    alt=""
+                    class="buyer-notify-overlay__image"
+                  />
+                  <span class="buyer-notify-overlay__row">
+                    <span class="buyer-notify-overlay__icon" aria-hidden="true">
+                      <Icon icon="solar:bell-bold" />
+                    </span>
+                    <span class="buyer-notify-overlay__content">
+                      <span class="buyer-notify-overlay__title">{{ n.title || 'Notification' }}</span>
+                      <span v-if="n.message" class="buyer-notify-overlay__message">{{ n.message }}</span>
+                      <span class="buyer-notify-overlay__time">{{ formatRelativeDate(n.created_at) }}</span>
+                    </span>
                   </span>
                 </RouterLink>
               </li>
@@ -79,7 +87,7 @@ import { onMounted, onUnmounted, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { useAuthStore } from '@/stores/auth'
-import { notificationLink, useBuyerNotifications } from '@/composables/useBuyerNotifications'
+import { notificationImageUrl, notificationLink, useBuyerNotifications } from '@/composables/useBuyerNotifications'
 
 const modelValue = defineModel<boolean>({ default: false })
 const auth = useAuthStore()

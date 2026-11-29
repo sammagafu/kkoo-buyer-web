@@ -43,7 +43,11 @@ export function canonicalizePublicAssetUrl(raw: string): string {
 
 export function resolveAssetUrl(url: string | null | undefined): string | null {
   if (!url || typeof url !== 'string' || !url.trim()) return null
-  const u = canonicalizePublicAssetUrl(url)
+  let u = canonicalizePublicAssetUrl(url)
+  while (u.startsWith('./')) u = u.slice(2)
+  if (!u.startsWith('/') && !u.startsWith('http://') && !u.startsWith('https://') && u.startsWith('media/')) {
+    u = `/${u}`
+  }
   if (u.startsWith('http://') || u.startsWith('https://')) return u
   const path = u.startsWith('/') ? u : `/${u}`
   return `${mediaBaseUrl}${path}`

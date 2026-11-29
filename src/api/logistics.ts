@@ -18,9 +18,29 @@ export const logisticsPublicApi = {
   listAreas() {
     return client.get('/logistics/areas/')
   },
-  /** Surge pricing: returns base_fee, surge_multiplier (1.0–2.5), total_fee. Use total_fee as delivery_fee when creating order/job. */
-  deliveryQuote(params: { delivery_area_id?: number; base_fee?: number }) {
-    return client.get<{ base_fee?: number; surge_multiplier?: number; total_fee?: number; demand?: number; available_riders?: number }>('/logistics/delivery-quote/', { params })
+  /** Internal EV fleet quote: standard_fee, express_fee (TZS 3000 under 5 km), total_fee. */
+  deliveryQuote(params: {
+    delivery_area_id?: number
+    base_fee?: number
+    lat?: number
+    lng?: number
+    pickup_lat?: number
+    pickup_lng?: number
+  }) {
+    return client.get<{
+      base_fee?: number
+      surge_multiplier?: number
+      total_fee?: number
+      demand?: number
+      available_riders?: number
+      serviceable?: boolean
+      fleet?: string
+      standard_fee?: number
+      express_fee?: number
+      express_eligible?: boolean
+      express_max_km?: number
+      distance_km?: number
+    }>('/logistics/delivery-quote/', { params })
   },
   searchPlaces(q: string, params?: { lat?: number; lng?: number; limit?: number }) {
     return client.get<Array<{ formatted: string; latitude?: number; longitude?: number; id?: number; source?: string }>>(
@@ -56,10 +76,42 @@ export const mapPlacesApi = {
 
 /** Buyer (auth). API.md: order tracking, review assignment. */
 export const logisticsBuyerApi = {
-  getTracking(order_id: number) {
-    return client.get<{ status?: string; rider?: unknown; gps_track_link?: string; delivery_address?: unknown }>(
-      `/logistics/orders/${order_id}/tracking/`
-    )
+  getTracking(order_id: number | string) {
+    return client.get<{
+      status?: string
+      rider?: unknown
+      gps_track_link?: string
+      delivery_address?: unknown
+      pickup_lat?: number
+      pickup_lng?: number
+      pickup_address?: string
+      dropoff_lat?: number
+      dropoff_lng?: number
+      dropoff_address?: string
+      maps_url?: string
+      google_maps_url?: string
+    }>(`/logistics/orders/${order_id}/tracking/`)
+  },
+  requestDelivery(
+    order_id: number | string,
+    data?: {
+      notes?: string
+      convert_to_delivery?: boolean
+      share_with_riders?: boolean
+      delivery_lat?: number
+      delivery_lng?: number
+      delivery_location_text?: string
+    },
+  ) {
+    return client.post<{
+      message?: string
+      fulfillment_type?: string
+      maps_url?: string
+      google_maps_url?: string
+      pickup?: { address?: string; name?: string; lat?: number; lng?: number }
+      ride?: unknown
+      error?: string
+    }>(`/logistics/orders/${order_id}/request-delivery/`, data ?? {})
   },
   reviewAssignment(assignmentId: number, data: { rating: number; comment?: string }) {
     return client.post(`/logistics/assignments/${assignmentId}/review/`, data)

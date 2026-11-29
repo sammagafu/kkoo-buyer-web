@@ -33,9 +33,6 @@ export function resolveRoute(name?: string | null): { surface: string; vertical:
   if (n === 'buyer.checkout') return { surface: 'checkout', vertical: 'retail' }
   if (n === 'buyer.eats') return { surface: 'store', vertical: 'food' }
   if (n === 'buyer.grocery') return { surface: 'store', vertical: 'retail' }
-  if (n === 'buyer.pharmacy' || n.startsWith('buyer.pharmacy.')) {
-    return { surface: 'pharmacy', vertical: 'retail' }
-  }
   if (n === 'buyer.product') return { surface: 'product', vertical: 'retail' }
   if (n.startsWith('buyer.order')) return { surface: 'orders', vertical: 'retail' }
   if (n === 'auth.sign-in' || n === 'auth.sign-up') {

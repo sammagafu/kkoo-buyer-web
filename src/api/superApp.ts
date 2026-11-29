@@ -82,10 +82,14 @@ export interface HotelListItem {
   business_latitude?: number
   business_longitude?: number
   opening_hours?: string
+  prep_time_minutes?: number
   menu_slug?: string
   average_rating?: number
   distance_meters?: number
   open_now?: boolean
+  cover_image?: string
+  image_url?: string
+  logo_url?: string
 }
 
 /** Hotel menu response (API returns hotel + categories; same structure as restaurant menu). */
@@ -97,6 +101,7 @@ export interface HotelMenuResponse {
     business_address?: string
     contact_phone?: string
     opening_hours?: string
+    prep_time_minutes?: number
     menu_slug?: string
   }
   categories?: MenuCategory[]
@@ -210,6 +215,7 @@ export const superAppApi = {
         description?: string
         max_guests?: number
         price_per_night?: number
+        photos?: Array<{ url?: string; is_primary?: boolean; caption?: string }>
       }>
     }>(`/super-app/hotels/${encodeURIComponent(String(storeSlugOrId))}/room-types/`)
   },

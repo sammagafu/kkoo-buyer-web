@@ -109,7 +109,7 @@
       </section>
 
       <section v-if="related.length" class="buyer-surface">
-        <BuyerSectionHeader :title="t('buyerXp.product.alsoLike')" />
+        <BuyerSectionHeader :title="relatedTitle" />
         <BuyerProductGridSection :products="related" @add="addRelated" />
       </section>
     </template>
@@ -160,11 +160,18 @@ type SkuRow = {
 const product = ref<Product | null>(null)
 const reviews = ref<ReviewRow[]>([])
 const related = ref<GridProduct[]>([])
+const relatedSource = ref('')
 const loading = ref(false)
 const error = ref('')
 const quantity = ref(1)
 const selectedSkuId = ref<number | null>(null)
 const sharing = ref(false)
+
+const relatedTitle = computed(() =>
+  relatedSource.value === 'also_bought'
+    ? t('buyerXp.product.frequentlyBought')
+    : t('buyerXp.product.alsoLike'),
+)
 
 const productId = computed(() => product.value?.id ?? null)
 
@@ -258,8 +265,10 @@ async function loadRelated(p: Product) {
       slug: p.slug,
       limit: 8,
     })
+    relatedSource.value = String((data as { source?: string })?.source ?? '')
     related.value = ((data as { results?: GridProduct[] })?.results ?? []).filter((x) => x.id !== p.id)
   } catch {
+    relatedSource.value = ''
     related.value = []
   }
 }

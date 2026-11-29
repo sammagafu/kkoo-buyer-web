@@ -28,6 +28,16 @@ export function formatApiError(
   }
   if (!data) {
     const msg = String(err.message || fallback)
+    const lowerMsg = msg.toLowerCase()
+    if (
+      lowerMsg.includes('network error') ||
+      lowerMsg.includes('timeout') ||
+      lowerMsg.includes('failed to fetch') ||
+      lowerMsg.includes('err_network') ||
+      lowerMsg.includes('offline')
+    ) {
+      return 'Check your internet connection and try again.'
+    }
     if (msg.toLowerCase().includes('promotion') && msg.toLowerCase().includes('not found')) return "This promotion doesn't exist or was deleted."
     if (msg.trim().startsWith('{') && msg.includes('error') && msg.includes('not found')) return "This promotion doesn't exist or was deleted."
     return msg || fallback

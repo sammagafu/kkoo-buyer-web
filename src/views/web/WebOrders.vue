@@ -111,12 +111,13 @@ type OrderRow = Record<string, unknown>
 
 const { t } = useI18n()
 const search = ref('')
-const statusFilter = ref('')
+const statusFilter = ref('active')
 const items = ref<OrderRow[]>([])
 const loading = ref(false)
 const error = ref('')
 
 const statusOptions = computed(() => [
+  { value: 'active', text: t('buyerXp.orders.active') },
   { value: '', text: t('buyerXp.orders.allStatuses') },
   { value: 'pending', text: t('buyerXp.orders.pending') },
   { value: 'confirmed', text: t('buyerXp.orders.confirmed') },
@@ -207,7 +208,10 @@ function orderLink(order: OrderRow): RouteLocationRaw {
 
 const displayItems = computed(() => {
   let list = items.value
-  if (statusFilter.value) {
+  if (statusFilter.value === 'active') {
+    const done = new Set(['delivered', 'completed', 'cancelled', 'refunded'])
+    list = list.filter((o) => !done.has(String(o.status ?? '').toLowerCase()))
+  } else if (statusFilter.value) {
     list = list.filter((o) => String(o.status ?? '').toLowerCase() === statusFilter.value.toLowerCase())
   }
   const q = search.value.toLowerCase().trim()

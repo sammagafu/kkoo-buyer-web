@@ -1,6 +1,7 @@
 import { ref } from 'vue'
 import { notificationsApi } from '@/api/notifications'
 import { campaignCtaRoute } from '@/composables/useBuyerCampaigns'
+import { resolveAssetUrl } from '@/utils/assetUrl'
 
 export type BuyerNotification = {
   id: number
@@ -26,12 +27,23 @@ function formatRelativeDate(iso?: string) {
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
 }
 
+export function notificationImageUrl(n: BuyerNotification): string | null {
+  const data = n.data ?? {}
+  const raw = data.image_url ?? data.image
+  if (typeof raw !== 'string' || !raw.trim()) return null
+  return resolveAssetUrl(raw.trim())
+}
+
 export function notificationLink(n: BuyerNotification) {
   const data = n.data ?? {}
   const ctaRoute = data.cta_route
   if (typeof ctaRoute === 'string' && ctaRoute.trim()) {
     const mapped = campaignCtaRoute({ cta_route: ctaRoute } as import('@/api/campaigns').BuyerCampaign)
     if (mapped) return mapped
+  }
+  const offerCode = data.offer_code
+  if (typeof offerCode === 'string' && offerCode.trim()) {
+    return `/offer/${offerCode.trim()}`
   }
   const rawId = data.order_id
   const id = typeof rawId === 'string' || typeof rawId === 'number' ? rawId : undefined

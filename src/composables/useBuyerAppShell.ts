@@ -10,7 +10,6 @@ const HOME_ROUTES = new Set([
   'buyer.market',
   'buyer.eats',
   'buyer.grocery',
-  'buyer.pharmacy',
   'buyer.ride',
   'buyer.parcel',
   'buyer.booking',

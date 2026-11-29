@@ -18,6 +18,13 @@
 
     <ul v-if="menuItems.length" class="booking-rooms-list">
       <li v-for="item in menuItems" :key="`${item.id}-${item.title}`" class="booking-room-row">
+        <div
+          class="booking-room-row__media"
+          :style="roomCoverStyle(item)"
+          aria-hidden="true"
+        >
+          <Icon v-if="!roomCover(item)" icon="solar:bed-bold" />
+        </div>
         <div class="booking-room-row__copy">
           <h3 class="booking-room-row__title">{{ item.title || 'Room' }}</h3>
           <p class="booking-room-row__desc">{{ item.description || t('buyerXp.booking.hospitality') }}</p>
@@ -70,8 +77,15 @@ import { Icon } from '@iconify/vue'
 import type { RestaurantMenuItem } from '@/api/superApp'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
 import SeatCountPicker from '@/components/buyer/SeatCountPicker.vue'
+import { resolveAssetUrl } from '@/utils/assetUrl'
 
-type MenuItem = RestaurantMenuItem & { description?: string; max_guests?: number }
+type MenuItem = RestaurantMenuItem & {
+  description?: string
+  max_guests?: number
+  cover_image?: string
+  image_url?: string
+  photos?: Array<{ url?: string; is_primary?: boolean }>
+}
 
 const paxByItem = reactive<Record<string, number>>({})
 
@@ -135,5 +149,25 @@ function compareAt(item: MenuItem) {
 function formatPrice(val?: number | null) {
   if (val == null) return '—'
   return new Intl.NumberFormat('en-TZ', { style: 'currency', currency: 'TZS', maximumFractionDigits: 0 }).format(val)
+}
+
+function roomCover(item: MenuItem): string | null {
+  const photos = item.photos
+  if (Array.isArray(photos) && photos.length) {
+    const primary = photos.find((p) => p?.is_primary) ?? photos[0]
+    const url = resolveAssetUrl(primary?.url)
+    if (url) return url
+  }
+  return resolveAssetUrl(item.cover_image ?? item.image_url) ?? null
+}
+
+function roomCoverStyle(item: MenuItem) {
+  const url = roomCover(item)
+  if (!url) return undefined
+  return {
+    backgroundImage: `url(${url})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+  }
 }
 </script>

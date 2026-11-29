@@ -45,7 +45,6 @@ export const PUBLIC_BUYER_BROWSE_PATH_PREFIXES = [
   '/search',
   '/eats',
   '/grocery',
-  '/pharmacy',
   '/services',
   '/nearby',
   '/send',

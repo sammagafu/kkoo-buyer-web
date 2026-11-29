@@ -40,6 +40,18 @@
                 </span>
               </div>
               <p v-if="storeBio" class="microsite-bio mb-0">{{ storeBio }}</p>
+              <div class="microsite-header__cta-row">
+                <a v-if="allMenuItems.length" href="#store-menu" class="microsite-order-cta">
+                  {{ catalogCta }}
+                </a>
+                <a
+                  v-if="store.contact_phone"
+                  :href="`tel:${store.contact_phone}`"
+                  class="microsite-order-cta microsite-order-cta--ghost"
+                >
+                  Call
+                </a>
+              </div>
             </div>
           </div>
           <button
@@ -56,30 +68,27 @@
       </header>
 
       <div class="container py-3">
-        <!-- Contact & social -->
-        <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-          <a v-if="store.contact_phone" :href="`tel:${store.contact_phone}`" class="btn btn-outline-secondary">
+        <nav v-if="hasContactLinks" class="microsite-contact" aria-label="Store contact">
+          <a v-if="store.contact_phone" :href="`tel:${store.contact_phone}`" class="microsite-contact__pill">
             {{ store.contact_phone }}
           </a>
-          <a v-if="store.contact_email" :href="`mailto:${store.contact_email}`" class="btn btn-outline-secondary">
+          <a v-if="store.contact_email" :href="`mailto:${store.contact_email}`" class="microsite-contact__pill">
             Email
           </a>
-          <a v-if="storeAddress" :href="addressMapLink" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary">
-            Address
+          <a v-if="storeAddress" :href="addressMapLink" target="_blank" rel="noopener noreferrer" class="microsite-contact__pill">
+            {{ storeAddress }}
           </a>
-          <template v-if="socialLinks.length">
-            <a
-              v-for="s in socialLinks"
-              :key="s.name"
-              :href="s.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline-secondary"
-            >
-              {{ s.name }}
-            </a>
-          </template>
-        </div>
+          <a
+            v-for="s in socialLinks"
+            :key="s.name"
+            :href="s.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="microsite-contact__pill"
+          >
+            {{ s.name }}
+          </a>
+        </nav>
 
         <!-- Promo codes & referral -->
         <section v-if="promocodes.length || referralCode" class="microsite-offers mb-4">
@@ -114,13 +123,13 @@
         </section>
 
         <!-- Menu / products with category filters (restaurant & grocery) -->
-        <section v-if="allMenuItems.length" class="menu-section mb-5">
+        <section v-if="allMenuItems.length" id="store-menu" class="menu-section mb-5">
           <div class="menu-section-header mb-4">
-            <p class="menu-breadcrumb mb-1">{{ store.business_name || 'Store' }} · curated picks</p>
+            <p class="menu-breadcrumb mb-1">{{ storefrontTypeLabel }} · {{ store.business_name || 'Store' }}</p>
             <h2 class="menu-section-title mb-2">
-              Shop the <span class="menu-section-title-accent">{{ store.business_name || 'collection' }}</span>
+              {{ catalogTitle }}
             </h2>
-            <p v-if="storeBio" class="menu-section-desc small mb-0">{{ storeBio }}</p>
+            <p class="menu-section-desc small mb-0">{{ catalogSubtitle }}</p>
           </div>
 
           <!-- Search, filters, layout -->
@@ -275,36 +284,17 @@
               :price-label="item.price != null ? formatPrice(item.price) : undefined"
               :image-url="item.cover_image ? resolveLogo(item.cover_image) : null"
               :product-id="item.id"
-              :category-label="itemRequiresRx(item) ? 'Rx' : undefined"
               @open="openProductDetail(item)"
             />
           </div>
         </section>
 
         <section v-if="allMenuItems.length" class="checkout-explainer mb-5">
-          <div class="commerce-model mb-4">
-            <div class="checkout-explainer__header">
-              <p class="checkout-explainer__eyebrow mb-2">Sell everywhere</p>
-              <h2 class="checkout-explainer__title mb-2">One business. More ways to be found.</h2>
-              <p class="checkout-explainer__copy mb-0">
-                This is the seller's storefront. The same catalog can also show up in {{ discoveryChannelName }} — one
-                KkooApp checkout with 24-hour money-back on every order.
-              </p>
-            </div>
-            <div class="checkout-explainer__grid">
-              <article v-for="surface in salesSurfaceCards" :key="surface.title" class="checkout-explainer__card">
-                <span class="checkout-explainer__index">{{ surface.kicker }}</span>
-                <h3>{{ surface.title }}</h3>
-                <p>{{ surface.copy }}</p>
-              </article>
-            </div>
-          </div>
           <div class="checkout-explainer__header">
-            <p class="checkout-explainer__eyebrow mb-2">How ordering works</p>
-            <h2 class="checkout-explainer__title mb-2">From browse to delivery.</h2>
+            <p class="checkout-explainer__eyebrow mb-2">How to order</p>
+            <h2 class="checkout-explainer__title mb-2">Pick, pay, and follow along.</h2>
             <p class="checkout-explainer__copy mb-0">
-              Customers explore here first. When they're ready, they checkout through KkooApp — covered by a 24-hour
-              money-back guarantee.
+              Add what you want here. Pay on KkooApp — money back within 24 hours if the order is wrong or never arrives.
             </p>
           </div>
           <div class="checkout-explainer__grid">
@@ -316,13 +306,13 @@
           </div>
         </section>
 
-        <!-- CTA -->
         <div class="microsite-checkout-bar">
           <div class="microsite-checkout-bar__copy">
-            <p class="microsite-checkout-bar__title mb-0">Ready to order?</p>
+            <p class="microsite-checkout-bar__title mb-0">
+              {{ cartItemCount > 0 ? `${cartItemCount} in your bag` : 'Ready when you are' }}
+            </p>
             <p class="microsite-checkout-bar__hint mb-0">
-              Checkout on KkooApp — 24-hour money-back if something’s wrong.
-              Guests can add items now; sign in at checkout.
+              Checkout on KkooApp. Guests can add items now and sign in to pay.
             </p>
           </div>
           <RouterLink :to="{ name: 'buyer.checkout' }" class="btn btn-primary btn-lg microsite-checkout-bar__cta">
@@ -381,7 +371,6 @@
               <div class="microsite-detail-body">
                 <h2 id="microsite-detail-title" class="microsite-detail-title">
                   {{ selectedProduct.title || 'Item' }}
-                  <span v-if="itemRequiresRx(selectedProduct)" class="microsite-detail-rx">Prescription required</span>
                 </h2>
                 <p v-if="selectedProduct.categoryName" class="microsite-detail-category text-muted small mb-2">{{ selectedProduct.categoryName }}</p>
                 <div v-if="itemRating(selectedProduct)" class="microsite-detail-rating mb-2">
@@ -510,18 +499,26 @@ const storefrontTypeLabel = computed(() => {
   const type = payload.value?.store_type
   if (type === 'restaurant') return 'Restaurant'
   if (type === 'grocery') return 'Store'
-  if (type === 'pharmacy') return 'Pharmacy'
   if (type === 'hotel') return 'Hotel'
-  return 'Seller'
+  return 'Store'
 })
-const discoveryChannelName = computed(() => {
+const catalogTitle = computed(() => {
   const type = payload.value?.store_type
-  if (type === 'restaurant') return 'KKOO Eats'
-  if (type === 'grocery') return 'the KKOO marketplace'
-  if (type === 'pharmacy') return 'KKOO Pharmacy'
-  if (type === 'hotel') return 'KKOO Stay'
-  return 'the KKOO commerce network'
+  if (type === 'restaurant') return 'Menu'
+  if (type === 'hotel') return 'Stay with us'
+  return 'Shop'
 })
+const catalogSubtitle = computed(() => {
+  const name = (store.value.business_name as string | undefined)?.trim() || 'this store'
+  const type = payload.value?.store_type
+  if (type === 'restaurant') return `Dishes from ${name}`
+  if (type === 'hotel') return `Rooms and extras from ${name}`
+  return `From ${name}`
+})
+const catalogCta = computed(() => (payload.value?.store_type === 'restaurant' ? 'View menu' : 'Shop now'))
+const hasContactLinks = computed(() =>
+  Boolean(store.value.contact_phone || store.value.contact_email || storeAddress.value || socialLinks.value.length),
+)
 /** Flatten restaurant categories into items with categoryId/categoryName, or use products for grocery/marketplace. */
 const allMenuItems = computed((): MenuItem[] => {
   const type = payload.value?.store_type
@@ -665,10 +662,6 @@ const searchFilteredItems = computed(() => {
   return applySort(items)
 })
 
-function itemRequiresRx(item: StorePublicProduct): boolean {
-  return (item as { requires_prescription?: boolean }).requires_prescription === true
-}
-
 function itemRating(item: StorePublicProduct): number {
   const r = (item as { rating?: number }).rating
   if (typeof r === 'number' && !Number.isNaN(r)) return Math.min(5, Math.max(0, Math.round(r)))
@@ -791,99 +784,18 @@ async function copyText(text: string): Promise<void> {
 }
 
 
-const salesSurfaceCards = computed(() => {
-  const type = payload.value?.store_type
-  if (type === 'restaurant') {
-    return [
-      {
-        kicker: 'Microsite',
-        title: 'Your restaurant storefront',
-        copy: 'A branded page with your full menu — share the link on social, WhatsApp, or anywhere you talk to customers.',
-      },
-      {
-        kicker: 'Eats',
-        title: 'Same menu on KKOO Eats',
-        copy: 'Dishes can also show up in the Eats app, where hungry customers are already browsing.',
-      },
-      {
-        kicker: 'Checkout',
-        title: 'One flow for every order',
-        copy: 'Microsite or Eats — customers checkout through KKOO with the same payment and delivery rails.',
-      },
-    ]
-  }
-
-  if (type === 'pharmacy') {
-    return [
-      {
-        kicker: 'Microsite',
-        title: 'Your pharmacy storefront',
-        copy: 'A branded page for your catalog and Rx-ready products — share one link with patients and walk-in customers.',
-      },
-      {
-        kicker: 'Pharmacy',
-        title: 'Also listed on KKOO Pharmacy',
-        copy: 'The same products can appear where shoppers search for medicines and health essentials.',
-      },
-      {
-        kicker: 'Checkout',
-        title: 'One checkout behind it all',
-        copy: 'Whether they start here or in the app, every order runs through one KKOO cart, payment, and delivery flow.',
-      },
-    ]
-  }
-
-  if (type === 'hotel') {
-    return [
-      {
-        kicker: 'Microsite',
-        title: 'Your stay storefront',
-        copy: 'Show rooms, services, and add-ons on a branded page you can share before guests book.',
-      },
-      {
-        kicker: 'Stay',
-        title: 'Also discoverable on KKOO Stay',
-        copy: 'The same property can appear where travellers browse and compare stays on KKOO.',
-      },
-      {
-        kicker: 'Checkout',
-        title: 'One checkout behind it all',
-        copy: 'Guests complete booking and payment through KKOO — same trust layer, same support if plans change.',
-      },
-    ]
-  }
-
-  return [
-    {
-      kicker: 'Microsite',
-      title: 'Your branded storefront',
-      copy: 'A shareable page with your catalog and logo — link it anywhere you talk to customers.',
-    },
-    {
-      kicker: 'Commerce',
-      title: 'Listed where shoppers already browse',
-      copy: 'The same products can appear in KKOO marketplace discovery, so buyers find you without hunting for a link.',
-    },
-    {
-      kicker: 'Checkout',
-      title: 'One checkout behind it all',
-      copy: 'Whether they land here or in the app, shoppers use one cart, one payment flow, and one delivery experience.',
-    },
-  ]
-})
-
 const checkoutExplainer = [
   {
-    title: 'Browse here',
-    copy: 'Explore the menu or catalog, filter what you need, and add items before you checkout.',
+    title: 'Choose what you want',
+    copy: 'Browse the menu, tap a dish or product, and add it to your bag.',
   },
   {
-    title: 'Checkout on KkooApp',
-    copy: 'Confirm your cart, address, and payment — claim a full refund within 24 hours if the order is wrong or never arrives.',
+    title: 'Pay on KkooApp',
+    copy: 'Confirm address and payment. If the order is wrong or never arrives, you can claim a refund within 24 hours.',
   },
   {
-    title: 'Track your order',
-    copy: 'Follow live updates and delivery in the KkooApp app or web until your order arrives.',
+    title: 'Follow it live',
+    copy: 'Track kitchen, rider, and delivery updates in the KkooApp app or on the web.',
   },
 ]
 
@@ -935,9 +847,10 @@ onMounted(load)
 .business-microsite {
   min-height: 100vh;
   color: var(--microsite-text, #1F1B24);
-  /* Light: soft purple-tinted surface; dark overridden below */
-  background: var(--microsite-bg, #F9F7FC);
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--microsite-primary, #5C308F) 10%, var(--microsite-bg, #F9F7FC)) 0%, var(--microsite-bg, #F9F7FC) 22%, color-mix(in srgb, var(--microsite-primary, #5C308F) 6%, var(--microsite-bg, #F9F7FC)) 100%);
+  background: var(--microsite-bg, #F8F2EC);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--microsite-primary, #5C308F) 16%, transparent), transparent 58%),
+    linear-gradient(180deg, #F8F2EC 0%, var(--microsite-bg, #F8F2EC) 100%);
 }
 .business-microsite.microsite--dark {
   background: var(--microsite-bg);
@@ -945,12 +858,13 @@ onMounted(load)
 }
 .microsite-header {
   position: relative;
-  border-bottom: 1px solid color-mix(in srgb, var(--microsite-primary, #5C308F) 12%, var(--microsite-border));
+  border-bottom: none;
   background:
     linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--microsite-primary, #5C308F) 10%, var(--microsite-surface, #fff)) 0%,
-      color-mix(in srgb, var(--microsite-surface, #fff) 92%, var(--microsite-bg)) 100%
+      165deg,
+      color-mix(in srgb, var(--microsite-primary, #5C308F) 88%, #1A0F28) 0%,
+      color-mix(in srgb, var(--microsite-primary, #5C308F) 62%, #3B1A5A) 55%,
+      color-mix(in srgb, var(--microsite-accent, #F7A829) 35%, #5C308F) 100%
     );
   overflow: hidden;
 }
@@ -969,7 +883,7 @@ onMounted(load)
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.35rem 0 1.5rem;
+  padding: 1.75rem 0 2rem;
 }
 .microsite-header__brand {
   display: flex;
@@ -1001,7 +915,7 @@ onMounted(load)
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--microsite-primary, #5C308F);
+  color: color-mix(in srgb, var(--microsite-accent, #F7A829) 85%, #fff);
 }
 .microsite-header__title-row {
   display: flex;
@@ -1018,27 +932,91 @@ onMounted(load)
 }
 .microsite-header__title {
   margin: 0;
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
-  color: var(--microsite-text, #1F1B24);
+  color: #fff;
 }
 .microsite-bio {
   max-width: 42rem;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.55;
-  color: var(--microsite-text-muted, #6B7280);
+  color: rgba(255, 255, 255, 0.82);
+}
+.microsite-header__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .microsite-header__cta-row {
+    justify-content: flex-start;
+  }
+}
+.microsite-order-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  background: var(--microsite-accent, #F7A829);
+  color: #1A1200;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--microsite-accent, #F7A829) 35%, transparent);
+}
+.microsite-order-cta:hover {
+  filter: brightness(1.05);
+  color: #1A1200;
+}
+.microsite-order-cta--ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+}
+.microsite-order-cta--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.microsite-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+}
+.microsite-contact__pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--microsite-surface, #fff);
+  border: 1px solid var(--microsite-border);
+  color: var(--microsite-text, #1F1B24);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.microsite-contact__pill:hover {
+  border-color: var(--microsite-primary, #5C308F);
+  color: var(--microsite-primary, #5C308F);
 }
 .store-logo-slot {
   flex-shrink: 0;
-  padding: 0.35rem;
-  border-radius: 1.2rem;
-  background: color-mix(in srgb, var(--microsite-surface, #fff) 88%, var(--microsite-primary, #5C308F) 12%);
-  border: 1px solid color-mix(in srgb, var(--microsite-primary, #5C308F) 14%, transparent);
-  box-shadow:
-    0 14px 34px color-mix(in srgb, var(--microsite-primary, #5C308F) 14%, transparent),
-    inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent);
+  padding: 0.28rem;
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
 }
 .store-logo {
   width: 92px;
@@ -1074,9 +1052,10 @@ onMounted(load)
 .business-microsite.microsite--dark .microsite-header {
   background:
     linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--microsite-primary, #5C308F) 22%, var(--microsite-surface)) 0%,
-      color-mix(in srgb, var(--microsite-bg) 94%, var(--microsite-primary, #5C308F) 6%) 100%
+      165deg,
+      #14091f 0%,
+      color-mix(in srgb, var(--microsite-primary, #5C308F) 55%, #0C0712) 60%,
+      #1A1228 100%
     );
 }
 .business-microsite.microsite--dark .store-logo-slot {
@@ -1161,20 +1140,20 @@ onMounted(load)
   width: 2.65rem;
   height: 2.65rem;
   padding: 0;
-  border: 1px solid color-mix(in srgb, var(--microsite-primary, #5C308F) 16%, var(--microsite-border));
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--microsite-surface, #fff) 90%, var(--microsite-primary, #5C308F) 10%);
-  color: var(--microsite-text-muted);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--microsite-primary, #5C308F) 10%, transparent);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
   transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
 }
 .microsite-theme-toggle:hover {
-  color: var(--microsite-primary, #5C308F);
-  background: color-mix(in srgb, var(--microsite-primary, #5C308F) 14%, var(--microsite-surface));
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
   transform: translateY(-1px);
 }
 .microsite-theme-icon {
@@ -1691,20 +1670,6 @@ onMounted(load)
 .menu-card:hover .menu-card-image {
   transform: scale(1.08);
 }
-.menu-card-rx-badge {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  z-index: 2;
-  padding: 0.25rem 0.55rem;
-  border-radius: 0.5rem;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #fff;
-  background: #c62828;
-  box-shadow: 0 8px 20px rgba(198, 40, 40, 0.35);
-}
 .menu-card-category {
   position: absolute;
   top: 0.75rem;
@@ -1994,19 +1959,6 @@ onMounted(load)
   margin: 0 0 0.25rem 0;
   color: var(--microsite-text, #1F1B24);
   line-height: 1.3;
-}
-.microsite-detail-rx {
-  display: inline-block;
-  margin-left: 0.5rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 0.45rem;
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  vertical-align: middle;
-  color: #fff;
-  background: #c62828;
 }
 .microsite-detail-category {
   margin: 0 0 0.5rem 0;
@@ -2324,9 +2276,15 @@ onMounted(load)
 }
 .business-microsite.microsite--dark .menu-section-title-accent,
 .business-microsite.microsite--dark .promo-chip-code,
-.business-microsite.microsite--dark .referral-chip-code,
-.business-microsite.microsite--dark .microsite-header__kicker {
+.business-microsite.microsite--dark .referral-chip-code {
   color: var(--microsite-primary-soft, var(--microsite-primary));
+}
+.business-microsite.microsite--dark .microsite-header__kicker {
+  color: color-mix(in srgb, var(--microsite-accent, #F7A829) 80%, #fff);
+}
+.business-microsite.microsite--dark .microsite-header__title,
+.business-microsite.microsite--dark .microsite-bio {
+  color: #fff;
 }
 .business-microsite.microsite--dark .menu-card-image-placeholder,
 .business-microsite.microsite--dark .microsite-detail-image-placeholder {

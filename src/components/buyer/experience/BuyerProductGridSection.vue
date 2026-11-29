@@ -97,7 +97,7 @@ const props = withDefaults(
     emptyTitle?: string
     emptyMessage?: string
     emptyIcon?: string
-    emptyTone?: 'default' | 'grocery' | 'eats' | 'pharmacy' | 'search' | 'cart'
+    emptyTone?: 'default' | 'grocery' | 'eats' | 'search' | 'cart'
     emptySize?: 'default' | 'compact' | 'page'
     emptyEyebrow?: string
     showEmptyAction?: boolean

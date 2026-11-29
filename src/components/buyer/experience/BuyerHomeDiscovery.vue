@@ -103,20 +103,40 @@ const VERTICAL_META: Record<
 > = {
   grocery: { icon: 'solar:shop-2-bold', kindKey: 'buyerXp.nav.groceries' },
   eats: { icon: 'solar:chef-hat-bold', kindKey: 'buyerXp.nav.eats' },
-  pharmacy: { icon: 'solar:medical-kit-bold', kindKey: 'buyerXp.nav.pharmacy' },
   hotel: { icon: 'solar:buildings-2-bold', kindKey: 'hotels.directory.tagHotel' },
 }
 
 function storeVertical(store: Store): VenueVertical {
   const type = (store.seller_type || '').toLowerCase()
   if (type === 'restaurant') return 'eats'
-  if (type === 'pharmacy') return 'pharmacy'
   if (type === 'hotel') return 'hotel'
   return 'grocery'
 }
 
+function isMedicineStore(store: Store): boolean {
+  const type = (store.seller_type || '').toLowerCase()
+  if (type === 'pharmacy' || type === 'medicine' || type === 'clinic') return true
+  const hay = [
+    store.business_name,
+    (store as { store_slug?: string }).store_slug,
+    (store as { menu_slug?: string }).menu_slug,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+  return (
+    hay.includes('pharmacy') ||
+    hay.includes('medicine') ||
+    hay.includes('dawa') ||
+    hay.includes('pharmacie')
+  )
+}
+
 const nearbyStores = computed(() =>
-  (props.stores ?? []).slice(0, 8).map((store) => {
+  (props.stores ?? [])
+    .filter((store) => !isMedicineStore(store))
+    .slice(0, 8)
+    .map((store) => {
     const id = store.seller_id ?? store.user_id
     const vertical = storeVertical(store)
     const meta = VERTICAL_META[vertical]

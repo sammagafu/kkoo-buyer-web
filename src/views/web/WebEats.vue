@@ -59,7 +59,6 @@
         <template #action>
           <RouterLink :to="{ name: 'buyer.search' }" class="buyer-empty__cta">{{ t('buyerXp.nav.search') }}</RouterLink>
           <RouterLink :to="{ name: 'buyer.grocery' }" class="buyer-empty__cta buyer-empty__cta--secondary">{{ t('buyerXp.nav.groceries') }}</RouterLink>
-          <RouterLink :to="{ name: 'buyer.pharmacy' }" class="buyer-empty__cta buyer-empty__cta--secondary">{{ t('buyerXp.nav.pharmacy') }}</RouterLink>
         </template>
       </BuyerEmptyState>
       <BuyerVenueCard
@@ -143,8 +142,9 @@ import {
   type RestaurantMenuResponse,
 } from '@/api/superApp'
 import { useAddToCart } from '@/composables/useAddToCart'
+import { useInShopFulfillment } from '@/composables/useInShopFulfillment'
 import { buildCheckoutLink, buildRideLink } from '@/utils/fulfillmentLinks'
-import BuyerFulfillmentBar, { type FulfillmentModeId } from '@/components/buyer/BuyerFulfillmentBar.vue'
+import BuyerFulfillmentBar from '@/components/buyer/BuyerFulfillmentBar.vue'
 import BuyerTableBookingPanel from '@/components/buyer/BuyerTableBookingPanel.vue'
 import BuyerStoreProductCard from '@/components/buyer/BuyerStoreProductCard.vue'
 import BuyerSearchBar from '@/components/buyer/experience/BuyerSearchBar.vue'
@@ -168,7 +168,7 @@ const loadingMenu = ref(false)
 const restaurantError = ref('')
 const menuError = ref('')
 const searchTerm = ref('')
-const fulfillmentMode = ref<FulfillmentModeId>('pickup')
+const { fulfillmentMode } = useInShopFulfillment()
 const hasCartItems = ref(false)
 
 const fulfillmentModes = computed(() => [
@@ -338,13 +338,6 @@ async function addToCart(item: RestaurantMenuItem, quantity = 1) {
   }, quantity)
   if (!ok) return
   hasCartItems.value = true
-  if (fulfillmentMode.value === 'delivery') {
-    addMessage.value = t('buyerXp.eats.addedDelivery')
-  } else if (fulfillmentMode.value === 'dine_in') {
-    addMessage.value = t('buyerXp.eats.addedDineIn')
-  } else {
-    addMessage.value = t('buyerXp.eats.addedPickup')
-  }
 }
 
 onMounted(() => {

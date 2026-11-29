@@ -11,6 +11,16 @@
           <p v-if="venueAddress" class="buyer-page-head__meta">{{ venueAddress }}</p>
         </div>
       </div>
+      <div class="buyer-btn-row buyer-page-head__actions">
+        <RouterLink v-if="shopForMeLink" :to="shopForMeLink" class="buyer-venue__chip">
+          <Icon icon="solar:bag-heart-bold" aria-hidden="true" />
+          {{ t('buyerXp.common.sendMe') }}
+        </RouterLink>
+        <RouterLink :to="rideLink" class="buyer-venue__chip">
+          <Icon icon="solar:map-arrow-right-bold" aria-hidden="true" />
+          {{ t('buyerXp.common.ride') }}
+        </RouterLink>
+      </div>
     </header>
 
     <BuyerFulfillmentBar
@@ -59,7 +69,7 @@
         columns="four"
         :empty-title="t('buyerXp.venue.emptyTitle')"
         :empty-message="t('buyerXp.venue.emptyMessage')"
-        :empty-tone="vertical === 'grocery' ? 'grocery' : vertical === 'eats' ? 'eats' : vertical === 'pharmacy' ? 'pharmacy' : 'default'"
+        :empty-tone="vertical === 'grocery' ? 'grocery' : vertical === 'eats' ? 'eats' : 'default'"
         empty-size="page"
         :empty-eyebrow="t('buyerXp.venue.emptyEyebrow')"
         empty-icon="solar:box-minimalistic-bold"
@@ -125,9 +135,9 @@ import {
   type RestaurantMenuResponse,
   type HotelMenuResponse,
 } from '@/api/superApp'
-import { catalogPublicApi } from '@/api/catalog'
 import { formatApiError } from '@/utils/formatApiError'
 import { useAddToCart } from '@/composables/useAddToCart'
+import { useInShopFulfillment } from '@/composables/useInShopFulfillment'
 import { buildCheckoutLink, buildRideLink } from '@/utils/fulfillmentLinks'
 import type { VenueVertical } from '@/utils/buyerDetailLinks'
 import {
@@ -137,7 +147,7 @@ import {
   inferCourseType,
   type FoodCourse,
 } from '@/utils/foodMenuUtils'
-import BuyerFulfillmentBar, { type FulfillmentModeId } from '@/components/buyer/BuyerFulfillmentBar.vue'
+import BuyerFulfillmentBar from '@/components/buyer/BuyerFulfillmentBar.vue'
 import BuyerTableBookingPanel from '@/components/buyer/BuyerTableBookingPanel.vue'
 import BuyerSearchBar from '@/components/buyer/experience/BuyerSearchBar.vue'
 import BuyerProductGridSection, { type GridProduct } from '@/components/buyer/experience/BuyerProductGridSection.vue'
@@ -166,7 +176,7 @@ const error = ref('')
 const search = ref('')
 const courseFilter = ref<'all' | FoodCourse>('all')
 const comboOpen = ref(false)
-const fulfillmentMode = ref<FulfillmentModeId>('pickup')
+const { fulfillmentMode } = useInShopFulfillment()
 const hasCartItems = ref(false)
 
 const config = computed(() => {
@@ -189,15 +199,6 @@ const config = computed(() => {
       deliveryCopy: t('buyerXp.venue.deliveryGrocery', { store }),
       searchPlaceholder: t('buyerXp.venue.searchProducts'),
       showFulfillment: true,
-      showSearch: true,
-    },
-    pharmacy: {
-      listLabel: t('buyerXp.venue.listPharmacy'),
-      listRoute: 'buyer.pharmacy',
-      fulfillmentLabel: '',
-      deliveryCopy: '',
-      searchPlaceholder: t('buyerXp.venue.searchMedicines'),
-      showFulfillment: false,
       showSearch: true,
     },
     hotel: {
@@ -291,6 +292,18 @@ const rideLink = computed(() =>
   }),
 )
 
+const shopForMeLink = computed(() => {
+  if (vertical.value === 'hotel') return null
+  const sid = props.sellerId || String(route.params.sellerId ?? '')
+  return {
+    name: 'buyer.send',
+    query: {
+      store: venueName.value,
+      seller_id: sid,
+    },
+  }
+})
+
 const checkoutLink = computed(() => buildCheckoutLink(fulfillmentMode.value))
 const showFooter = computed(
   () =>
@@ -327,7 +340,10 @@ function setVenueFromMenu(data: RestaurantMenuResponse | HotelMenuResponse) {
     venueAddress.value = entity.business_address || ''
     sellerUserId.value = entity.user_id ?? entity.seller_id ?? null
     const parts: string[] = []
-    if ('prep_time_minutes' in entity && entity.prep_time_minutes) {
+    if (vertical.value === 'hotel' && 'prep_time_minutes' in entity && entity.prep_time_minutes) {
+      const typical = t('buyerXp.booking.typicalReady', { n: entity.prep_time_minutes })
+      parts.push(typical)
+    } else if ('prep_time_minutes' in entity && entity.prep_time_minutes) {
       parts.push(`${entity.prep_time_minutes} min`)
     }
     if (entity.opening_hours) parts.push(entity.opening_hours)
@@ -366,14 +382,6 @@ async function loadVenue() {
         (data as { results?: MenuGridProduct[] })?.results ??
         []
       products.value = Array.isArray(list) ? list : []
-    } else {
-      const { data } = await catalogPublicApi.listProducts({
-        seller_id: Number(sid),
-        category_slug: 'pharmacy',
-        page_size: 48,
-        in_stock: true,
-      } as never)
-      products.value = ((data as { results?: MenuGridProduct[] })?.results ?? []) as MenuGridProduct[]
     }
   } catch (e) {
     error.value = formatApiError(e, t('buyerXp.common.couldNotLoad'))

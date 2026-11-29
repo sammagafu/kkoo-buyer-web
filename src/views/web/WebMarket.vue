@@ -222,11 +222,6 @@
           <template #action>
             <RouterLink :to="{ name: 'buyer.search' }" class="buyer-empty__cta">{{ t('buyerXp.nav.search') }}</RouterLink>
             <RouterLink :to="{ name: 'buyer.eats' }" class="buyer-empty__cta buyer-empty__cta--secondary">{{ t('buyerXp.nav.eats') }}</RouterLink>
-            <RouterLink
-              v-if="compact"
-              :to="{ name: 'buyer.pharmacy' }"
-              class="buyer-empty__cta buyer-empty__cta--secondary"
-            >{{ t('buyerXp.nav.pharmacy') }}</RouterLink>
           </template>
         </BuyerEmptyState>
         <BuyerVenueCard
@@ -285,9 +280,10 @@ import { Icon } from '@iconify/vue'
 import { superAppApi } from '@/api/superApp'
 import { catalogPublicApi } from '@/api/catalog'
 import { useAddToCart } from '@/composables/useAddToCart'
+import { useInShopFulfillment } from '@/composables/useInShopFulfillment'
 import { buildCheckoutLink, buildRideLink } from '@/utils/fulfillmentLinks'
 import { categoryDetailLink, venueDetailLink } from '@/utils/buyerDetailLinks'
-import BuyerFulfillmentBar, { type FulfillmentModeId } from '@/components/buyer/BuyerFulfillmentBar.vue'
+import BuyerFulfillmentBar from '@/components/buyer/BuyerFulfillmentBar.vue'
 import BuyerMobileHomeHeader from '@/components/buyer/experience/BuyerMobileHomeHeader.vue'
 import BuyerTrackOrderBar from '@/components/buyer/experience/BuyerTrackOrderBar.vue'
 import BuyerHomeOnboardTip from '@/components/buyer/experience/BuyerHomeOnboardTip.vue'
@@ -364,7 +360,7 @@ const loadingAllProducts = ref(false)
 const productError = ref('')
 const homeProductsError = ref('')
 const searchTerm = ref('')
-const fulfillmentMode = ref<FulfillmentModeId>('pickup')
+const { fulfillmentMode } = useInShopFulfillment()
 const hasCartItems = ref(false)
 
 const isHomeMode = computed(() => !props.compact && !props.fulfillment)
@@ -667,12 +663,7 @@ async function addProduct(prod: Product, quantity = 1) {
     return
   }
   const ok = await addProductToCart(prod, quantity)
-  if (ok) {
-    hasCartItems.value = true
-    if (props.fulfillment && fulfillmentMode.value === 'delivery') {
-      addMessage.value = t('buyerXp.marketplace.addedRequestBoda')
-    }
-  }
+  if (ok) hasCartItems.value = true
 }
 
 watch(activeCategory, () => {

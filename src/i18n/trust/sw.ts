@@ -43,7 +43,7 @@ export default {
     downloadBuyersBody:
       'Soko, chakula, mboga, vifurushi na safari — akaunti moja, na dhamana ya kurudishiwa pesa ndani ya saa 24 kwa kila agizo.',
     downloadBusinessTitle: 'KkooApp Biashara',
-    downloadBusinessBody: 'Duka, POS, stoo, ankara na deni — endesha duka kwa simu yako.',
+    downloadBusinessBody: 'Duka, POS, stoo na ankara — endesha duka kwa simu yako.',
     downloadRidesTitle: 'KkooApp kwa wapelekaji',
     downloadRidesBody: 'Ona kazi zilizo karibu nawe, fuata njia hadi mwisho, na uone mapato yako yakiongezeka.',
     aboutKicker: 'Kampuni',

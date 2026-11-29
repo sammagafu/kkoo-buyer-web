@@ -108,21 +108,6 @@
           />
         </div>
 
-        <div v-if="hasRoute && !isParcel" class="buyer-ride-vehicles" role="radiogroup" :aria-label="vehicleLabel">
-          <button
-            v-for="v in vehicles"
-            :key="v.id"
-            type="button"
-            class="buyer-ride-vehicle"
-            :class="{ 'buyer-ride-vehicle--active': vehicleType === v.id }"
-            :aria-pressed="vehicleType === v.id"
-            @click="onVehicleSelect(v.id)"
-          >
-            <Icon :icon="v.icon" class="buyer-ride-vehicle__icon" aria-hidden="true" />
-            {{ v.label }}
-          </button>
-        </div>
-
         <div v-if="hasRoute && quoting" class="buyer-ride-fare">
           <span class="buyer-ride-fare__label">{{ t('buyerXp.ride.quoteLoading') }}</span>
         </div>
@@ -204,7 +189,6 @@ const dropoffPlaceholder = computed(() =>
 const swapLabel = computed(() => (isParcel.value ? t('buyerXp.parcel.swap') : t('buyerXp.ride.swap')))
 const descriptionLabel = computed(() => t('buyerXp.parcel.description'))
 const descriptionPlaceholder = computed(() => t('buyerXp.parcel.descriptionPlaceholder'))
-const vehicleLabel = computed(() => t('buyerXp.ride.vehicle'))
 const fareLabel = computed(() =>
   isParcel.value ? t('buyerXp.parcel.estimatedFare') : t('buyerXp.ride.estimatedFare'),
 )
@@ -216,12 +200,6 @@ const submittingLabel = computed(() =>
 )
 const submitIcon = computed(() => (isParcel.value ? 'solar:box-bold' : 'solar:scooter-bold'))
 const historyLabel = computed(() => t('buyerXp.ride.historyTitle'))
-
-const vehicles = computed(() => [
-  { id: 'boda', label: t('buyerXp.ride.boda'), icon: 'solar:scooter-bold' },
-  { id: 'bajaj', label: t('buyerXp.ride.bajaj'), icon: 'solar:bus-bold' },
-  { id: 'car', label: t('buyerXp.ride.car'), icon: 'solar:car-bold' },
-])
 
 const hasRoute = computed(
   () =>
@@ -368,10 +346,6 @@ async function refreshQuote() {
   }
 }
 
-function onVehicleSelect(id: string) {
-  vehicleType.value = id
-}
-
 function onStartTrip() {
   void submit()
 }
@@ -412,14 +386,11 @@ async function submit() {
       dropoff_map_place_id: dropoff.mapPlaceId ?? undefined,
       fare: estimatedFare.value,
       vehicle_type: vehicleType.value,
+      payment_method: 'cash',
       trip_type: isParcel.value ? 'parcel' : 'passenger',
       rider_notes: notes.value.trim() || undefined,
     })
     const booked = data as { id?: number; payment_gateway_url?: string }
-    if (booked.payment_gateway_url) {
-      window.location.href = booked.payment_gateway_url
-      return
-    }
     if (booked.id) {
       await router.push({ name: 'buyer.ride.detail', params: { id: String(booked.id) }, query: { booked: '1' } })
     }

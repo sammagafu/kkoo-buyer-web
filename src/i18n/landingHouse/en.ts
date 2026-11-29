@@ -40,7 +40,7 @@ export default {
     buy: {
       title: 'Everything you buy in a day',
       lead:
-        'Shop, food, groceries, rides, stays, pharmacy and more — one account, the same protection on every order.',
+        'Shop, food, groceries, rides, stays and more — one account, the same protection on every order.',
     },
     services: {
       shop: {
@@ -79,17 +79,11 @@ export default {
         action: 'Find a stay',
         cta: 'Find stays',
       },
-      pharmacy: {
-        title: 'Pharmacy',
-        detail: 'Over-the-counter medicine, vitamins and prescriptions from licensed pharmacies.',
-        action: 'Health essentials',
-        cta: 'Open pharmacy',
-      },
       send: {
-        title: 'Send me',
+        title: 'Shop for me',
         detail: 'Send a rider to buy and bring what you need.',
-        action: 'Send a rider to shop',
-        cta: 'Start Send me',
+        action: 'A rider shops for you',
+        cta: 'Start Shop for me',
       },
       discovery: {
         title: 'Discover',
@@ -126,7 +120,7 @@ export default {
       business: {
         name: 'Business',
         title: 'Run the whole business.',
-        lead: 'Invoices, deni, staff, stock and reports — the tools teams need once they are already selling.',
+        lead: 'Invoices, staff, stock and reports — the tools teams need once they are already selling.',
         cta: 'Open business tools',
         imageAlt: 'KkooApp business tools',
       },
@@ -221,7 +215,7 @@ export default {
         },
         business: {
           title: 'Business tools',
-          text: 'Invoices, deni, staff and reports — on the web.',
+          text: 'Invoices, staff and reports — on the web.',
         },
         rewards: {
           title: 'Share and earn',

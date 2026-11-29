@@ -40,7 +40,7 @@ export default {
     buy: {
       title: 'Kila unachohitaji kwa siku',
       lead:
-        'Duka, chakula, mboga, safari, malazi, dawa na zaidi — akaunti moja, ulinzi ule ule kwa kila agizo.',
+        'Duka, chakula, mboga, safari, malazi na zaidi — akaunti moja, ulinzi ule ule kwa kila agizo.',
     },
     services: {
       shop: {
@@ -79,17 +79,11 @@ export default {
         action: 'Tafuta malazi',
         cta: 'Tafuta malazi',
       },
-      pharmacy: {
-        title: 'Duka la dawa',
-        detail: 'Dawa za kawaida, vitamini na dawa za maagizo kutoka maduka yenye leseni.',
-        action: 'Fungua duka la dawa',
-        cta: 'Fungua duka la dawa',
-      },
       send: {
-        title: 'Nunulie',
+        title: 'Tuma anunue',
         detail: 'Mtume mpelekaji akununulie na akuletee unachohitaji.',
-        action: 'Anza Nunulie',
-        cta: 'Anza Nunulie',
+        action: 'Tuma anunue',
+        cta: 'Anza Tuma anunue',
       },
       discovery: {
         title: 'Gundua',
@@ -126,7 +120,7 @@ export default {
       business: {
         name: 'Biashara',
         title: 'Endesha biashara nzima.',
-        lead: 'Ankara, deni, wafanyakazi, stoo na ripoti — zana kwa timu zinazouza tayari.',
+        lead: 'Ankara, wafanyakazi, stoo na ripoti — zana kwa timu zinazouza tayari.',
         cta: 'Fungua zana za biashara',
         imageAlt: 'Zana za biashara za KkooApp',
       },
@@ -221,7 +215,7 @@ export default {
         },
         business: {
           title: 'Zana za biashara',
-          text: 'Ankara, deni, wafanyakazi na ripoti — kwenye wavuti.',
+          text: 'Ankara, wafanyakazi na ripoti — kwenye wavuti.',
         },
         rewards: {
           title: 'Shiriki na uchume',

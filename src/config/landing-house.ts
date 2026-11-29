@@ -50,12 +50,6 @@ export const houseServices = [
     icon: 'solar:bed-bold',
   },
   {
-    key: 'pharmacy',
-    image: serviceCardImage('pharmacy'),
-    to: buyerRoutes.pharmacy,
-    icon: 'solar:health-bold',
-  },
-  {
     key: 'send',
     image: serviceCardImage('send'),
     to: buyerRoutes.send,

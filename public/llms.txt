@@ -1,6 +1,6 @@
 # KKOOAPP
 
-> Tanzania super-app for shopping, food, groceries, pharmacy, rides, parcels, and hotels. Escrow checkout, live tracking, and rewards for buyers, sellers, and riders.
+> Tanzania super-app for shopping, food, groceries, rides, parcels, and hotels. Escrow checkout, live tracking, and rewards for buyers, sellers, and riders.
 
 KKOO (also called KkooApp) is a commerce and delivery platform for East Africa. Buyers shop on the web and mobile apps. Sellers run catalog, orders, POS, and payouts. Riders handle delivery and ride jobs. Start at the [home page](https://kkooapp.co.tz/) or read the [full agent summary](https://kkooapp.co.tz/llms-full.txt).
 
@@ -10,7 +10,6 @@ KKOO (also called KkooApp) is a commerce and delivery platform for East Africa. 
 - [Marketplace](https://kkooapp.co.tz/market): Browse and buy products
 - [Food](https://kkooapp.co.tz/eats): Restaurant and meal delivery
 - [Groceries](https://kkooapp.co.tz/grocery): Grocery delivery
-- [Pharmacy](https://kkooapp.co.tz/pharmacy): Pharmacy delivery
 - [Rides](https://kkooapp.co.tz/ride): Ride hailing
 - [Send / parcels](https://kkooapp.co.tz/send): Buy-for-me and parcel delivery
 - [Hotels](https://kkooapp.co.tz/booking): Hotel and venue booking

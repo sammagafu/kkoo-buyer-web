@@ -115,7 +115,7 @@ export const crmApi = {
     return client.post(`${prefix}/invoices/${id}/send-reminder/`)
   },
 
-  // Debts (deni)
+  // Debts
   getDebts(params?: { business_id?: number; customer_id?: number; status?: string; page?: number; page_size?: number }) {
     return client.get(`${prefix}/debts/`, { params })
   },

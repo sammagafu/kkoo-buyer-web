@@ -37,8 +37,3 @@ export function useInShopFulfillment() {
     isDineIn,
   }
 }
-
-/** @deprecated Use useInShopFulfillment */
-export function usePharmacyFulfillment() {
-  return useInShopFulfillment()
-}

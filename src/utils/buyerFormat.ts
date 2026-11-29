@@ -10,6 +10,42 @@ export function formatBuyerDateTime(value: unknown) {
   return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleString()
 }
 
+/** Guest-facing hotel ready time — same wording as the buyer app. */
+export function hotelReservationReadyLabel(
+  estimatedReadyAt: unknown,
+  t: (key: string, values?: Record<string, unknown>) => string,
+  now = Date.now(),
+): string | null {
+  if (!estimatedReadyAt) return null
+  const at = new Date(String(estimatedReadyAt))
+  if (Number.isNaN(at.getTime())) return null
+  const mins = Math.round((at.getTime() - now) / 60_000)
+  if (mins <= 0) return t('buyerXp.reservations.readyNow')
+  if (mins < 90) return t('buyerXp.reservations.readyIn', { n: mins })
+  const hh = String(at.getHours()).padStart(2, '0')
+  const mm = String(at.getMinutes()).padStart(2, '0')
+  return t('buyerXp.reservations.readyAround', { time: `${hh}:${mm}` })
+}
+
+export function hotelTypicalReadyLabel(
+  prepMinutes: unknown,
+  t: (key: string, values?: Record<string, unknown>) => string,
+): string | null {
+  const n = Number(prepMinutes)
+  if (!Number.isFinite(n) || n <= 0) return null
+  return t('buyerXp.booking.typicalReady', { n: Math.round(n) })
+}
+
+export function googleMapsNavigateUrl(lat: number, lng: number, label?: string) {
+  const dest = `${lat},${lng}`
+  const query = label?.trim() ? encodeURIComponent(`${label} @${dest}`) : dest
+  return `https://www.google.com/maps/dir/?api=1&destination=${query}&travelmode=walking`
+}
+
+export function googleMapsSearchUrl(query: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+}
+
 export function formatBuyerDistance(value: unknown) {
   const n = Number(value)
   if (!Number.isFinite(n) || n < 0) return ''
@@ -78,7 +114,6 @@ export function verticalLabel(vertical: string) {
     marketplace: 'Marketplace',
     eats: 'Eats',
     grocery: 'Grocery',
-    pharmacy: 'Pharmacy',
     hotel: 'Stays',
     wholesale: 'Wholesale',
   }

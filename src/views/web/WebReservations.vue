@@ -23,6 +23,7 @@
         </div>
         <div class="buyer-detail-row"><span>{{ t('buyerXp.reservations.checkIn') }}</span><span>{{ formatBuyerDateTime(r.check_in) }}</span></div>
         <div class="buyer-detail-row"><span>{{ t('buyerXp.reservations.checkOut') }}</span><span>{{ formatBuyerDateTime(r.check_out) }}</span></div>
+        <div v-if="hotelReadyLabel(r)" class="buyer-detail-row"><span>{{ t('buyerXp.orders.estimatedReady') }}</span><strong>{{ hotelReadyLabel(r) }}</strong></div>
         <div class="buyer-detail-row"><span>{{ t('buyerXp.common.total') }}</span><strong>{{ formatBuyerMoney(r.total_amount) }}</strong></div>
       </article>
     </section>
@@ -59,7 +60,7 @@ import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { superAppApi } from '@/api/superApp'
 import { formatApiError } from '@/utils/formatApiError'
-import { formatBuyerDateTime, formatBuyerMoney, orderStatusPillClass } from '@/utils/buyerFormat'
+import { formatBuyerDateTime, formatBuyerMoney, hotelReservationReadyLabel, orderStatusPillClass } from '@/utils/buyerFormat'
 import BuyerSectionHeader from '@/components/buyer/experience/BuyerSectionHeader.vue'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
 
@@ -86,6 +87,10 @@ async function load() {
   } finally {
     loading.value = false
   }
+}
+
+function hotelReadyLabel(row: ResRow) {
+  return hotelReservationReadyLabel(row.estimated_ready_at, t)
 }
 
 onMounted(load)

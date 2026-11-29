@@ -16,7 +16,6 @@ type CartProduct = {
   discount_price?: number | null
   image_url?: string
   media?: Array<{ file?: string }>
-  requires_prescription?: boolean
   seller_id?: number | null
 }
 
@@ -46,7 +45,6 @@ export type WebCartItem = {
   quantity: number
   total_price?: number
   unavailable?: boolean
-  requiresPrescription?: boolean
   isPreorder?: boolean
   /** Product owner (seller user id) from API `product.seller_id`. */
   seller_id?: number | null
@@ -82,7 +80,6 @@ function normalizeCartItem(raw: CartApiItem): WebCartItem {
     quantity: raw.quantity,
     total_price: raw.total_price,
     unavailable: raw.unavailable,
-    requiresPrescription: product?.requires_prescription,
     isPreorder: Boolean(raw.is_preorder),
     seller_id: product?.seller_id ?? null,
     sku: raw.sku,
@@ -105,7 +102,6 @@ function guestLineToWebItem(line: GuestCartLine): WebCartItem {
     product_id: line.productId,
     quantity: line.quantity,
     total_price: line.unitPrice * line.quantity,
-    requiresPrescription: line.requiresPrescription,
     seller_id: line.sellerId ?? null,
     product: {
       title: line.title,
@@ -134,7 +130,6 @@ function persistGuestFromState() {
       title: i.product?.title ?? 'Item',
       unitPrice: i.product?.price ?? i.product?.base_price ?? 0,
       imageUrl: i.product?.image_url,
-      requiresPrescription: i.requiresPrescription,
       sellerId: i.seller_id ?? null,
     }))
   writeGuestCart(lines)
@@ -152,7 +147,6 @@ export type AddToCartInput = {
   title: string
   unitPrice: number
   imageUrl?: string
-  requiresPrescription?: boolean
   quantity?: number
   sellerId?: number | null
   /** marketplace (default) | microsite — must match product channel flags */
@@ -271,7 +265,6 @@ export function useWebCart() {
         sku_id: skuId,
         quantity: qty,
         total_price: input.unitPrice * qty,
-        requiresPrescription: input.requiresPrescription,
         seller_id: input.sellerId ?? null,
         product: {
           title: input.title,

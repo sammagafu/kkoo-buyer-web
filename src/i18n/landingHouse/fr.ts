@@ -40,7 +40,7 @@ export default {
     buy: {
       title: 'Tout ce que vous achetez dans une journée',
       lead:
-        'Boutique, repas, courses, trajets, séjours, pharmacie et plus — un compte, la même protection sur chaque commande.',
+        'Boutique, repas, courses, trajets, séjours et plus — un compte, la même protection sur chaque commande.',
     },
     services: {
       shop: {
@@ -79,17 +79,11 @@ export default {
         action: 'Trouver un séjour',
         cta: 'Trouver un séjour',
       },
-      pharmacy: {
-        title: 'Pharmacie',
-        detail: 'Médicaments OTC, vitamines et ordonnances auprès de pharmacies agréées.',
-        action: 'Santé et pharmacie',
-        cta: 'Ouvrir la pharmacie',
-      },
       send: {
-        title: 'Envoyez-moi',
+        title: 'Achetez pour moi',
         detail: 'Envoyez un coursier acheter et livrer ce dont vous avez besoin.',
-        action: 'Envoyer un coursier',
-        cta: 'Démarrer Envoyez-moi',
+        action: 'Un coursier fait vos courses',
+        cta: 'Commencer Achetez pour moi',
       },
       discovery: {
         title: 'Découvrir',
@@ -126,7 +120,7 @@ export default {
       business: {
         name: 'Business',
         title: 'Gérez le back-office.',
-        lead: 'Factures, crédit (deni), personnel, stock et rapports — outils pour les équipes qui vendent déjà.',
+        lead: 'Factures, personnel, stock et rapports — outils pour les équipes qui vendent déjà.',
         cta: 'Ouvrir les outils business',
         imageAlt: 'Outils business KkooApp',
       },
@@ -218,7 +212,7 @@ export default {
         },
         business: {
           title: 'Outils business',
-          text: 'Factures, crédit (deni), personnel et rapports sur le web.',
+          text: 'Factures, personnel et rapports sur le web.',
         },
         rewards: {
           title: 'Partagez et gagnez',

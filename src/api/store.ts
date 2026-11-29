@@ -15,7 +15,6 @@ export interface StorePublicProduct {
   /** Category name/slug for filtering (when listing is flat). */
   category_name?: string
   category_id?: number
-  requires_prescription?: boolean
   [key: string]: unknown
 }
 
@@ -32,7 +31,7 @@ export interface StorePromocode {
 }
 
 export interface StorePublicPayload {
-  store_type: 'restaurant' | 'grocery' | 'marketplace' | 'pharmacy' | 'hotel'
+  store_type: 'restaurant' | 'grocery' | 'marketplace' | 'hotel'
   store: {
     business_name?: string
     business_address?: string

@@ -208,7 +208,7 @@ const FALLBACK_LNG = 39.2833
 
 function categoryFromQuery(raw: unknown): BuyForMeCategoryId | null {
   const cat = String(raw ?? '').trim()
-  if (cat === 'food' || cat === 'grocery' || cat === 'pharmacy' || cat === 'store') return cat
+  if (cat === 'food' || cat === 'grocery' || cat === 'store') return cat
   return null
 }
 
@@ -250,8 +250,6 @@ const browseStoresLabel = computed(() => {
       return t('buyerXp.send.browseFood')
     case 'grocery':
       return t('buyerXp.send.browseGrocery')
-    case 'pharmacy':
-      return t('buyerXp.send.browsePharmacy')
     case 'store':
       return t('buyerXp.send.browseStore')
     default:
@@ -433,7 +431,7 @@ function buildPayload() {
       : `${storeBanner.value} · ${names.length} items`
     : names.length === 1
       ? names[0]
-      : `Send me · ${names.length} items`
+      : `Shop for me · ${names.length} items`
 
   return {
     title,
@@ -534,7 +532,7 @@ onMounted(() => {
   if (u?.phone_number) phone.value = u.phone_number.replace(/^\+255/, '')
 
   const cat = String(route.query.category ?? '').trim()
-  if (cat === 'food' || cat === 'grocery' || cat === 'pharmacy' || cat === 'store') {
+  if (cat === 'food' || cat === 'grocery' || cat === 'store') {
     categoryId.value = cat
     items.value = [newItemDraft(cat)]
   }

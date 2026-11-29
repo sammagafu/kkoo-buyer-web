@@ -129,6 +129,59 @@
         <BuyerOrderProgress :steps="parentProgressSteps" :aria-label="t('buyerXp.orders.storeProgress')" />
       </section>
 
+      <section v-if="isCollectFulfillment && !isTerminal" class="buyer-detail-card">
+        <BuyerSectionHeader :title="t('buyerXp.orders.pickupMapsTitle')" />
+        <p class="buyer-page-head__meta">{{ t('buyerXp.orders.pickupMapsHint') }}</p>
+        <div class="buyer-btn-row" style="margin-top: 0.75rem">
+          <a
+            v-if="pickupMapsHref"
+            :href="pickupMapsHref"
+            target="_blank"
+            rel="noopener"
+            class="buyer-venue__chip buyer-venue__chip--primary"
+          >
+            <Icon icon="solar:map-arrow-right-bold" aria-hidden="true" />
+            {{ t('buyerXp.orders.navigateMaps') }}
+          </a>
+          <button
+            v-if="pickupMapsHref"
+            type="button"
+            class="buyer-venue__chip"
+            @click="sharePickupMaps"
+          >
+            <Icon icon="solar:share-bold" aria-hidden="true" />
+            {{ t('buyerXp.orders.shareMaps') }}
+          </button>
+        </div>
+        <template v-if="isPickupFulfillment">
+          <p v-if="riderShareMessage" class="buyer-xp-toast" :class="{ 'buyer-xp-toast--err': riderShareError }">
+            {{ riderShareMessage }}
+          </p>
+          <RidePlaceField
+            v-if="!hasDropoffPin"
+            id="pickup-dropoff"
+            :title="t('buyerXp.orders.pickupNeedDropoff')"
+            :placeholder="t('buyerXp.orders.dropoffPlaceholder')"
+            v-model:label="dropoff.label"
+            v-model:lat="dropoff.lat"
+            v-model:lng="dropoff.lng"
+            v-model:map-place-id="dropoff.mapPlaceId"
+            marker="dropoff"
+            dense
+          />
+          <button
+            type="button"
+            class="buyer-venue__chip buyer-venue__chip--lg"
+            style="margin-top: 0.75rem"
+            :disabled="sharingRider"
+            @click="sendNearbyFoodRider"
+          >
+            <Icon icon="solar:delivery-bold" aria-hidden="true" />
+            {{ sharingRider ? t('buyerXp.common.submitting') : t('buyerXp.orders.sendFoodRider') }}
+          </button>
+        </template>
+      </section>
+
       <section v-if="tracking" class="buyer-detail-card buyer-order-detail-tracking">
         <BuyerSectionHeader :title="t('buyerXp.orders.tracking')" />
         <div class="buyer-order-detail-tracking__grid">
@@ -203,18 +256,19 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import { ordersUserApi, logisticsBuyerApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
-import { formatOrderStatus, orderStatusPillClass } from '@/utils/buyerFormat'
+import { formatOrderStatus, googleMapsNavigateUrl, googleMapsSearchUrl, orderStatusPillClass } from '@/utils/buyerFormat'
 import { normalizeStoreStatus, storeProgressStates, type StoreProgressKey } from '@/utils/orderProgress'
 import BuyerSectionHeader from '@/components/buyer/experience/BuyerSectionHeader.vue'
 import BuyerHubCard from '@/components/buyer/experience/BuyerHubCard.vue'
 import BuyerPostSuccessTrust from '@/components/buyer/experience/BuyerPostSuccessTrust.vue'
 import BuyerOrderProgress from '@/components/buyer/BuyerOrderProgress.vue'
+import RidePlaceField from '@/components/buyer/RidePlaceField.vue'
 
 const props = defineProps<{ id: string }>()
 const route = useRoute()
@@ -225,6 +279,139 @@ type OrderRow = Record<string, unknown>
 type SubOrderRow = Record<string, unknown>
 
 const justPlaced = computed(() => String(route.query.placed ?? '') === '1')
+
+const dropoff = reactive<{ label: string; lat: number | null; lng: number | null; mapPlaceId: number | null }>({
+  label: '',
+  lat: null,
+  lng: null,
+  mapPlaceId: null,
+})
+const sharingRider = ref(false)
+const riderShareMessage = ref('')
+const riderShareError = ref(false)
+
+function asCoord(value: unknown): number | null {
+  const n = Number(value)
+  return Number.isFinite(n) && n !== 0 ? n : null
+}
+
+const fulfillmentType = computed(() => {
+  const fromOrder = String(order.value?.fulfillment_type ?? '').toLowerCase()
+  if (fromOrder) return fromOrder
+  const so = subOrders.value[0]
+  return String(so?.fulfillment_type ?? '').toLowerCase()
+})
+
+const isPickupFulfillment = computed(() => fulfillmentType.value === 'pickup')
+const isCollectFulfillment = computed(() => ['pickup', 'dine_in'].includes(fulfillmentType.value))
+
+const isTerminal = computed(() => {
+  const s = normalizeStoreStatus(order.value?.status)
+  return ['delivered', 'cancelled', 'completed'].includes(s)
+})
+
+const pickupLat = computed(() => {
+  return (
+    asCoord(tracking.value?.pickup_lat) ??
+    asCoord(order.value?.seller_latitude) ??
+    asCoord((order.value?.seller as Record<string, unknown> | undefined)?.business_latitude)
+  )
+})
+
+const pickupLng = computed(() => {
+  return (
+    asCoord(tracking.value?.pickup_lng) ??
+    asCoord(order.value?.seller_longitude) ??
+    asCoord((order.value?.seller as Record<string, unknown> | undefined)?.business_longitude)
+  )
+})
+
+const pickupName = computed(() => {
+  const name = order.value?.seller_business_name
+  if (typeof name === 'string' && name.trim()) return name
+  const seller = order.value?.seller as Record<string, unknown> | undefined
+  const fromSeller = seller?.business_name
+  if (typeof fromSeller === 'string' && fromSeller.trim()) return fromSeller
+  return subOrderLabel(subOrders.value[0] ?? {})
+})
+
+const pickupAddress = computed(() => {
+  const addr = order.value?.seller_business_address
+  if (typeof addr === 'string' && addr.trim()) return addr
+  const seller = order.value?.seller as Record<string, unknown> | undefined
+  const fromSeller = seller?.business_address
+  if (typeof fromSeller === 'string' && fromSeller.trim()) return fromSeller
+  return String(tracking.value?.pickup_address ?? '')
+})
+
+const pickupMapsHref = computed(() => {
+  const maps = tracking.value?.google_maps_url || tracking.value?.maps_url
+  if (typeof maps === 'string' && maps.trim()) return maps
+  if (pickupLat.value != null && pickupLng.value != null) {
+    return googleMapsNavigateUrl(pickupLat.value, pickupLng.value, pickupName.value)
+  }
+  if (pickupAddress.value) return googleMapsSearchUrl(pickupAddress.value)
+  return ''
+})
+
+const hasDropoffPin = computed(() => dropoff.lat != null && dropoff.lng != null)
+
+async function sharePickupMaps() {
+  const href = pickupMapsHref.value
+  if (!href) {
+    riderShareMessage.value = t('buyerXp.orders.mapsUnavailable')
+    riderShareError.value = true
+    return
+  }
+  const text = [pickupName.value, pickupAddress.value, href].filter(Boolean).join('\n')
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: pickupName.value, text, url: href })
+      return
+    }
+  } catch {
+    /* fall through to clipboard */
+  }
+  try {
+    await navigator.clipboard.writeText(text)
+    riderShareMessage.value = t('buyerXp.common.copied')
+    riderShareError.value = false
+  } catch {
+    window.open(href, '_blank', 'noopener')
+  }
+}
+
+async function sendNearbyFoodRider() {
+  const orderRef = order.value?.order_number || order.value?.id || props.id
+  if (!orderRef) return
+  let lat = dropoff.lat ?? asCoord(order.value?.delivery_lat) ?? asCoord(tracking.value?.dropoff_lat)
+  let lng = dropoff.lng ?? asCoord(order.value?.delivery_lng) ?? asCoord(tracking.value?.dropoff_lng)
+  let label = dropoff.label.trim() || String(order.value?.delivery_location_text ?? tracking.value?.dropoff_address ?? '')
+  if (lat == null || lng == null) {
+    riderShareMessage.value = t('buyerXp.orders.pickupNeedDropoff')
+    riderShareError.value = true
+    return
+  }
+  sharingRider.value = true
+  riderShareMessage.value = ''
+  riderShareError.value = false
+  try {
+    await logisticsBuyerApi.requestDelivery(String(orderRef), {
+      share_with_riders: true,
+      convert_to_delivery: true,
+      delivery_lat: lat,
+      delivery_lng: lng,
+      delivery_location_text: label,
+    })
+    riderShareMessage.value = t('buyerXp.orders.riderSearching')
+    await load(true)
+  } catch (e) {
+    riderShareMessage.value = formatApiError(e, t('buyerXp.orders.sendFoodRiderFailed'))
+    riderShareError.value = true
+  } finally {
+    sharingRider.value = false
+  }
+}
 
 const order = ref<OrderRow | null>(null)
 const subOrders = ref<SubOrderRow[]>([])
@@ -331,7 +518,13 @@ async function load(silent = false) {
   const orderId = Number(props.id || route.params.id)
   try {
     const { data } = await ordersUserApi.get(orderId)
-    order.value = data as OrderRow
+    const row = (data ?? {}) as OrderRow
+    order.value = row
+    if (dropoff.lat == null) {
+      dropoff.lat = asCoord(row.delivery_lat)
+      dropoff.lng = asCoord(row.delivery_lng)
+      dropoff.label = String(row.delivery_location_text ?? '')
+    }
     try {
       const subRes = await ordersUserApi.listSubOrders(orderId)
       const list = subRes.data?.sub_orders

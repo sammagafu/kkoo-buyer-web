@@ -13,7 +13,6 @@ const SERVICE_KEYS = [
   'ride',
   'restaurants',
   'hotels',
-  'pharmacy',
   'send',
   'discovery',
   'hustle',

@@ -47,7 +47,6 @@
   <url><loc>https://kkooapp.co.tz/search</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://kkooapp.co.tz/eats</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://kkooapp.co.tz/grocery</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kkooapp.co.tz/pharmacy</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://kkooapp.co.tz/services</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kkooapp.co.tz/nearby</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://kkooapp.co.tz/booking</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>

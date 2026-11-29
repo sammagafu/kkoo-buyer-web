@@ -105,6 +105,7 @@
               <span class="booking-stay-option__meta">
                 <span v-if="hotel.open_now">{{ t('buyerXp.booking.open') }}</span>
                 <span v-if="formatHotelDistance(hotelDistanceMeters(hotel))">{{ formatHotelDistance(hotelDistanceMeters(hotel)) }}</span>
+                <span v-if="typicalReady(hotel)">{{ typicalReady(hotel) }}</span>
               </span>
             </span>
           </button>
@@ -132,6 +133,7 @@
                   <span v-if="formatHotelDistance(hotelDistanceMeters(selectedHotel))" class="booking-stays-tag">
                     {{ formatHotelDistance(hotelDistanceMeters(selectedHotel)) }}
                   </span>
+                  <span v-if="typicalReady(selectedHotel)" class="booking-stays-tag">{{ typicalReady(selectedHotel) }}</span>
                 </div>
               </div>
               <RouterLink
@@ -141,6 +143,13 @@
               >
                 {{ t('buyerXp.booking.fullDetails') }}
                 <Icon icon="solar:arrow-right-up-linear" aria-hidden="true" />
+              </RouterLink>
+              <RouterLink
+                :to="rideLinkFor(selectedHotel)"
+                class="booking-stays-detail__link"
+              >
+                {{ t('buyerXp.common.ride') }}
+                <Icon icon="solar:map-arrow-right-bold" aria-hidden="true" />
               </RouterLink>
             </div>
           </div>
@@ -184,6 +193,7 @@ import { RouterLink } from 'vue-router'
 import { superAppApi, type HotelMenuResponse, type RestaurantMenuItem } from '@/api/superApp'
 import { discoveryApi } from '@/api/discovery'
 import { formatApiError } from '@/utils/formatApiError'
+import { resolveAssetUrl } from '@/utils/assetUrl'
 import { useAddToCart } from '@/composables/useAddToCart'
 import { venueDetailLink } from '@/utils/buyerDetailLinks'
 import {
@@ -198,12 +208,20 @@ import {
   mergeHotelCatalog,
   type HotelRow,
 } from '@/utils/hotelListing'
+import { hotelTypicalReadyLabel } from '@/utils/buyerFormat'
+import { buildRideLink } from '@/utils/fulfillmentLinks'
 import BuyerSearchBar from '@/components/buyer/experience/BuyerSearchBar.vue'
 import BuyerHotelsMap from '@/components/buyer/experience/BuyerHotelsMap.vue'
 import BookingRoomsPanel from '@/components/buyer/experience/BookingRoomsPanel.vue'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
 
-type MenuItem = RestaurantMenuItem & { description?: string; max_guests?: number }
+type MenuItem = RestaurantMenuItem & {
+  description?: string
+  max_guests?: number
+  cover_image?: string
+  image_url?: string
+  photos?: Array<{ url?: string; is_primary?: boolean }>
+}
 type BrowseMode = 'list' | 'map' | 'split'
 
 const { t } = useI18n()
@@ -266,7 +284,30 @@ function canOpenDetail(hotel: HotelRow) {
   return id != null && id > 0
 }
 
+function typicalReady(hotel: HotelRow) {
+  return hotelTypicalReadyLabel(hotel.prep_time_minutes, t)
+}
+
+function rideLinkFor(hotel: HotelRow) {
+  return buildRideLink({
+    pickup: hotelAddress(hotel),
+    notes: `From ${hotelName(hotel)}`,
+    vehicleType: 'boda',
+  })
+}
+
 function hotelCoverStyle(hotel: HotelRow) {
+  const cover =
+    resolveAssetUrl(
+      String(hotel.cover_image || hotel.image_url || hotel.logo_url || '').trim() || null,
+    ) || null
+  if (cover) {
+    return {
+      backgroundImage: `linear-gradient(180deg, rgba(15, 23, 42, 0.15), rgba(15, 23, 42, 0.45)), url(${cover})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    }
+  }
   const seed = hotelName(hotel).length + Number(hotelId(hotel) ?? 0)
   const [from, to] = coverPalettes[seed % coverPalettes.length]
   return {
@@ -340,9 +381,23 @@ async function loadMenu(id: number) {
     const rooms = roomsRes?.data?.results ?? []
     const sameName = (roomName: string | undefined, title: string | undefined) =>
       String(roomName || '').trim().toLowerCase() === String(title || '').trim().toLowerCase()
+    const enrichFromRoom = (item: MenuItem, room?: (typeof rooms)[number]) => {
+      if (!room) return item
+      const primary =
+        room.photos?.find((p) => p.is_primary)?.url ||
+        room.photos?.[0]?.url ||
+        undefined
+      return {
+        ...item,
+        max_guests: room.max_guests && room.max_guests >= 1 ? room.max_guests : item.max_guests,
+        photos: room.photos,
+        cover_image: item.cover_image || primary,
+        image_url: item.image_url || primary,
+      }
+    }
     let items = flattenMenu(menuRes.data).map((item) => {
       const match = rooms.find((room) => sameName(room.name, item.title))
-      return match?.max_guests && match.max_guests >= 1 ? { ...item, max_guests: match.max_guests } : item
+      return enrichFromRoom(item, match)
     })
     if (!items.length) {
       items = fallbackMenu.map((item) => ({ ...item }))
@@ -350,20 +405,20 @@ async function loadMenu(id: number) {
     } else {
       menuError.value = ''
     }
-    items = items.map((item) => {
-      if (item.max_guests && item.max_guests >= 1) return item
-      const match = rooms.find((room) => sameName(room.name, item.title))
-      return match?.max_guests && match.max_guests >= 1 ? { ...item, max_guests: match.max_guests } : item
-    })
     const extras: MenuItem[] = rooms
       .filter((room) => room.max_guests && room.max_guests >= 1 && !items.some((item) => sameName(room.name, item.title)))
-      .map((room) => ({
-        id: room.id,
-        title: room.name,
-        description: room.description,
-        base_price: room.price_per_night,
-        max_guests: room.max_guests,
-      }))
+      .map((room) =>
+        enrichFromRoom(
+          {
+            id: room.id,
+            title: room.name,
+            description: room.description,
+            base_price: room.price_per_night,
+            max_guests: room.max_guests,
+          },
+          room,
+        ),
+      )
     menuItems.value = [...extras, ...items]
   } catch (e) {
     menuError.value = formatApiError(e, t('buyerXp.booking.couldNotLoad'))

@@ -633,19 +633,21 @@ button.buyer-search-bar {
 
 .buyer-venue__actions,
 .buyer-venue__actions--row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
   gap: 0.45rem;
   padding: 0.15rem 0 0;
   margin-top: 0;
 }
 
 .buyer-venue__actions--grid {
-  flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.15rem 0.15rem 0;
+}
+
+.buyer-venue__actions .buyer-venue__chip--primary {
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 575.98px) {
@@ -672,6 +674,7 @@ button.buyer-search-bar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.3rem;
   width: fit-content;
   max-width: 100%;
   padding: 0.42rem 0.8rem;
@@ -684,6 +687,12 @@ button.buyer-search-bar {
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.buyer-venue__chip .iconify {
+  flex-shrink: 0;
+  width: 0.95rem;
+  height: 0.95rem;
 }
 
 .buyer-venue__chip:disabled {
@@ -2804,10 +2813,6 @@ html.theme-dark .buyer-ride-field__hint--warn {
   --buyer-empty-accent: #c2410c;
 }
 
-.buyer-empty--tone-pharmacy {
-  --buyer-empty-accent: #0e7490;
-}
-
 .buyer-empty--tone-search {
   --buyer-empty-accent: #4338ca;
 }
@@ -3049,8 +3054,7 @@ html.theme-dark .buyer-ride-field__hint--warn {
 }
 
 .buyer-venue-list > .buyer-empty--page,
-.shop-products > .buyer-empty--page,
-.buyer-pharmacy-store > .buyer-empty--page {
+.shop-products > .buyer-empty--page {
   width: 100%;
 }
 
@@ -3685,6 +3689,20 @@ html.theme-dark .buyer-ride-field__hint--warn {
   border-radius: 0.95rem;
   border: 1px solid var(--buyer-border);
   background: color-mix(in srgb, var(--buyer-surface) 96%, #0f766e 4%);
+}
+
+.booking-room-row__media {
+  flex: 0 0 4.75rem;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--buyer-surface) 88%, #0f766e 12%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--buyer-muted);
+  font-size: 1.35rem;
+  overflow: hidden;
 }
 
 .booking-room-row__copy {
@@ -4457,13 +4475,6 @@ html.theme-dark .buyer-mhome-header__badge {
     linear-gradient(160deg, #eefbf2 0%, #ddf5e5 100%);
 }
 
-.buyer-discovery__place[data-vertical='pharmacy'] .buyer-discovery__mark {
-  color: #0e7490;
-  background:
-    radial-gradient(circle at 80% 30%, rgba(34, 211, 238, 0.3), transparent 50%),
-    linear-gradient(160deg, #eefafc 0%, #d9f3f8 100%);
-}
-
 .buyer-discovery__place[data-vertical='hotel'] .buyer-discovery__mark {
   color: #5c308f;
   background:
@@ -4500,10 +4511,6 @@ html.theme-dark .buyer-mhome-header__badge {
 
 .buyer-discovery__place[data-vertical='grocery'] .buyer-discovery__kind-icon {
   color: #166534;
-}
-
-.buyer-discovery__place[data-vertical='pharmacy'] .buyer-discovery__kind-icon {
-  color: #0e7490;
 }
 
 .buyer-discovery__place[data-vertical='hotel'] .buyer-discovery__kind-icon {

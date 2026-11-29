@@ -330,7 +330,6 @@ async function loadCatalogProducts(categoryId: BuyForMeCategoryId) {
     page_size: 80,
     ordering: 'price_asc',
   }
-  if (categoryId === 'pharmacy') params.category_slug = 'pharmacy'
   if (props.preferredSellerId) params.seller_id = props.preferredSellerId
   if (search.value) params.search = search.value
   const { data } = await catalogPublicApi.listProducts(params as never)

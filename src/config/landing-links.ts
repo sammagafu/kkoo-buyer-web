@@ -13,7 +13,6 @@ export const buyerRoutes = {
   parcel: { name: 'buyer.parcel' },
   ride: { name: 'buyer.ride' },
   booking: { name: 'buyer.booking' },
-  pharmacy: { name: 'buyer.pharmacy' },
   checkout: { name: 'buyer.checkout' },
   favorites: { name: 'buyer.favorites' },
   compare: { name: 'buyer.compare' },

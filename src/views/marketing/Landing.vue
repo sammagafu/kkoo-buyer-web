@@ -1539,7 +1539,7 @@ const businessModules = ref([
     desc: 'Customers and invoices',
     icon: 'bi bi-receipt',
     color: 'rgba(248, 180, 75, 0.1)',
-    items: ['Customer cards', 'PDF invoices', 'Deni reminders', 'Suppliers and POs']
+    items: ['Customer cards', 'PDF invoices', 'Stock counts', 'Suppliers and POs']
   }
 ])
 

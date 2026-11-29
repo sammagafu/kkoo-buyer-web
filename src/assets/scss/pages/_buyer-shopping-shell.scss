@@ -936,107 +936,6 @@ html.theme-dark .buyer-side-nav__counter--cart {
   line-height: 1.45;
 }
 
-.buyer-pharmacy-local-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin: 0.85rem 0 0;
-  padding: 0.85rem 1rem;
-  border-radius: 0.85rem;
-  border: 1px solid rgba(var(--bs-primary-rgb), 0.16);
-  background: color-mix(in srgb, var(--bs-primary) 7%, var(--bs-body-bg));
-}
-
-.buyer-pharmacy-local-banner svg,
-.buyer-pharmacy-local-banner .iconify {
-  flex-shrink: 0;
-  font-size: 1.5rem;
-  color: var(--bs-primary);
-  margin-top: 0.1rem;
-}
-
-.buyer-pharmacy-local-banner strong {
-  display: block;
-  font-size: 0.9rem;
-  margin-bottom: 0.2rem;
-}
-
-.buyer-pharmacy-local-banner p {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--bs-secondary-color);
-  line-height: 1.45;
-}
-
-.buyer-pharmacy-checkout-row {
-  margin-top: 1rem;
-  display: flex;
-  justify-content: stretch;
-}
-
-.buyer-pharmacy-checkout-row .buyer-venue__chip {
-  width: 100%;
-  justify-content: center;
-}
-
-.buyer-pharmacy-store {
-  display: flex;
-  flex-direction: column;
-  gap: var(--buyer-block-gap, 0.95rem);
-}
-
-.buyer-pharmacy-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin: 0.1rem 0;
-}
-
-.buyer-pharmacy-group {
-  margin-top: 0.35rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.buyer-pharmacy-group__title {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--bs-secondary-color);
-}
-
-.buyer-pharmacy-products {
-  margin-top: 0;
-}
-
-.buyer-pharmacy-upload {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.buyer-pharmacy-upload__file {
-  width: 100%;
-  font-size: 0.85rem;
-}
-
-.buyer-pharmacy-upload__notes {
-  width: 100%;
-  border: 1px solid var(--buyer-border, rgba(var(--bs-primary-rgb), 0.12));
-  border-radius: 0.75rem;
-  padding: 0.65rem 0.75rem;
-  font-size: 0.88rem;
-  background: var(--buyer-surface, var(--bs-body-bg));
-  color: var(--buyer-ink, inherit);
-  resize: vertical;
-}
-
-.buyer-pharmacy-upload__submit {
-  position: static;
-  align-self: flex-start;
-}
-
 .fulfillment-action {
   display: flex;
   flex-wrap: wrap;
@@ -3336,11 +3235,25 @@ html.theme-dark .buyer-float-action--cart .buyer-float-action__badge {
 
 .buyer-notify-overlay__item {
   display: flex;
-  gap: 0.65rem;
+  flex-direction: column;
+  gap: 0.5rem;
   padding: 0.75rem 1rem;
   text-decoration: none;
   color: inherit;
   border-bottom: 1px solid rgba(var(--bs-primary-rgb), 0.06);
+}
+
+.buyer-notify-overlay__image {
+  width: 100%;
+  height: 7.5rem;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  background: rgba(var(--bs-primary-rgb), 0.06);
+}
+
+.buyer-notify-overlay__row {
+  display: flex;
+  gap: 0.65rem;
 }
 
 .buyer-notify-overlay__item:hover {

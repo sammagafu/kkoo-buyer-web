@@ -41,6 +41,7 @@ export const ridesApi = {
       dropoff_map_place_id: payload.dropoff_map_place_id,
       vehicle_type: payload.vehicle_type,
       trip_type: payload.trip_type ?? 'passenger',
+      payment_method: payload.payment_method ?? 'cash',
       notes: payload.notes ?? payload.rider_notes,
       fare: payload.fare,
     }

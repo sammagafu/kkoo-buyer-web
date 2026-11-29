@@ -9,6 +9,7 @@ export const promotionsApi = {
     return client.post<{
       valid: boolean
       code?: string
+      type?: 'discount_code' | 'gift_voucher' | string
       discount_amount?: number
       order_amount?: number
       final_amount?: number

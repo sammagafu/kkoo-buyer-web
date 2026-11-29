@@ -1,6 +1,6 @@
 import type { RouteLocationRaw } from 'vue-router'
 
-export type VenueVertical = 'eats' | 'grocery' | 'pharmacy' | 'hotel'
+export type VenueVertical = 'eats' | 'grocery' | 'hotel'
 
 export function productDetailLink(id: number | string): RouteLocationRaw {
   return { name: 'buyer.product', params: { id: String(id) } }
@@ -23,7 +23,6 @@ export function venueDetailLink(
   const names: Record<VenueVertical, string> = {
     eats: 'buyer.eats.store',
     grocery: 'buyer.grocery.store',
-    pharmacy: 'buyer.pharmacy.store',
     hotel: 'buyer.booking.hotel',
   }
   return { name: names[vertical], params: { sellerId: id }, query }

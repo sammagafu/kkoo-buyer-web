@@ -35,23 +35,36 @@
         </div>
       </div>
     </component>
-    <div class="buyer-venue__actions" :class="layout === 'grid' ? 'buyer-venue__actions--grid' : 'buyer-venue__actions--row'">
+    <div
+      class="buyer-venue__actions"
+      :class="[
+        layout === 'grid' ? 'buyer-venue__actions--grid' : 'buyer-venue__actions--row',
+        showShopForMe ? 'buyer-venue__actions--triple' : 'buyer-venue__actions--pair',
+      ]"
+    >
       <component
         :is="detailTo ? RouterLink : 'button'"
         v-bind="detailTo ? { to: detailTo } : { type: 'button' }"
         class="buyer-venue__chip buyer-venue__chip--primary"
         @click="onViewClick"
       >
-        {{ t('buyerXp.common.viewStore') }}
+        <Icon :icon="openIcon" aria-hidden="true" />
+        {{ openLabel }}
       </component>
-      <RouterLink v-if="sendTo" :to="sendTo" class="buyer-venue__chip">{{ t('buyerXp.common.sendMe') }}</RouterLink>
-      <RouterLink v-if="rideTo" :to="rideTo" class="buyer-venue__chip">{{ t('buyerXp.common.ride') }}</RouterLink>
+      <RouterLink v-if="showShopForMe && sendTo" :to="sendTo" class="buyer-venue__chip">
+        <Icon icon="solar:bag-heart-bold" aria-hidden="true" />
+        {{ t('buyerXp.common.sendMe') }}
+      </RouterLink>
+      <RouterLink v-if="rideTo" :to="rideTo" class="buyer-venue__chip">
+        <Icon icon="solar:map-arrow-right-bold" aria-hidden="true" />
+        {{ t('buyerXp.common.ride') }}
+      </RouterLink>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { useI18n } from 'vue-i18n'
@@ -59,7 +72,7 @@ import KkooMediaImg from '@/components/kkoo/KkooMediaImg.vue'
 
 const { t } = useI18n()
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     name: string
     address?: string
@@ -82,6 +95,30 @@ withDefaults(
 
 const emit = defineEmits<{ view: [] }>()
 const imageError = ref(false)
+
+const showShopForMe = computed(() => Boolean(props.sendTo) && props.kind !== 'hotel')
+
+const openLabel = computed(() => {
+  switch (props.kind) {
+    case 'restaurant':
+      return t('buyerXp.common.openMenu')
+    case 'hotel':
+      return t('buyerXp.common.openStay')
+    default:
+      return t('buyerXp.common.openShop')
+  }
+})
+
+const openIcon = computed(() => {
+  switch (props.kind) {
+    case 'restaurant':
+      return 'solar:chef-hat-bold'
+    case 'hotel':
+      return 'solar:bed-bold'
+    default:
+      return 'solar:shop-bold'
+  }
+})
 
 function onMainClick() {
   emit('view')

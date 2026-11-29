@@ -85,11 +85,12 @@
             :key="'h-' + i"
             :name="venueName(h)"
             :address="venueAddress(h)"
-            :meta="venueMeta(h)"
+            :meta="hotelMeta(h)"
             :image-url="venueImageUrl(h)"
             :image-is-logo="venueImageIsLogo(h)"
             kind="hotel"
             icon="solar:bed-bold"
+            :ride-to="rideLinkFor(h)"
             :detail-to="venueLink('hotel', h)"
           />
         </div>
@@ -117,6 +118,7 @@ import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import { discoveryApi } from '@/api/discovery'
 import { formatApiError } from '@/utils/formatApiError'
+import { hotelTypicalReadyLabel } from '@/utils/buyerFormat'
 import { formatBuyerDistance } from '@/utils/buyerFormat'
 import { venueImageIsLogo, venueImageUrl } from '@/utils/assetUrl'
 import { venueDetailLink, type VenueVertical } from '@/utils/buyerDetailLinks'
@@ -190,6 +192,11 @@ function venueMeta(row: Record<string, unknown>) {
   const dist = formatBuyerDistance(row.distance_km ?? row.distance)
   const open = row.is_open === true ? t('buyerXp.common.openNow') : row.is_open === false ? t('buyerXp.common.closed') : ''
   return [dist, open].filter(Boolean).join(' · ')
+}
+
+function hotelMeta(row: Record<string, unknown>) {
+  const typical = hotelTypicalReadyLabel(row.prep_time_minutes, t)
+  return [venueMeta(row), typical].filter(Boolean).join(' · ')
 }
 
 function venueLink(vertical: VenueVertical, row: Record<string, unknown>) {

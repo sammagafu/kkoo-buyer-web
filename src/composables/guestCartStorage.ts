@@ -6,7 +6,6 @@ export type GuestCartLine = {
   title: string
   unitPrice: number
   imageUrl?: string
-  requiresPrescription?: boolean
   sellerId?: number | null
 }
 

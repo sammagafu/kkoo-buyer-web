@@ -52,23 +52,6 @@ export const buyerVerticalRoutes = [
     component: () => import('@/views/web/WebGroceries.vue'),
   },
   {
-    path: '/pharmacy',
-    name: 'buyer.pharmacy',
-    meta: {
-      title: setTitle('Pharmacy'),
-      description: 'Pharmacy and medicine delivery on KKOO — OTC and pharmacy stores.',
-      keywords: 'pharmacy delivery Tanzania, buy medicine online, KKOO pharmacy, OTC delivery',
-      ...buyerShell,
-    },
-    component: () => import('@/views/web/WebPharmacy.vue'),
-  },
-  {
-    path: '/pharmacy/reminders',
-    name: 'buyer.pharmacy.reminders',
-    meta: { title: setTitle('Medicine reminders'), ...authShell },
-    component: () => import('@/views/web/WebPharmacyReminders.vue'),
-  },
-  {
     path: '/services',
     name: 'buyer.services',
     meta: { title: setTitle('Services'), ...buyerShell },
@@ -83,7 +66,7 @@ export const buyerVerticalRoutes = [
   {
     path: '/send',
     name: 'buyer.send',
-    meta: { title: setTitle('Send me'), ...buyerShell },
+    meta: { title: setTitle('Shop for me'), ...buyerShell },
     component: () => import('@/views/web/WebSend.vue'),
   },
   {
@@ -134,13 +117,6 @@ export const buyerVerticalRoutes = [
     path: '/grocery/store/:sellerId',
     name: 'buyer.grocery.store',
     meta: { title: setTitle('Grocery store'), venueVertical: 'grocery', ...buyerShell },
-    component: () => import('@/views/web/WebVenueDetail.vue'),
-    props: true,
-  },
-  {
-    path: '/pharmacy/store/:sellerId',
-    name: 'buyer.pharmacy.store',
-    meta: { title: setTitle('Pharmacy store'), venueVertical: 'pharmacy', ...buyerShell },
     component: () => import('@/views/web/WebVenueDetail.vue'),
     props: true,
   },

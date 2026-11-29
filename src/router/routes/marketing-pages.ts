@@ -9,7 +9,7 @@ export const pagesRoutes = [
             description:
                 'KkooApp — buy, sell, deliver, and earn in one trusted ecosystem. Marketplace, POS, business tools, riders, referrals, and rewards for East Africa.',
             keywords:
-                'KKOO, KkooApp, Tanzania marketplace, Dar es Salaam, online shopping, food delivery, grocery, pharmacy, rides, escrow, rewards',
+                'KKOO, KkooApp, Tanzania marketplace, Dar es Salaam, online shopping, food delivery, grocery, rides, escrow, rewards',
         },
         component: () => import('@/views/marketing/LandingHousePage.vue'),
     },
@@ -90,6 +90,15 @@ export const pagesRoutes = [
                 'Discover hotels and stays on Kkoo. View rooms and offers and book where available.',
         },
         component: () => import('@/views/marketing/Hotels.vue'),
+    },
+    {
+        path: '/offer/:code',
+        name: 'pages.offer',
+        meta: {
+            title: setLandingTitle('Offer'),
+            description: 'Special offer on KkooApp. Shop now on the marketplace.',
+        },
+        component: () => import('@/views/marketing/OfferLanding.vue'),
     },
     {
         path: '/vouchers',

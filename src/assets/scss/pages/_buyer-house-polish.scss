@@ -645,7 +645,7 @@ html.theme-dark {
   .buyer-xp .buyer-venue__actions--grid,
   .buyer-xp .buyer-venue__actions--row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     width: 100%;
     min-width: 0;
     gap: 0.5rem;
@@ -653,20 +653,30 @@ html.theme-dark {
   }
 
   .buyer-xp .buyer-venue__actions .buyer-venue__chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
     justify-self: stretch;
     width: 100%;
     max-width: none;
     min-width: 0;
-    min-height: 2.35rem;
+    min-height: 2.45rem;
     padding: 0.5rem 0.45rem;
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     box-sizing: border-box;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
+  .buyer-xp .buyer-venue__actions .buyer-venue__chip .iconify {
+    flex-shrink: 0;
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
   .buyer-xp .buyer-venue__actions .buyer-venue__chip--primary {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
 }

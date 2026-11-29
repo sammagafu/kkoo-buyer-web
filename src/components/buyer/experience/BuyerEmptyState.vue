@@ -49,7 +49,7 @@ const props = withDefaults(
     /** compact = home sections; page = full vertical directory; default = mid */
     size?: 'default' | 'compact' | 'page'
     /** Color accent by vertical */
-    tone?: 'default' | 'grocery' | 'eats' | 'pharmacy' | 'search' | 'cart'
+    tone?: 'default' | 'grocery' | 'eats' | 'search' | 'cart'
     flush?: boolean
   }>(),
   {

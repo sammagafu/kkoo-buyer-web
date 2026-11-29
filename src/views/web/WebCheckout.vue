@@ -70,6 +70,32 @@
           />
         </b-form-group>
 
+        <div v-if="needsDeliveryLocation" class="mb-3">
+          <p class="webcheckout-block__meta mb-2">{{ t('buyerXp.checkout.fleetHint') }}</p>
+          <div class="buyer-btn-row">
+            <button
+              type="button"
+              class="buyer-venue__chip"
+              :class="{ 'buyer-venue__chip--primary': deliveryType === 'normal' }"
+              @click="deliveryType = 'normal'"
+            >
+              {{ t('buyerXp.checkout.standardEv') }} · {{ formatMoney(standardFee) }}
+            </button>
+            <button
+              type="button"
+              class="buyer-venue__chip"
+              :class="{ 'buyer-venue__chip--primary': deliveryType === 'express' }"
+              :disabled="!expressEligible"
+              @click="deliveryType = 'express'"
+            >
+              {{ t('buyerXp.checkout.express') }}
+              ·
+              {{ expressEligible ? formatMoney(expressFee) : t('buyerXp.checkout.expressUnavailable') }}
+            </button>
+          </div>
+          <p v-if="expressEligible" class="small text-muted mt-2 mb-0">{{ t('buyerXp.checkout.expressHint') }}</p>
+        </div>
+
         <div v-if="fulfillmentType === 'dine_in'" class="mb-0">
           <SeatCountPicker
             v-model="partySize"
@@ -79,31 +105,6 @@
             :above-max-limit="200"
           />
         </div>
-      </div>
-
-      <div v-if="needsRx" class="webcheckout-block">
-        <b-alert variant="info" show class="mb-3">
-          <p class="mb-2 fw-semibold">{{ t('buyerXp.checkout.rxRequired') }}</p>
-          <p class="mb-0 small">{{ t('buyerXp.checkout.rxHint') }}</p>
-        </b-alert>
-        <b-form-group :label="t('buyerXp.checkout.uploadRx')" class="mb-0">
-          <div class="buyer-btn-row">
-            <label class="buyer-venue__chip mb-0" :class="{ 'opacity-50': uploadingRx || !isAuthenticated }">
-              <Icon icon="solar:camera-add-bold" class="me-1" />
-              {{ uploadingRx ? t('buyerXp.checkout.uploadingRx') : t('buyerXp.checkout.uploadRx') }}
-              <input
-                type="file"
-                accept="image/*,.pdf"
-                class="d-none"
-                :disabled="uploadingRx || !isAuthenticated"
-                @change="onRxFile"
-              />
-            </label>
-          </div>
-          <p v-if="prescriptionIds.length" class="small text-success mb-0 mt-2">
-            {{ t('buyerXp.checkout.rxAttached', { count: prescriptionIds.length }) }}
-          </p>
-        </b-form-group>
       </div>
 
       <div v-if="hasPreorderItems" class="webcheckout-block">
@@ -143,13 +144,31 @@
         </button>
         <div v-if="showExtras" class="webcheckout-extras">
           <b-form-group :label="t('buyerXp.checkout.giftVoucher')" label-for="gift-voucher" class="mb-3">
-            <b-form-input
-              id="gift-voucher"
-              v-model="giftVoucherCode"
-              type="text"
-              :placeholder="t('buyerXp.checkout.giftVoucherPlaceholder')"
-              :disabled="!isAuthenticated"
-            />
+            <div class="d-flex gap-2">
+              <b-form-input
+                id="gift-voucher"
+                v-model="giftVoucherCode"
+                type="text"
+                :placeholder="t('buyerXp.checkout.giftVoucherPlaceholder')"
+                :disabled="!isAuthenticated || applyingVoucher"
+                @keyup.enter="applyVoucher"
+              />
+              <button
+                type="button"
+                class="buyer-venue__chip buyer-venue__chip--primary"
+                :disabled="!isAuthenticated || applyingVoucher || !giftVoucherCode.trim()"
+                @click="applyVoucher"
+              >
+                {{ applyingVoucher ? t('buyerXp.checkout.applyingVoucher') : t('buyerXp.checkout.applyVoucher') }}
+              </button>
+            </div>
+            <p v-if="voucherAppliedAmount > 0" class="small text-success mt-2 mb-0">
+              {{ t('buyerXp.checkout.voucherApplied', { amount: formatMoney(voucherAppliedAmount) }) }}
+              <button type="button" class="btn btn-link btn-sm p-0 ms-1" @click="clearVoucher">
+                {{ t('buyerXp.checkout.clearVoucher') }}
+              </button>
+            </p>
+            <p v-else-if="voucherError" class="small text-danger mt-2 mb-0">{{ voucherError }}</p>
           </b-form-group>
           <b-form-checkbox
             v-if="loyaltyPointsAvailable"
@@ -181,7 +200,12 @@
       </footer>
 
       <p v-if="orderMessage" class="buyer-xp-toast buyer-xp-toast--ok mt-2 mb-0">{{ orderMessage }}</p>
-      <p v-if="orderError" class="buyer-xp-toast buyer-xp-toast--err mt-2 mb-0">{{ orderError }}</p>
+      <div v-if="orderError" class="buyer-xp-toast buyer-xp-toast--err mt-2 mb-0 d-flex align-items-start justify-content-between gap-2">
+        <span>{{ orderError }}</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" @click="placeOrder">
+          {{ t('buyerXp.checkout.retryOrder') }}
+        </button>
+      </div>
     </section>
   </div>
 </template>
@@ -192,13 +216,14 @@ import { useRoute, useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import SeatCountPicker from '@/components/buyer/SeatCountPicker.vue'
 import KkooAccountButton from '@/components/auth/KkooAccountButton.vue'
-import { addressesApi, ordersUserApi, cartApi, paymentsApi } from '@/api'
+import { addressesApi, ordersUserApi, cartApi, paymentsApi, logisticsPublicApi, logisticsBuyerApi } from '@/api'
+import { promotionsApi } from '@/api/promotions'
 import { rewardsUserApi } from '@/api/rewards'
-import { pharmacyApi } from '@/api/pharmacy'
 import type { PaymentMethodRow } from '@/api/payments'
 import { useAuthStore } from '@/stores/auth'
 import { useI18n } from 'vue-i18n'
 import { useWebCart, buildSellerConfigs } from '@/composables/useWebCart'
+import { useInShopFulfillment } from '@/composables/useInShopFulfillment'
 import { catalogPublicApi } from '@/api/catalog'
 import { useAddToCart, type CartableProduct } from '@/composables/useAddToCart'
 import { setPendingShareCode, takePendingShareCode } from '@/composables/usePendingShareCode'
@@ -213,10 +238,10 @@ const router = useRouter()
 const { t } = useI18n()
 const { itemCount, formattedTotal, loadCart, cartItems } = useWebCart()
 const { addProduct: addProductToCart } = useAddToCart()
+const { fulfillmentMode } = useInShopFulfillment()
 
 const loadingAddresses = ref(false)
 const placingOrder = ref(false)
-const uploadingRx = ref(false)
 const paymentMethodsLoading = ref(false)
 const orderMessage = ref('')
 const orderError = ref('')
@@ -226,18 +251,24 @@ const deliveryLocationText = ref('')
 const partySize = ref(2)
 const paymentMethod = ref('')
 const paymentMethods = ref<PaymentMethodRow[]>([])
-const prescriptionIds = ref<number[]>([])
 const giftVoucherCode = ref('')
+const voucherType = ref<'gift_voucher' | 'discount_code' | ''>('')
+const voucherAppliedAmount = ref(0)
+const voucherError = ref('')
+const applyingVoucher = ref(false)
 const useLoyaltyPoints = ref(false)
 const loyaltyBalance = ref(0)
 const maxLoyaltyPoints = ref(0)
 const loyaltyLoading = ref(false)
 const showExtras = ref(false)
 const scheduledFor = ref('')
+const deliveryType = ref<'normal' | 'express'>('normal')
+const standardFee = ref(1500)
+const expressFee = ref(3000)
+const expressEligible = ref(false)
 
 const isAuthenticated = computed(() => auth.isAuthenticated)
 
-const needsRx = computed(() => cartItems.value.some((i) => i.requiresPrescription))
 const hasPreorderItems = computed(() => cartItems.value.some((i) => i.isPreorder))
 const checkoutChannel = computed<'marketplace' | 'microsite'>(() => {
   if (route.path.toLowerCase().includes('/store/')) return 'microsite'
@@ -263,7 +294,6 @@ const loyaltyPointsAvailable = computed(
 
 function checkoutVertical(): string {
   const path = route.path.toLowerCase()
-  if (path.includes('/pharmacy') || needsRx.value) return 'pharmacy'
   if (path.includes('/eats') || path.includes('/restaurant')) return 'food'
   if (path.includes('/grocery')) return 'grocery'
   return 'marketplace'
@@ -314,7 +344,7 @@ async function refreshLoyaltyQuote() {
 }
 
 const fulfillmentType = computed<FulfillmentType>(() => {
-  const raw = String(route.query.fulfillment || '').toLowerCase()
+  const raw = String(route.query.fulfillment || fulfillmentMode.value || '').toLowerCase()
   if (raw === 'delivery' || raw === 'pickup' || raw === 'dine_in') return raw
   return ''
 })
@@ -364,9 +394,74 @@ const selectedPaymentMethod = computed(() =>
   paymentMethods.value.find((m) => m.code === paymentMethod.value),
 )
 
+const selectedDeliveryFee = computed(() =>
+  deliveryType.value === 'express' && expressEligible.value ? expressFee.value : standardFee.value,
+)
+
+function formatMoney(v: number) {
+  return new Intl.NumberFormat('en-TZ', { style: 'currency', currency: 'TZS', maximumFractionDigits: 0 }).format(v)
+}
+
+function clearVoucher() {
+  giftVoucherCode.value = ''
+  voucherType.value = ''
+  voucherAppliedAmount.value = 0
+  voucherError.value = ''
+}
+
+async function applyVoucher() {
+  voucherError.value = ''
+  voucherAppliedAmount.value = 0
+  voucherType.value = ''
+  const code = giftVoucherCode.value.trim()
+  if (!code || !isAuthenticated.value) return
+  applyingVoucher.value = true
+  try {
+    const orderAmount = cartItems.value.reduce((sum, i) => {
+      if (i.total_price != null) return sum + Number(i.total_price)
+      const unit = Number(i.product?.price ?? i.product?.base_price ?? 0)
+      return sum + unit * Number(i.quantity ?? 1)
+    }, 0)
+    const { data } = await promotionsApi.apply(code, orderAmount)
+    const amount = Number(data?.discount_amount ?? 0)
+    if (data?.valid && amount > 0) {
+      giftVoucherCode.value = String(data.code ?? code)
+      voucherAppliedAmount.value = amount
+      voucherType.value = data.type === 'gift_voucher' ? 'gift_voucher' : 'discount_code'
+      showExtras.value = true
+      return
+    }
+    voucherError.value = t('buyerXp.checkout.voucherInvalid')
+  } catch (e: unknown) {
+    voucherError.value = formatApiError(e, t('buyerXp.checkout.voucherInvalid'))
+  } finally {
+    applyingVoucher.value = false
+  }
+}
+
+async function refreshDeliveryQuote() {
+  if (!needsDeliveryLocation.value) return
+  const addr = addresses.value.find((a) => a.id === selectedAddressId.value)
+  try {
+    const { data } = await logisticsPublicApi.deliveryQuote({
+      lat: addr?.latitude,
+      lng: addr?.longitude,
+    })
+    standardFee.value = Number(data?.standard_fee ?? data?.total_fee ?? 1500)
+    expressFee.value = Number(data?.express_fee ?? 3000)
+    expressEligible.value = data?.express_eligible === true
+    if (deliveryType.value === 'express' && !expressEligible.value) {
+      deliveryType.value = 'normal'
+    }
+  } catch {
+    standardFee.value = 1500
+    expressEligible.value = false
+    if (deliveryType.value === 'express') deliveryType.value = 'normal'
+  }
+}
+
 const canPlaceOrder = computed(() => {
   if (!isAuthenticated.value || placingOrder.value || itemCount.value === 0) return false
-  if (needsRx.value && prescriptionIds.value.length === 0) return false
   if (needsDeliveryLocation.value) {
     return Boolean(selectedAddressId.value || deliveryLocationText.value.trim())
   }
@@ -434,10 +529,28 @@ async function loadPaymentMethods() {
   try {
     const { data } = await paymentsApi.listMethods({ country_code: 'TZ' })
     // Only methods the backend marks enabled — never invent a local list.
+    // Checkout is mobile-money / online aggregator only (no cash, wallet, COD).
     paymentMethods.value = (data?.results ?? []).filter((m) => {
       if (m.is_enabled === false || !m.code) return false
       const code = String(m.code).toLowerCase()
-      return code !== 'wallet' && code !== 'kkoo_wallet' && code !== 'deposit_balance'
+      if (
+        code === 'wallet' ||
+        code === 'kkoo_wallet' ||
+        code === 'deposit_balance' ||
+        code === 'cash' ||
+        code === 'cod' ||
+        code === 'pay_on_delivery' ||
+        code === 'cash_plus_points'
+      ) {
+        return false
+      }
+      return (
+        m.kind === 'online' ||
+        m.provider === 'selcom' ||
+        code === 'selcom' ||
+        code === 'mobile_money' ||
+        code === 'mpesa'
+      )
     })
     const preferred =
       paymentMethods.value.find((m) => m.code === 'selcom') ??
@@ -460,37 +573,12 @@ async function loadPaymentMethods() {
   }
 }
 
-async function onRxFile(ev: Event) {
-  const input = ev.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file) return
-  uploadingRx.value = true
-  orderError.value = ''
-  try {
-    const formData = new FormData()
-    formData.append('file', file)
-    const rxSellerId = cartItems.value.find((i) => i.requiresPrescription)?.seller_id
-    if (rxSellerId != null && Number(rxSellerId) > 0) {
-      formData.append('seller_id', String(rxSellerId))
-    }
-    const { data } = await pharmacyApi.uploadPrescription(formData)
-    if (data?.id) prescriptionIds.value = [...prescriptionIds.value, data.id]
-  } catch (e: unknown) {
-    orderError.value = formatApiError(e, 'Could not upload prescription.')
-  } finally {
-    uploadingRx.value = false
-    input.value = ''
-  }
-}
-
 async function placeOrder() {
   orderError.value = ''
   orderMessage.value = ''
 
   if (!canPlaceOrder.value) {
-    if (needsRx.value && prescriptionIds.value.length === 0) {
-      orderError.value = 'Upload a valid prescription for Rx medicines.'
-    } else if (needsDeliveryLocation.value) {
+    if (needsDeliveryLocation.value) {
       orderError.value = 'Add a saved address or type a delivery location.'
     } else if (fulfillmentType.value === 'dine_in') {
       orderError.value = 'Enter a valid party size (1–200).'
@@ -525,32 +613,47 @@ async function placeOrder() {
     }
 
     if (giftVoucherCode.value.trim()) {
-      payload.gift_voucher_code = giftVoucherCode.value.trim()
+      if (voucherType.value === 'discount_code') {
+        payload.discount_code = giftVoucherCode.value.trim()
+      } else {
+        payload.gift_voucher_code = giftVoucherCode.value.trim()
+      }
     }
     if (useLoyaltyPoints.value && maxLoyaltyPoints.value > 0) {
       payload.use_loyalty_points = maxLoyaltyPoints.value
-    }
-    if (prescriptionIds.value.length) {
-      payload.prescription_ids = [...prescriptionIds.value]
     }
     const shareCode = takePendingShareCode()
     if (shareCode) {
       payload.share_code = shareCode
     }
 
+    const deliveryFeeTotal = needsDeliveryLocation.value ? selectedDeliveryFee.value : 0
     const sellerConfigs = buildSellerConfigs(cartItems.value, {
       fulfillmentType: fulfillmentType.value || undefined,
+      deliveryFeeTotal,
     })
     if (sellerConfigs.length) {
       payload.seller_configs = sellerConfigs
-      const feeSum = sellerConfigs.reduce((s, c) => s + (Number(c.delivery_fee) || 0), 0)
-      if (feeSum > 0) payload.delivery_fee = feeSum
+    }
+    if (needsDeliveryLocation.value) {
+      payload.delivery_type = deliveryType.value
+      payload.delivery_fee = deliveryFeeTotal
     }
 
     const { data: order } = await ordersUserApi.create(payload)
     const orderId =
       (order as { id?: number })?.id ??
       (order as { order_id?: number })?.order_id
+    const orderRef =
+      (order as { order_number?: string })?.order_number ??
+      (order as { id?: number })?.id
+    if (needsDeliveryLocation.value && orderRef != null) {
+      try {
+        await logisticsBuyerApi.requestDelivery(orderRef)
+      } catch {
+        // Payment webhook still opens the job to the EV fleet.
+      }
+    }
 
     const method = selectedPaymentMethod.value
     if (method?.kind === 'online' && method.is_enabled !== false) {
@@ -559,7 +662,27 @@ async function placeOrder() {
         (order as { order_number?: string })?.order_number
       if (orderRef != null) {
         try {
-          const { data: pay } = await paymentsApi.initiateSelcom(orderRef)
+          let redirectUrl: string | undefined
+          let cancelUrl: string | undefined
+          if (orderId != null) {
+            const successHref = router.resolve({
+              name: 'buyer.order',
+              params: { id: String(orderId) },
+              query: { placed: '1', payment: 'success' },
+            }).href
+            const cancelHref = router.resolve({
+              name: 'buyer.order',
+              params: { id: String(orderId) },
+              query: { placed: '1', payment: 'cancelled' },
+            }).href
+            redirectUrl = new URL(successHref, window.location.origin).toString()
+            cancelUrl = new URL(cancelHref, window.location.origin).toString()
+          }
+          const { data: pay } = await paymentsApi.initiateSelcom(
+            orderRef,
+            redirectUrl,
+            cancelUrl,
+          )
           if (pay?.payment_gateway_url) {
             window.location.href = pay.payment_gateway_url
             return
@@ -576,8 +699,7 @@ async function placeOrder() {
       }
     }
 
-    prescriptionIds.value = []
-    giftVoucherCode.value = ''
+    clearVoucher()
     useLoyaltyPoints.value = false
     await cartApi.clear()
     await loadCart()
@@ -588,7 +710,8 @@ async function placeOrder() {
     }
     orderMessage.value = t('buyerXp.checkout.orderPlaced')
   } catch (e: unknown) {
-    orderError.value = formatApiError(e, t('buyerXp.checkout.couldNotPlace'))
+    const msg = formatApiError(e, t('buyerXp.checkout.couldNotPlace'))
+    orderError.value = msg || t('buyerXp.checkout.checkConnection')
   } finally {
     placingOrder.value = false
   }
@@ -596,6 +719,11 @@ async function placeOrder() {
 
 watch(selectedAddressId, (id) => {
   if (id != null) deliveryLocationText.value = ''
+  void refreshDeliveryQuote()
+})
+
+watch(needsDeliveryLocation, (needs) => {
+  if (needs) void refreshDeliveryQuote()
 })
 
 watch(cartItems, () => {
@@ -624,9 +752,17 @@ async function seedProductFromQuery() {
 }
 
 onMounted(() => {
+  const promo = String(route.query.promo ?? '').trim()
+  if (promo) {
+    giftVoucherCode.value = promo
+    showExtras.value = true
+  }
   void seedProductFromQuery()
     .then(() => loadCart())
-    .then(() => refreshLoyaltyQuote())
+    .then(async () => {
+      await refreshLoyaltyQuote()
+      if (promo && isAuthenticated.value) await applyVoucher()
+    })
   void loadAddresses()
   void loadPaymentMethods()
   void loadLoyalty()
