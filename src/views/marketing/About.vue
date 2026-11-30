@@ -17,20 +17,19 @@
             decoding="async"
           />
           <div class="about-open__wash" aria-hidden="true" />
-        </div>
-
-        <div class="about-open__ink">
-          <p class="about-open__place">{{ t('trust.aboutBadgeTitle') }}</p>
-          <p class="about-open__brand">{{ t('trust.aboutBrand') }}</p>
-          <h1 id="about-hero-title" class="about-open__title">{{ t('trust.aboutTitle') }}</h1>
-          <p class="about-open__lead">{{ t('trust.aboutLead') }}</p>
-          <div class="about-open__cta">
-            <LhButton as="router-link" :to="buyerRoutes.marketplace" variant="primary" size="lg" with-well>
-              {{ t('trust.aboutCtaShop') }}
-            </LhButton>
-            <LhButton as="router-link" :to="buyerRoutes.merchant" variant="secondary" size="lg">
-              {{ t('trust.aboutCtaSell') }}
-            </LhButton>
+          <div class="about-open__ink">
+            <p class="about-open__place">{{ t('trust.aboutBadgeTitle') }}</p>
+            <p class="about-open__brand">{{ t('trust.aboutBrand') }}</p>
+            <h1 id="about-hero-title" class="about-open__title">{{ t('trust.aboutTitle') }}</h1>
+            <p class="about-open__lead">{{ t('trust.aboutLead') }}</p>
+            <div class="about-open__cta">
+              <LhButton as="router-link" :to="buyerRoutes.marketplace" variant="primary" size="lg" with-well>
+                {{ t('trust.aboutCtaShop') }}
+              </LhButton>
+              <LhButton as="router-link" :to="buyerRoutes.merchant" variant="secondary" size="lg">
+                {{ t('trust.aboutCtaSell') }}
+              </LhButton>
+            </div>
           </div>
         </div>
       </section>
@@ -201,28 +200,30 @@ const featuredCities = computed(() =>
 
 /* —— OPEN / HERO —— */
 .about-open {
-  display: grid;
-  gap: 0;
+  display: block;
 }
 
 .about-open__stage {
   position: relative;
   width: 100%;
-  min-height: min(68vh, 38rem);
-  max-height: 44rem;
+  min-height: min(88vh, 42rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   overflow: hidden;
   background: var(--lh-media-fallback, #e8e8e8);
 }
 
 .about-open__img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  min-height: min(68vh, 38rem);
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 32%;
   transform: scale(1.04);
-  animation: about- ken 18s ease-in-out infinite alternate;
+  animation: about-ken 18s ease-in-out infinite alternate;
 }
 
 .about-open__wash {
@@ -231,14 +232,15 @@ const featuredCities = computed(() =>
   background:
     linear-gradient(
       to top,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 92%, transparent) 0%,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 35%, transparent) 38%,
-      transparent 62%
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 96%, transparent) 0%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 72%, transparent) 28%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 28%, transparent) 52%,
+      transparent 72%
     ),
     linear-gradient(
       105deg,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 55%, transparent) 0%,
-      transparent 48%
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 48%, transparent) 0%,
+      transparent 46%
     );
   pointer-events: none;
 }
@@ -247,12 +249,12 @@ const featuredCities = computed(() =>
   position: relative;
   z-index: 1;
   width: min(100% - var(--about-gutter) * 2, var(--about-max));
-  margin: -4.5rem auto 0;
-  padding: 0 0 clamp(2.5rem, 7vw, 4.5rem);
+  margin: 0 auto;
+  padding: clamp(4.5rem, 12vh, 7rem) 0 clamp(1.35rem, 3.5vw, 2.25rem);
 }
 
 .about-open__place {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.5rem;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -264,7 +266,7 @@ const featuredCities = computed(() =>
 .about-open__brand {
   margin: 0;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(3.2rem, 12vw, 7.5rem);
+  font-size: clamp(2.85rem, 11vw, 6.75rem);
   font-weight: 800;
   letter-spacing: -0.06em;
   line-height: 0.88;
@@ -273,22 +275,22 @@ const featuredCities = computed(() =>
 }
 
 .about-open__title {
-  margin: 0.55rem 0 0;
-  max-width: 11ch;
+  margin: 0.4rem 0 0;
+  max-width: 14ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(1.7rem, 4.8vw, 3.1rem);
+  font-size: clamp(1.55rem, 4.2vw, 2.75rem);
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 1.02;
+  line-height: 1.05;
   color: var(--lh-text, #1a1a1a);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
 
 .about-open__lead {
-  margin: 1.1rem 0 0;
+  margin: 0.75rem 0 0;
   max-width: 34rem;
-  font-size: clamp(1rem, 1.7vw, 1.15rem);
-  line-height: 1.5;
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  line-height: 1.45;
   color: var(--lh-text-muted, #3d3d3d);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
 }
@@ -297,7 +299,7 @@ const featuredCities = computed(() =>
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  margin-top: 1.5rem;
+  margin-top: 1.1rem;
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
 }
 
@@ -305,7 +307,7 @@ const featuredCities = computed(() =>
 .about-manifesto {
   width: min(100% - var(--about-gutter) * 2, var(--about-max));
   margin: 0 auto;
-  padding: clamp(3rem, 8vw, 5.5rem) 0;
+  padding: clamp(1.75rem, 4.5vw, 2.75rem) 0 clamp(2.25rem, 5.5vw, 3.5rem);
   border-top: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
 }
 
