@@ -1748,12 +1748,14 @@ html[data-bs-theme='dark'] .lh-root .lh-process-card__num {
 .trust-page__card {
   padding: 1.25rem;
   border-radius: 1.25rem;
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: color-mix(in srgb, var(--lh-surface, #fff) 92%, var(--lh-text, #1a1a1a) 8%);
+  border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
+  color: var(--lh-text, #1a1a1a);
 
   h2 {
     margin: 0 0 0.5rem;
     font-size: 1.1rem;
+    color: var(--lh-text, #1a1a1a);
   }
 
   p {
