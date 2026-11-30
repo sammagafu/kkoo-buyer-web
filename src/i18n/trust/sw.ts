@@ -47,18 +47,67 @@ export default {
     downloadRidesTitle: 'KkooApp kwa wapelekaji',
     downloadRidesBody: 'Ona kazi zilizo karibu nawe, fuata njia hadi mwisho, na uone mapato yako yakiongezeka.',
     aboutKicker: 'Kampuni',
+    aboutBrand: 'KkooApp',
     aboutTitle: 'Imejengwa Dar es Salaam.',
     aboutLead:
-      'KkooApp inaunganisha wanunuzi, wauzaji na wapelekaji kwenye jukwaa moja — dhamana ya kurudishiwa pesa ndani ya saa 24, ufuatiliaji wa moja kwa moja, na zana zinazowajibisha biashara ya ndani.',
+      'KkooApp inaunganisha wanunuzi, wauzaji na wapelekaji kwenye jukwaa moja — dhamana ya kurudishiwa pesa ndani ya saa 24 kwa kila agizo linalostahili.',
+    aboutImageAlt: 'Ununuzi na biashara ya ndani kwenye KkooApp',
+    aboutBadgeLabel: 'Makao makuu',
+    aboutBadgeTitle: 'Dar es Salaam',
+    aboutCtaShop: 'Anza kununua',
+    aboutCtaSell: 'Uza kwenye KkooApp',
+    aboutStoryKicker: 'Hadithi',
+    aboutStoryTitle: 'Reli za biashara kwa miji ya Afrika Mashariki.',
+    aboutStoryBody:
+      'KkooApp ilianza pale biashara tayari iko — masoko, maduka, na mitaa ya Dar. Tunaunganisha mahitaji, usafirishaji, na zana za wauzaji ili biashara za ndani ziweze kuuza kwa malipo yaliyo wazi na wanunuzi waamini kila agizo.',
     aboutMissionTitle: 'Dhamira',
     aboutMissionBody:
       'Kufanya biashara ya kila siku iwe ya kuaminika: dhamana ya saa 24 kwa wanunuzi, malipo yaliyo wazi kwa wauzaji, na kazi ya haki kwa wapelekaji.',
-    aboutWhatTitle: 'Tunachojenga',
+    aboutWhatTitle: 'Bidhaa',
     aboutWhatBody:
-      'Programu kuu ya kununua na kutuma, zana za wauzaji na KkooApp POS, na mtandao wa wapelekaji — utambulisho, malipo, na loyalty pamoja.',
-    aboutWhyTitle: 'Kwa nini ina maana',
+      'Akaunti moja ya kununua, kula, kutuma, na kusafiri — pamoja na zana kwa maduka na wapelekaji.',
+    aboutBuildTitle: 'Tunachoendesha sasa',
+    aboutBuild: {
+      1: {
+        title: 'Nunua na peleka',
+        copy: 'Soko, chakula, mboga, vifurushi, na safari katika uzoefu mmoja wa mnunuzi.',
+      },
+      2: {
+        title: 'Uza na endesha',
+        copy: 'Duka, katalogi, POS, stoo, na malipo kwa wauzaji na migahawa.',
+      },
+      3: {
+        title: 'Sogeza na chuma',
+        copy: 'Kazi kwa riders na couriers zenye maelezo wazi na mapato yanayoonekana.',
+      },
+    },
+    aboutWhyTitle: 'Uaminifu',
     aboutWhyBody:
-      'Masoko ya Afrika Mashariki yana nguvu lakini yana upungufu wa miundombinu ya pamoja. KkooApp ndiyo tabaka hilo — kutoka vibanda vya Kariakoo hadi mlangoni kwako.',
+      'Masoko ya ndani yanahitaji reli za pamoja — kutoka vibanda vya Kariakoo hadi mlangoni kwako.',
+    aboutPromiseTitle: 'Kwa nini watu wanabaki',
+    aboutPromise: {
+      1: {
+        title: 'Refund ya saa 24',
+        copy: 'Agizo lisilo sahihi au lisilofika lina njia ya kurudishiwa pesa mnunuzi anaweza kutumia.',
+      },
+      2: {
+        title: 'Ufuatiliaji wa moja kwa moja',
+        copy: 'Fuata rider anapokuwa njiani — chini ya kukisia, chini ya migogoro.',
+      },
+      3: {
+        title: 'Malipo yaliyo wazi',
+        copy: 'Maduka na riders wanaona walichopata na lini pesa inahamia.',
+      },
+    },
+    aboutSafetyLink: 'Soma jinsi usalama unavyofanya kazi →',
+    aboutCitiesTitle: 'Tuko wapi',
+    aboutCitiesLead: 'Live Tanzania kwanza. Tunapanuka mji baada ya mji.',
+    aboutCoverageLink: 'Angalia eneo kamili →',
+    aboutCtaKicker: 'Jiunge',
+    aboutCtaTitle: 'Jenga nasi — au unganisha API.',
+    aboutCtaLead: 'Ajira kwa waendeshaji na wajenzi. Partner API kwa hoteli, matukio, na menyu.',
+    aboutCtaCareers: 'Angalia ajira',
+    aboutCtaPartners: 'Partner API',
     aboutEntity: '{entity} inaendesha KkooApp kutoka {place} (BRELA Na. {brela}).',
     safetyKicker: 'Usalama',
     safetyTitle: 'Usalama ni sehemu ya bidhaa.',
