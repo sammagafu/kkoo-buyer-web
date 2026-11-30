@@ -48,7 +48,10 @@ describe('runSequentialImports', () => {
     expect(totalCreated).toBe(2)
     expect(lines[0]).toMatch(/^ok\.csv:/)
     expect(lines[1]).toMatch(/^bad\.csv:/)
-    expect(lines[1].toLowerCase()).toMatch(/couldn|import failed|network/i)
+    // Locale-aware: EN "couldn't…", SW "check your internet…", FR "échec…"
+    expect(lines[1].toLowerCase()).toMatch(
+      /couldn|import failed|network|internet|connexion|muunganisho|échec|umeshindwa/i,
+    )
     expect(lines[2]).toMatch(/^ok2\.csv:/)
   })
 
@@ -94,7 +97,8 @@ describe('runSequentialImports', () => {
 describe('formatImportBatchSummary', () => {
   it('joins per-file lines with file count prefix', () => {
     const summary = formatImportBatchSummary(2, ['a.csv: 1 added', 'b.csv: 2 added'])
-    expect(summary).toMatch(/2 file/)
+    // Locale-aware: EN "2 files…", SW "Faili 2…", FR "2 fichier…"
+    expect(summary).toMatch(/2\s*(file|fichier)|Faili 2/i)
     expect(summary).toContain('a.csv:')
     expect(summary).toContain('b.csv:')
   })
@@ -108,7 +112,7 @@ describe('importSummaryLinesFromStrings', () => {
   it('parses filename prefix into label and marks failures', () => {
     const lines = importSummaryLinesFromStrings([
       'good.csv: 3 added',
-      'bad.csv: Couldn’t import this file',
+      'bad.csv: import failed',
     ])
     expect(lines[0]).toEqual({ label: 'good.csv', text: '3 added', ok: true })
     expect(lines[1]?.ok).toBe(false)
