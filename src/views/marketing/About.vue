@@ -232,15 +232,24 @@ const featuredCities = computed(() =>
   background:
     linear-gradient(
       to top,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 96%, transparent) 0%,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 72%, transparent) 28%,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 28%, transparent) 52%,
-      transparent 72%
+      var(--lh-bg, #f2f2f2) 0%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 94%, transparent) 18%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 78%, transparent) 36%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 42%, transparent) 56%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 12%, transparent) 74%,
+      transparent 88%
     ),
     linear-gradient(
-      105deg,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 48%, transparent) 0%,
-      transparent 46%
+      108deg,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 88%, transparent) 0%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 62%, transparent) 28%,
+      color-mix(in srgb, var(--lh-primary, #5c308f) 18%, transparent) 48%,
+      transparent 68%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--lh-inverse, #3b1a5a) 28%, transparent) 0%,
+      transparent 28%
     );
   pointer-events: none;
 }
@@ -259,7 +268,8 @@ const featuredCities = computed(() =>
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--lh-text-muted, #3d3d3d);
+  color: var(--lh-eyebrow, #3b1a5a);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 70%, transparent);
   animation: about-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -271,6 +281,9 @@ const featuredCities = computed(() =>
   letter-spacing: -0.06em;
   line-height: 0.88;
   color: var(--lh-primary, #5c308f);
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 85%, transparent),
+    0 10px 28px color-mix(in srgb, var(--lh-bg, #f2f2f2) 55%, transparent);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
 }
 
@@ -283,6 +296,7 @@ const featuredCities = computed(() =>
   letter-spacing: -0.045em;
   line-height: 1.05;
   color: var(--lh-text, #1a1a1a);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 75%, transparent);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
 
@@ -291,7 +305,8 @@ const featuredCities = computed(() =>
   max-width: 34rem;
   font-size: clamp(0.98rem, 1.6vw, 1.12rem);
   line-height: 1.45;
-  color: var(--lh-text-muted, #3d3d3d);
+  color: var(--lh-text, #1a1a1a);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 70%, transparent);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
 }
 

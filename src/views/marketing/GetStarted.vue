@@ -80,7 +80,7 @@
           </div>
 
           <!-- Buyer wizard -->
-          <form v-else class="gs-form" @submit.prevent="onPrimary">
+          <form v-else class="gs-form" novalidate @submit.prevent="onPrimary">
             <div class="gs-form-head">
               <button type="button" class="gs-back" @click="goBack">← {{ t('landingHouse.modal.back') }}</button>
               <p class="gs-step">{{ t('landingHouse.modal.stepOf', { current: buyerStep, total: 3 }) }}</p>
@@ -98,7 +98,7 @@
               </li>
             </ol>
 
-            <div v-show="buyerStep === 1" class="gs-pane">
+            <div v-if="buyerStep === 1" class="gs-pane">
               <p class="gs-panel-hint">{{ t('landingHouse.modal.profileHint') }}</p>
               <label class="lh-field">
                 <span>{{ t('landingHouse.modal.name') }}</span>
@@ -107,7 +107,6 @@
                   name="name"
                   autocomplete="name"
                   :placeholder="t('landingHouse.modal.namePlaceholder')"
-                  required
                 />
               </label>
               <label class="lh-field">
@@ -122,7 +121,7 @@
               </label>
             </div>
 
-            <div v-show="buyerStep === 2" class="gs-pane">
+            <div v-else-if="buyerStep === 2" class="gs-pane">
               <p class="gs-panel-hint">{{ t('landingHouse.modal.phoneHint') }}</p>
               <label class="lh-field">
                 <span>{{ t('landingHouse.modal.phone') }}</span>
@@ -133,7 +132,6 @@
                   inputmode="tel"
                   autocomplete="tel"
                   :placeholder="t('landingHouse.modal.phonePlaceholder')"
-                  required
                 />
               </label>
               <label class="gs-check">
@@ -147,7 +145,7 @@
               </label>
             </div>
 
-            <div v-show="buyerStep === 3" class="gs-pane">
+            <div v-else-if="buyerStep === 3" class="gs-pane">
               <p class="gs-panel-hint">
                 {{ t('landingHouse.modal.otpHint', { phone: displayPhone }) }}
               </p>
@@ -160,7 +158,6 @@
                   autocomplete="one-time-code"
                   maxlength="8"
                   :placeholder="t('landingHouse.modal.otpPlaceholder')"
-                  required
                 />
               </label>
               <p v-if="debugOtp" class="gs-debug">{{ t('landingHouse.modal.testOtp', { code: debugOtp }) }}</p>
@@ -447,7 +444,7 @@ onBeforeUnmount(() => {
 }
 
 .gs-shell {
-  width: min(100% - var(--gs-pad) * 2, 70rem);
+  width: min(100% - var(--gs-pad) * 2, 74rem);
   margin-inline: auto;
   display: grid;
   gap: clamp(1.5rem, 4vw, 2.5rem);
@@ -456,7 +453,7 @@ onBeforeUnmount(() => {
 
 @media (min-width: 960px) {
   .gs-shell {
-    grid-template-columns: minmax(0, 1fr) minmax(20rem, 24.5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 28.5rem);
   }
 }
 
@@ -514,17 +511,18 @@ onBeforeUnmount(() => {
 }
 
 .gs-panel {
-  padding: clamp(1.15rem, 3vw, 1.5rem);
+  padding: clamp(1.35rem, 3.4vw, 1.85rem);
   border-radius: var(--lh-radius-xl, 2rem);
   background: var(--lh-surface, #fff);
   border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
   color: var(--lh-text, #1a1a1a);
   box-shadow: var(--lh-shadow-soft, 0 10px 30px rgba(0, 0, 0, 0.05));
+  min-height: 22rem;
 }
 
 .gs-panel-title {
   margin: 0 0 0.45rem;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 750;
   letter-spacing: -0.02em;
 }
