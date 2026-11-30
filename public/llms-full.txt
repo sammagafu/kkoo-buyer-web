@@ -17,7 +17,6 @@ Contact: +255 788 419 991. Support: https://kkooapp.co.tz/support
 - [Hotels](https://kkooapp.co.tz/booking): Hotel and venue booking
 - [Discover](https://kkooapp.co.tz/discover): Places and services nearby
 - [Get started](https://kkooapp.co.tz/get-started): Create an account
-- [Personal](https://kkooapp.co.tz/personal): For everyday buyers
 
 ## Partners
 
@@ -25,7 +24,6 @@ Contact: +255 788 419 991. Support: https://kkooapp.co.tz/support
 - [Business](https://kkooapp.co.tz/business): Business tools
 - [Courier](https://kkooapp.co.tz/courier): Ride and delivery work
 - [Share and earn](https://kkooapp.co.tz/share-earn): Referrals
-- [Restaurants](https://kkooapp.co.tz/restaurants): Restaurant partners
 - [Partner register](https://kkooapp.co.tz/partners/register): API and partnerships
 
 ## Company
@@ -34,9 +32,6 @@ Contact: +255 788 419 991. Support: https://kkooapp.co.tz/support
 - [Safety](https://kkooapp.co.tz/safety)
 - [Coverage](https://kkooapp.co.tz/coverage)
 - [Careers](https://kkooapp.co.tz/careers)
-- [Press](https://kkooapp.co.tz/press)
-- [Investors](https://kkooapp.co.tz/investors)
-- [News](https://kkooapp.co.tz/news)
 - [Support](https://kkooapp.co.tz/support)
 - [Community](https://kkooapp.co.tz/community)
 

@@ -290,13 +290,14 @@ async function shareProduct() {
   }
 }
 
-async function addToCart() {
+async function addToCart(): Promise<boolean> {
   const p = product.value
-  if (!p || !selectedSkuId.value) return
+  if (!p || !selectedSkuId.value) return false
   await addProductToCart(
     { ...p, skus: [{ id: selectedSkuId.value }] },
     Math.max(1, quantity.value || 1),
   )
+  return true
 }
 
 async function addRelated(prod: GridProduct, quantity = 1) {

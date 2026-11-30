@@ -53,7 +53,7 @@
             Powered by <strong class="footer-text footer-text--sm">kkooapps</strong>
             <span class="footer__sep" aria-hidden="true">·</span>
             {{ t('landing.footerDevelopedBy') }}
-            <a href="https://neotelabs.com" target="_blank" rel="noopener noreferrer" class="footer-agency">{{ t('landing.footerAgencyName') }}</a>
+            <a href="http://neotelabs.co.tz/" target="_blank" rel="noopener noreferrer" class="footer-agency">{{ t('landing.footerAgencyName') }}</a>
           </p>
         </div>
       </div>

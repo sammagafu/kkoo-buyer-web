@@ -41,7 +41,7 @@
           <h6 class="hp-footer__heading">{{ t('landing.footerShop') }}</h6>
           <router-link :to="buyerRoutes.marketplace">{{ t('landing.navMarketplace') }}</router-link>
           <router-link :to="buyerRoutes.eats">{{ t('landing.navEats') }}</router-link>
-          <router-link :to="{ name: 'pages.hotels' }">{{ t('landing.navHotels') }}</router-link>
+          <router-link :to="buyerRoutes.booking">{{ t('landing.navBooking') }}</router-link>
           <router-link :to="buyerRoutes.vouchers">{{ t('landing.navVouchers') }}</router-link>
         </div>
 
@@ -56,7 +56,7 @@
 
         <div class="hp-footer__col">
           <h6 class="hp-footer__heading">{{ t('landing.footerCompanyHelp') }}</h6>
-          <router-link :to="{ name: 'pages.app-homepage' }">{{ t('appHomepage.footerLink') }}</router-link>
+          <router-link :to="buyerRoutes.about">{{ t('trust.navAbout') }}</router-link>
           <router-link :to="buyerRoutes.careers">{{ t('landing.footerCareers') }}</router-link>
           <router-link v-if="!isAuthenticated" :to="buyerRoutes.partnerRegister">
             {{ t('landing.footerPartnerApi') }}
@@ -90,7 +90,7 @@
         </small>
         <small class="hp-footer__credit">
           {{ t('landing.footerDevelopedBy') }}
-          <a href="https://neotelabs.com" target="_blank" rel="noopener noreferrer">{{ t('landing.footerAgencyName') }}</a>
+          <a href="http://neotelabs.co.tz/" target="_blank" rel="noopener noreferrer">{{ t('landing.footerAgencyName') }}</a>
         </small>
       </div>
     </div>

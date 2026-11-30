@@ -97,7 +97,7 @@ const headerAuthCta = computed(() =>
 
 const headerRef = ref<HTMLElement | null>(null)
 const megaOpen = ref(false)
-const megaFocus = ref(houseMegaSections[0]?.key ?? 'products')
+const megaFocus = ref<string>(houseMegaSections[0]?.key ?? 'products')
 
 const { isLandingPage } = useLandingScroll()
 

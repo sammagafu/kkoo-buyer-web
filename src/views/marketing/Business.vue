@@ -33,6 +33,7 @@
       :kicker="t('businessPage.sections.capabilities.kicker')"
       :title="t('businessPage.sections.capabilities.title')"
       :lead="t('businessPage.sections.capabilities.copy')"
+      head-mega
     >
       <MkFeatureList :items="capabilities" />
     </MkSection>
@@ -42,6 +43,7 @@
       :title="t('businessPage.sections.operatingFlow.title')"
       :lead="t('businessPage.sections.operatingFlow.copy')"
       section-class="mk-band"
+      head-mega
     >
       <MkProcessGrid :items="operatingFlowItems" />
     </MkSection>
@@ -50,6 +52,7 @@
       :kicker="t('businessPage.businessTypes.kicker')"
       :title="t('businessPage.businessTypes.title')"
       :lead="t('businessPage.businessTypes.copy')"
+      head-mega
     >
       <MkProcessGrid :items="businessTypeItems" />
     </MkSection>
@@ -58,6 +61,7 @@
       :kicker="t('businessPage.faqs.kicker')"
       :title="t('businessPage.faqs.title')"
       section-class="mk-band"
+      head-mega
     >
       <div class="mk-faq">
         <details v-for="faq in faqs" :key="faq.question">

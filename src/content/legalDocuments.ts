@@ -86,7 +86,7 @@ export const legalDocuments = {
             type: 'ul',
             items: [
               'Prices, fees, taxes, delivery charges, and promotions are shown at checkout before you confirm. Currency and local payment methods may vary by market.',
-              'Through the end of 6 November 2026 (East Africa Time), purchases on the live service may be simulated. A simulated purchase is not a live charge. The WhatsApp receipt is labeled TEST receipt. After that date, placing an order or booking a ride or delivery authorises a real charge on the payment method you select when real payments are enabled.',
+              'When payments are in live mode, placing an order or booking a ride or delivery authorises a real charge on the payment method you select. Until live Selcom / mobile-money credentials are activated after App Store / Play approval, simulated purchases are not live charges and WhatsApp receipts are labeled TEST receipt.',
               'By placing an order or booking a ride/delivery, you authorise payment using your selected method (mobile money, card, wallet, or other available options), except where that purchase is expressly a simulated demo and the receipt says so.',
               'Where money-back or pay-on-delivery flows apply, refunds and settlement follow the rules shown in the app and our Refund Policy.',
               'Promotions, vouchers, loyalty points, and referral rewards are subject to their own programme rules and may be changed or withdrawn.',

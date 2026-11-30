@@ -545,7 +545,7 @@ async function loadHomeStores() {
 
 function groceryDetailLink(store: Store) {
   const id = store.seller_id ?? store.user_id
-  if (id == null || id === '') return undefined
+  if (id == null || String(id).trim() === '') return undefined
   return venueDetailLink('grocery', String(id))
 }
 

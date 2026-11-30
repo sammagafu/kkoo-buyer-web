@@ -2,14 +2,10 @@
 export const PUBLIC_MARKETING_ROUTE_PREFIX = 'pages.'
 
 export const PUBLIC_APP_PATH_PREFIXES = [
-  '/app',
-  '/personal',
   '/business',
   '/merchant',
   '/seller',
   '/join',
-  '/restaurants',
-  '/hotels',
   '/vouchers',
   '/share-earn',
   '/courier',
@@ -20,19 +16,16 @@ export const PUBLIC_APP_PATH_PREFIXES = [
   '/about',
   '/safety',
   '/coverage',
-  '/press',
-  '/investors',
-  '/news',
   '/support',
   '/partners',
   '/get-started',
+  '/offer',
   '/terms-of-use',
   '/privacy-policy',
   '/data-deletion',
   '/cookie-policy',
   '/refund-policy',
   '/acceptable-use',
-  '/pages',
   '/whatsapp',
 ] as const
 

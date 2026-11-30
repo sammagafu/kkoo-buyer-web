@@ -78,7 +78,7 @@ const rootRef = ref<HTMLElement | null>(null)
 
 .lh-hero__billboard {
   --lh-phi: 1.6180339887;
-  --lh-hero-module: clamp(2.6rem, 6.2vw, 4.75rem);
+  --lh-hero-module: clamp(2.85rem, 7vw, 5.25rem);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -115,9 +115,9 @@ const rootRef = ref<HTMLElement | null>(null)
 
 .lh-hero__lead {
   margin: 0;
-  max-width: 36ch;
+  max-width: 32ch;
   font-size: clamp(0.95rem, 1.4vw, 1.06rem);
-  line-height: 1.42;
+  line-height: 1.4;
 }
 
 .lh-hero__cta {

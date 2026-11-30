@@ -75,7 +75,7 @@
       <div class="lh-footer__meta-tools">
         <small class="lh-footer__credit">
           {{ t('landing.footerDevelopedBy') }}
-          <a href="https://neotelabs.com" target="_blank" rel="noopener noreferrer">{{
+          <a href="http://neotelabs.co.tz/" target="_blank" rel="noopener noreferrer">{{
             t('landing.footerAgencyName')
           }}</a>
         </small>
@@ -106,9 +106,6 @@ const companyLinks = [
   { name: 'pages.safety', labelKey: 'trust.navSafety' },
   { name: 'pages.coverage', labelKey: 'trust.navCoverage' },
   { name: 'pages.careers', labelKey: 'landing.footerCareers' },
-  { name: 'pages.news', labelKey: 'trust.navNews' },
-  { name: 'pages.press', labelKey: 'trust.navPress' },
-  { name: 'pages.investors', labelKey: 'trust.navInvestors' },
   { name: 'pages.partner-register', labelKey: 'landing.footerPartnerApi' },
 ] as const
 

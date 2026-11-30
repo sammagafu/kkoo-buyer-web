@@ -257,17 +257,20 @@ html[data-bs-theme='dark'] .lh-chrome {
 }
 
 .lh-section__title {
-  font-size: clamp(1.35rem, 2.8vw, 2.25rem);
-  max-width: 18ch;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  max-width: 14ch;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   color: var(--lh-text);
 }
 
 .lh-section__lead {
   margin-top: 0;
   color: var(--lh-text-muted);
-  font-size: var(--lh-text-lg);
-  line-height: 1.7;
-  max-width: 46ch;
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  line-height: 1.45;
+  max-width: 34ch;
 }
 
 .lh-reveal {

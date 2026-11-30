@@ -32,7 +32,7 @@ export function useBuyForMeStoreIndex() {
       const { data } = await discoveryApi.nearby({ lat, lng })
       ingest(index, (data?.restaurants ?? []) as StoreRow[], 'restaurant')
       ingest(index, (data?.hotels ?? []) as StoreRow[], 'hotel')
-      ingest(index, (data?.grocery_stores ?? []) as StoreRow[], 'grocery')
+      ingest(index, ((data?.shops ?? data?.grocery_stores) ?? []) as StoreRow[], 'grocery')
     } catch {
       // ignore
     }

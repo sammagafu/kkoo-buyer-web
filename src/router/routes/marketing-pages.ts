@@ -13,36 +13,22 @@ export const pagesRoutes = [
         },
         component: () => import('@/views/marketing/LandingHousePage.vue'),
     },
-    {
-        path: '/landing-premium',
-        name: 'pages.landing-premium',
-        meta: {
-            title: setLandingTitle('Premium'),
-            description:
-                'Shop and pay on the Kkoo buyers app. Run catalog, orders, delivery, and payouts on the Kkoo admin site.',
-        },
-        component: () => import('@/views/marketing/partials/LandingPremiumPage.vue'),
-    },
-    {
-        path: '/app',
-        name: 'pages.app-homepage',
-        meta: {
-            title: setLandingTitle('App & data'),
-            description:
-                'What the Kkoo apps do for you—marketplace, food, groceries, rides, and business tools—and why we ask for data. Read our privacy policy. No sign-in required.',
-        },
-        component: () => import('@/views/marketing/AppHomepage.vue'),
-    },
-    {
-        path: '/personal',
-        name: 'pages.personal',
-        meta: {
-            title: setLandingTitle('For You'),
-            description:
-                'Shop, order food and groceries, book rides with KkooApp. Pay with 24-hour money-back and insured delivery. Track orders and earn rewards. Share your link and earn when friends buy.',
-        },
-        component: () => import('@/views/marketing/Personal.vue'),
-    },
+    // Retired alternate landings / template demos → home
+    { path: '/landing-premium', redirect: { name: 'pages.landing' } },
+    { path: '/app', redirect: { name: 'pages.landing' } },
+    { path: '/personal', redirect: { name: 'pages.landing' } },
+    { path: '/pages/starter', redirect: { name: 'pages.landing' } },
+    { path: '/pages/faqs', redirect: { name: 'pages.support' } },
+    { path: '/pages/coming-soon', redirect: { name: 'pages.landing' } },
+    { path: '/pages/timeline', redirect: { name: 'pages.landing' } },
+    { path: '/pages/pricing', redirect: { name: 'pages.landing' } },
+    { path: '/pages/maintenance', redirect: { name: 'pages.landing' } },
+    { path: '/press', redirect: { name: 'pages.about' } },
+    { path: '/investors', redirect: { name: 'pages.about' } },
+    { path: '/news', redirect: { name: 'pages.about' } },
+    // Marketing shells that duplicated real product routes
+    { path: '/restaurants', redirect: { name: 'buyer.eats' } },
+    { path: '/hotels', redirect: { name: 'buyer.booking' } },
     {
         path: '/business',
         name: 'pages.business',
@@ -70,26 +56,6 @@ export const pagesRoutes = [
     {
         path: '/tools',
         redirect: { name: 'pages.business' },
-    },
-    {
-        path: '/restaurants',
-        name: 'pages.restaurants',
-        meta: {
-            title: setLandingTitle('Restaurants'),
-            description:
-                'Browse restaurant menus and storefronts on Kkoo. Order for delivery or pickup where available.',
-        },
-        component: () => import('@/views/marketing/Restaurants.vue'),
-    },
-    {
-        path: '/hotels',
-        name: 'pages.hotels',
-        meta: {
-            title: setLandingTitle('Hotels'),
-            description:
-                'Discover hotels and stays on Kkoo. View rooms and offers and book where available.',
-        },
-        component: () => import('@/views/marketing/Hotels.vue'),
     },
     {
         path: '/offer/:code',
@@ -207,33 +173,6 @@ export const pagesRoutes = [
         component: () => import('@/views/marketing/Coverage.vue'),
     },
     {
-        path: '/press',
-        name: 'pages.press',
-        meta: {
-            title: setLandingTitle('Press & brand'),
-            description: 'KKOO press contacts and brand assets for media and partners.',
-        },
-        component: () => import('@/views/marketing/Press.vue'),
-    },
-    {
-        path: '/investors',
-        name: 'pages.investors',
-        meta: {
-            title: setLandingTitle('Investors'),
-            description: 'Investor information and contact for KKOO Technologies Limited.',
-        },
-        component: () => import('@/views/marketing/Investors.vue'),
-    },
-    {
-        path: '/news',
-        name: 'pages.news',
-        meta: {
-            title: setLandingTitle('News'),
-            description: 'KKOO news and product updates.',
-        },
-        component: () => import('@/views/marketing/News.vue'),
-    },
-    {
         path: '/support',
         name: 'pages.support',
         meta: {
@@ -343,52 +282,4 @@ export const pagesRoutes = [
         },
         component: () => import('@/views/marketing/AcceptableUse.vue'),
     },
-    {
-        path: '/pages/starter',
-        name: 'pages.welcome',
-        meta: {
-            title: setTitle('Welcome'),
-        },
-        component: () => import('@/views/pages/welcome.vue'),
-    },
-    {
-        path: '/pages/faqs',
-        name: 'pages.faqs',
-        meta: {
-            title: setTitle('FAQs'),
-        },
-        component: () => import('@/views/pages/faqs.vue'),
-    },
-    {
-        path: '/pages/coming-soon',
-        name: 'pages.coming-soon',
-        meta: {
-            title: setTitle('Coming Soon'),
-        },
-        component: () => import('@/views/pages/coming-soon.vue'),
-    },
-    {
-        path: '/pages/timeline',
-        name: 'pages.timeline',
-        meta: {
-            title: setTitle('Timeline'),
-        },
-        component: () => import('@/views/pages/timeline.vue'),
-    },
-    {
-        path: '/pages/pricing',
-        name: 'pages.pricing',
-        meta: {
-            title: setTitle('Pricing'),
-        },
-        component: () => import('@/views/pages/pricing.vue')
-    },
-    {
-        path: '/pages/maintenance',
-        name: 'pages.maintenance',
-        meta: {
-            title: setTitle('Maintenance'),
-        },
-        component: () => import('@/views/pages/maintenance.vue')
-    },
-];
+]

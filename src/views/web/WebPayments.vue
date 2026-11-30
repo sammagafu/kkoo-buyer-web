@@ -159,7 +159,7 @@ function summaryEntries(row?: PaymentReceiptRow | null) {
   return Object.entries(summary)
     .filter(([key, value]) => !skip.has(key) && String(value ?? '').trim() !== '')
     .map(([key, value]) => ({
-      label: key.replaceAll('_', ' '),
+      label: key.split('_').join(' '),
       value: String(value),
     }))
 }

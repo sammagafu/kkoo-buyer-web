@@ -6,6 +6,7 @@ export const discoveryApi = {
       restaurants?: Record<string, unknown>[]
       hotels?: Record<string, unknown>[]
       shops?: Record<string, unknown>[]
+      grocery_stores?: Record<string, unknown>[]
     }>('/discover/nearby/', { params })
   },
   hotelsNearby(params: { lat: number; lng: number }) {

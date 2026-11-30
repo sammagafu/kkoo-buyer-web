@@ -206,11 +206,12 @@ function venueLink(vertical: VenueVertical, row: Record<string, unknown>) {
 }
 
 function sendLink(row: Record<string, unknown>) {
+  const sellerId = row.seller_id ?? row.user_id
   return {
     name: 'buyer.send',
     query: {
       store: venueName(row),
-      seller_id: row.seller_id ?? row.user_id,
+      seller_id: sellerId == null ? undefined : String(sellerId),
     },
   }
 }

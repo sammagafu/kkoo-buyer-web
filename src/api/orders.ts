@@ -12,7 +12,8 @@ export const ordersUserApi = {
     delivery_zone?: string
     payment_method: string
     discount_code?: string
-    use_loyalty_points?: boolean
+    /** Points to redeem (backend accepts int; 0/omit = none). */
+    use_loyalty_points?: number
     share_code?: string
     gift_voucher_code?: string
     /** Idempotent order create (header Idempotency-Key also supported). */

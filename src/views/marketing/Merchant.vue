@@ -26,6 +26,7 @@
       :kicker="t('merchant.sections.why.kicker')"
       :title="t('merchant.sections.why.title')"
       :lead="t('merchant.sections.why.copy')"
+      head-mega
     >
       <MkFeatureList :items="benefits" />
     </MkSection>
@@ -34,11 +35,12 @@
       :kicker="t('merchant.sections.steps.kicker')"
       :title="t('merchant.sections.steps.title')"
       section-class="mk-band"
+      head-mega
     >
       <MkProcessGrid :items="stepItems" />
     </MkSection>
 
-    <MkSection :kicker="t('merchant.sections.faq.kicker')" :title="t('merchant.sections.faq.title')">
+    <MkSection :kicker="t('merchant.sections.faq.kicker')" :title="t('merchant.sections.faq.title')" head-mega>
       <div class="mk-faq">
         <details v-for="faq in faqs" :key="faq.question">
           <summary>{{ faq.question }}</summary>
