@@ -272,8 +272,12 @@ export const useAuthStore = defineStore('auth_store', () => {
     return user.value as User
   }
 
-  async function loginWithOtp(phone_number: string, otp_code: string) {
-    const { data } = await authApi.verifyOtp(phone_number, otp_code)
+  async function loginWithOtp(
+    phone_number: string,
+    otp_code: string,
+    options?: { first_name?: string; last_name?: string; language_preference?: string },
+  ) {
+    const { data } = await authApi.verifyOtp(phone_number, otp_code, options)
     const rawCodes = (data as { backup_codes?: unknown }).backup_codes
     if (Array.isArray(rawCodes)) {
       const list = rawCodes.map((x) => String(x)).filter((s) => s.trim().length > 0)

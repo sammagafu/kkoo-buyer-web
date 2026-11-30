@@ -50,9 +50,17 @@ export const authApi = {
       cooldown_seconds?: number
     }>('/users/otp/request/', body)
   },
-  /** POST /users/otp/verify/ – phone_number, otp_code → { user, tokens } */
-  verifyOtp(phone_number: string, otp_code: string) {
-    return client.post<LoginResponse>('/users/otp/verify/', { phone_number, otp_code })
+  /** POST /users/otp/verify/ – phone_number, otp_code → { user, tokens }. Names create the user on first verify. */
+  verifyOtp(
+    phone_number: string,
+    otp_code: string,
+    options?: { first_name?: string; last_name?: string; language_preference?: string },
+  ) {
+    const body: Record<string, string> = { phone_number, otp_code }
+    if (options?.first_name) body.first_name = options.first_name
+    if (options?.last_name) body.last_name = options.last_name
+    if (options?.language_preference) body.language_preference = options.language_preference
+    return client.post<LoginResponse>('/users/otp/verify/', body)
   },
   /** Legacy OTP path aliases on the backend. */
   requestOtpLegacy(phone_number: string, country_code?: string) {
