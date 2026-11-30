@@ -51,7 +51,7 @@ export default {
     aboutTitle: 'Construit à Dar.',
     aboutLead:
       'Acheteurs, vendeurs et livreurs sur une seule plateforme — avec remboursement 24 h sur chaque commande éligible.',
-    aboutImageAlt: 'Découvrir boutiques et lieux proches sur KkooApp',
+    aboutImageAlt: 'KkooApp à Dar es Salaam — le commerce local en mouvement',
     aboutBadgeLabel: 'Siège',
     aboutBadgeTitle: 'Dar es Salaam',
     aboutCtaShop: 'Commencer à acheter',

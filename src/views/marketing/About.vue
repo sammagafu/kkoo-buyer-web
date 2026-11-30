@@ -130,12 +130,12 @@ import MarketingLayout from '@/views/marketing/MarketingLayout.vue'
 import LhButton from '@/views/marketing/partials/house/LhButton.vue'
 import { companyLegal, coverageCities } from '@/config/company-trust'
 import { buyerRoutes } from '@/config/landing-links'
-import { serviceCardImage } from '@/config/landing-images'
+import { landingHeroImage } from '@/config/landing-images'
 
 const { t } = useI18n()
 
-/** Distinct from Merchant/shop hero — nearby discovery / local streets. */
-const heroImage = serviceCardImage('discovery')
+/** Distinct from Merchant shop portrait — city/commerce billboard asset. */
+const heroImage = landingHeroImage
 
 const buildItems = computed(() =>
   [1, 2, 3].map((n) => ({
@@ -226,7 +226,8 @@ const featuredCities = computed(() =>
   border-radius: var(--lh-radius-xl, 2rem);
   background: var(--lh-media-fallback, #e8e8e8);
   border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  min-height: 14rem;
 }
 
 .about-hero__media img {
@@ -234,6 +235,7 @@ const featuredCities = computed(() =>
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .about-hero__copy {
@@ -274,7 +276,8 @@ const featuredCities = computed(() =>
   .about-hero__media {
     order: 2;
     aspect-ratio: 4 / 5;
-    min-height: 28rem;
+    min-height: 26rem;
+    max-height: 34rem;
   }
 
   .about-hero__copy {
