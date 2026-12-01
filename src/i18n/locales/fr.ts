@@ -372,6 +372,12 @@ export default {
       'Téléchargez l’app acheteurs KkooApp, récupérez votre lien et commencez à gagner quand votre réseau achète sur KkooApp.',
     stats: {
       referralEarningsThisMonth: 'Revenus de parrainage ce mois-ci',
+      exampleCommissionPerOrder: 'Exemple de commission sur une commande type',
+      shareRateLabel: 'Taux Partager et gagner',
+      exampleOrderValue: 'Basé sur une commande type de {amount}',
+      livePricingChip: 'Tarifs plateforme en direct',
+      commissionPending: 'Chargement…',
+      upToPercent: 'Jusqu’à {percent} %',
       pointsReadyToRedeem: 'Points prêts à être utilisés',
       nextMilestone: 'Prochain palier : niveau de récompenses Premium',
       friendsJoined: '{count} amis ont rejoint',

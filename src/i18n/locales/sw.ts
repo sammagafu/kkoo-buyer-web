@@ -372,6 +372,12 @@ export default {
       'Pakua programu ya wanunuzi ya KkooApp, chukua kiungo chako, na anza kupata watu wako wanaponunua KkooApp.',
     stats: {
       referralEarningsThisMonth: 'Mapato ya rufaa mwezi huu',
+      exampleCommissionPerOrder: 'Mfano wa kamisheni kwa oda moja ya kawaida',
+      shareRateLabel: 'Kiwango cha Shiriki na upate',
+      exampleOrderValue: 'Kulingana na oda ya kawaida ya {amount}',
+      livePricingChip: 'Viwango halisi vya jukwaa',
+      commissionPending: 'Inapakia…',
+      upToPercent: 'Hadi {percent}%',
       pointsReadyToRedeem: 'Pointi tayari kwa kukombolewa',
       nextMilestone: 'Hatua inayofuata: daraja la zawadi Premium',
       friendsJoined: 'Marafiki {count} wamejiunga',

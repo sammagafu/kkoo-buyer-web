@@ -28,28 +28,28 @@
                 <div class="se-stat-row">
                   <div class="se-stat">
                     <Icon icon="solar:users-group-rounded-bold" class="se-stat-icon" aria-hidden="true" />
-                  <div>
-                      <strong>TZS 126,000</strong>
-                      <span>{{ t('shareEarn.stats.referralEarningsThisMonth') }}</span>
+                    <div>
+                      <strong>{{ exampleCommissionLabel }}</strong>
+                      <span>{{ t('shareEarn.stats.exampleCommissionPerOrder') }}</span>
                     </div>
                   </div>
                   <div class="se-stat se-stat--accent">
                     <Icon icon="solar:star-bold" class="se-stat-icon" aria-hidden="true" />
                     <div>
-                      <strong>3,480 pts</strong>
-                      <span>{{ t('shareEarn.stats.pointsReadyToRedeem') }}</span>
+                      <strong>{{ commissionRateLabel }}</strong>
+                      <span>{{ t('shareEarn.stats.shareRateLabel') }}</span>
                     </div>
                   </div>
                 </div>
                 <div class="se-progress-wrap">
-                  <p class="se-progress-label">{{ t('shareEarn.stats.nextMilestone') }}</p>
+                  <p class="se-progress-label">{{ exampleOrderLabel }}</p>
                   <div class="se-progress-bar">
-                    <div class="se-progress-fill" style="width: 62%;"></div>
+                    <div class="se-progress-fill" :style="{ width: progressWidth }"></div>
                   </div>
                 </div>
                 <div class="se-chip-row">
-                  <span class="se-chip">{{ t('shareEarn.stats.friendsJoined', { count: 12 }) }}</span>
-                  <span class="se-chip se-chip--gold">{{ t('shareEarn.stats.ordersAttributed', { count: 18 }) }}</span>
+                  <span class="se-chip">{{ t('shareEarn.stats.livePricingChip') }}</span>
+                  <span class="se-chip se-chip--gold">{{ t('landing.navShareEarn') }}</span>
                 </div>
               </div>
             </div>
@@ -150,13 +150,44 @@
 </template>
 
 <script setup lang="ts">
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import MarketingLayout from './MarketingLayout.vue'
 import LhButton from './partials/house/LhButton.vue'
 import shareEarnPlaceholder from '@/assets/images/landing/placeholders/share-earn-placeholder.svg'
+import { useKkooPricing } from '@/composables/useKkooPricing'
+import {
+  estimateCreatorOrderCommission,
+  formatCompactTzs,
+} from '@/utils/kkooPricing'
 
 const { t } = useI18n()
+const { config, source, load } = useKkooPricing()
+
+onMounted(() => {
+  void load()
+})
+
+const exampleCommissionLabel = computed(() => {
+  if (source.value !== 'live') return t('shareEarn.stats.commissionPending')
+  return formatCompactTzs(estimateCreatorOrderCommission(1, config.value), config.value.currency)
+})
+
+const commissionRateLabel = computed(() => {
+  if (source.value !== 'live') return '—'
+  const pct = config.value.creator.shareCommissionPercent
+  return t('shareEarn.stats.upToPercent', { percent: pct })
+})
+
+const exampleOrderLabel = computed(() => {
+  if (source.value !== 'live') return t('shareEarn.stats.nextMilestone')
+  return t('shareEarn.stats.exampleOrderValue', {
+    amount: formatCompactTzs(config.value.creator.avgOrderTzs, config.value.currency),
+  })
+})
+
+const progressWidth = computed(() => (source.value === 'live' ? '72%' : '40%'))
 
 const features = [
   { icon: 'solar:users-group-rounded-bold', titleKey: 'landing.shareEarnCard1Title', descKey: 'landing.shareEarnCard1Desc', variant: 'se-feat--purple' },
