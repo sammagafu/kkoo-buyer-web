@@ -2255,7 +2255,7 @@ export default {
       emptyTitle: 'Rien ici pour le moment',
       emptyMessage: 'Les vendeurs s’installent encore. Essayez Recherche, Food, ou revenez bientôt.',
       groceryEmptyTitle: 'Pas encore d’épiceries',
-      groceryEmptyMessage: 'Les épiceries rejoignent encore votre quartier. Essayez Recherche, Food ou Pharmacie.',
+      groceryEmptyMessage: 'Les épiceries rejoignent encore votre quartier. Essayez Recherche ou Food.',
       groceryEmptyEyebrow: 'Pas encore disponible',
       groceryEmptyHint1: 'Produits frais & essentiels',
       groceryEmptyHint2: 'Retrait ou livraison',
@@ -2272,7 +2272,7 @@ export default {
       emptyProductsTitle: 'Rayon vide pour l’instant',
       emptyProductsMessage: 'Cette boutique n’a pas encore d’articles. Parcourez une autre boutique ou Recherche.',
       groceryEmptyProductsTitle: 'Pas encore de courses dans cette boutique',
-      groceryEmptyProductsMessage: 'Essayez une autre épicerie, ou parcourez Food et Pharmacie.',
+      groceryEmptyProductsMessage: 'Essayez une autre épicerie, ou parcourez Food et Marketplace.',
     },
     products: {
       loading: 'Chargement…',
