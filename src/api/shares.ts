@@ -57,12 +57,22 @@ export const sharesApi = {
       payouts?: unknown[]
     }>('/shares/earnings/')
   },
-  requestPayout(body: { phone_number: string; amount?: number }) {
+  requestPayout(body: {
+    phone_number: string
+    amount?: number
+    method?: string
+    mno?: string
+    payout_method?: string
+  }) {
     return client.post<{
       ok?: boolean
       amount?: number
       phone_number?: string
       status?: string
+      rail?: string
+      mno?: string
+      method?: string
+      simulated?: boolean
       error?: string
     }>('/shares/payout-request/', body)
   },

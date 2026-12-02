@@ -39,6 +39,13 @@
 
     <section v-if="!loading && !error" class="buyer-detail-card">
       <BuyerSectionHeader :title="t('buyerXp.shareEarn.cashoutTitle')" :subtitle="t('buyerXp.shareEarn.cashoutBody')" />
+      <label class="share-earn-field-label" for="share-earn-payout-mno">Network</label>
+      <select id="share-earn-payout-mno" v-model="payoutMno" class="share-earn-field-input">
+        <option value="mpesa">M-Pesa (Vodacom)</option>
+        <option value="airtel">Airtel Money</option>
+        <option value="mixx">Mixx by Yas</option>
+        <option value="ezy">EzyPesa</option>
+      </select>
       <label class="share-earn-field-label" for="share-earn-payout-phone">{{ t('buyerXp.shareEarn.cashoutPhone') }}</label>
       <input
         id="share-earn-payout-phone"
@@ -48,7 +55,7 @@
         inputmode="tel"
         :placeholder="t('buyerXp.shareEarn.ctaPhonePlaceholder')"
       >
-      <p class="share-earn-hint">{{ t('buyerXp.shareEarn.cashoutMin') }}</p>
+      <p class="share-earn-hint">{{ t('buyerXp.shareEarn.cashoutMin') }} · Selcom to any MNO (MOCK simulates payout)</p>
       <div class="buyer-btn-row">
         <button
           type="button"
@@ -220,6 +227,7 @@ const referralShareText = ref('')
 const copiedReferral = ref(false)
 const copiedLink = ref(false)
 const payoutPhone = ref('')
+const payoutMno = ref('mpesa')
 const payoutBusy = ref(false)
 const payoutMsg = ref('')
 const payoutError = ref('')
@@ -322,8 +330,13 @@ async function requestPayout() {
   payoutError.value = ''
   payoutMsg.value = ''
   try {
-    await sharesApi.requestPayout({ phone_number: phone })
-    payoutMsg.value = t('buyerXp.shareEarn.cashoutSuccess')
+    const { data: payoutRes } = await sharesApi.requestPayout({
+      phone_number: phone,
+      method: payoutMno.value || 'mpesa',
+    })
+    payoutMsg.value = payoutRes?.simulated
+      ? `${t('buyerXp.shareEarn.cashoutSuccess')} (MOCK — simulated, no live Selcom)`
+      : t('buyerXp.shareEarn.cashoutSuccess')
     const { data } = await sharesApi.getEarnings()
     earnings.value = (data ?? null) as ShareEarningsPayload | null
   } catch (e) {
