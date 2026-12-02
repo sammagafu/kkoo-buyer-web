@@ -87,7 +87,7 @@ export const legalDocuments = {
             items: [
               'Prices, fees, taxes, delivery charges, and promotions are shown at checkout before you confirm. Currency and local payment methods may vary by market.',
               'When payments are in live mode, placing an order or booking a ride or delivery authorises a real charge on the payment method you select. Until live Selcom / mobile-money credentials are activated after App Store / Play approval, simulated purchases are not live charges and WhatsApp receipts are labeled TEST receipt.',
-              'By placing an order or booking a ride/delivery, you authorise payment using your selected method (mobile money, card, wallet, or other available options), except where that purchase is expressly a simulated demo and the receipt says so.',
+              'By placing an order or booking a ride/delivery, you authorise payment using your selected method (mobile money, card, or other available options). KKOO does not hold customer money in an in-app wallet — funds are processed by licensed banks and payment providers, except where that purchase is expressly a simulated demo and the receipt says so.',
               'Where money-back or pay-on-delivery flows apply, refunds and settlement follow the rules shown in the app and our Refund Policy.',
               'Promotions, vouchers, loyalty points, and referral rewards are subject to their own programme rules and may be changed or withdrawn.',
               'You are responsible for any customs duties, import fees, or third-party charges that apply to an order.',
@@ -472,7 +472,7 @@ export const legalDocuments = {
               'A receipt labeled TEST receipt is a simulated test payment. No money is taken, so there is no cash refund for that test charge.',
               'Act quickly: report issues from the order or trip screen as soon as you notice a problem.',
               'Provide clear evidence when requested (photos, videos, order number, description of the issue).',
-              `Refunds, where approved, are returned to the original payment method or ${BRAND} wallet, depending on how you paid and what the processor supports.`,
+              `Refunds, where approved, are returned to the original payment method (mobile money or card), depending on how you paid and what the processor supports.`,
               `Merchant-fulfilled goods remain the merchant’s responsibility for quality and legality; ${BRAND} helps coordinate disputes fairly.`,
             ],
           },
@@ -518,11 +518,11 @@ export const legalDocuments = {
         ],
       },
       {
-        title: '5. Vouchers, promotions, and wallet',
+        title: '5. Vouchers and promotions',
         blocks: [
           {
             type: 'p',
-            text: 'Promotional credit, referral bonuses, and gift vouchers follow their programme terms. Unused promotional value may expire. Cash refunds of promotional credit are generally not available.',
+            text: 'Promotional credit, referral bonuses, and gift vouchers follow their programme terms. KKOO does not operate a stored-value wallet — customer funds are held by licensed banks and payment providers. Unused promotional value may expire. Cash refunds of promotional credit are generally not available.',
           },
         ],
       },

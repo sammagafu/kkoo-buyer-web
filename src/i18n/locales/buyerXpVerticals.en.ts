@@ -110,7 +110,7 @@ export const buyerXpVerticals = {
     account: {
       orders: { title: 'Orders', subtitle: 'Track & history' },
       reservations: { title: 'Reservations', subtitle: 'Tables & hotels' },
-      wallet: { title: 'Wallet', subtitle: 'Balance & top-up' },
+      wallet: { title: 'My payments', subtitle: 'Mobile money & receipts' },
       payments: { title: 'My payments', subtitle: 'Receipts on WhatsApp' },
       rewards: { title: 'Rewards', subtitle: 'Up to 1% back · redeem on any order' },
       gamification: { title: 'XP & streaks', subtitle: 'Achievements' },
@@ -762,8 +762,8 @@ export const buyerXpVerticals = {
     },
   },
   wallet: {
-    overline: 'KKOO Wallet',
-    tagline: 'Pay faster at checkout and for Shop for me holds.',
+    overline: 'Payments',
+    tagline: 'KKOO does not hold customer money — pay at checkout with mobile money or card.',
     policyTagline:
       'Earn up to 1% back in KKOO Points on every purchase. Use your points on food, rides, shops, and more — up to 25% off your order.',
     balance: 'Balance',
@@ -776,7 +776,7 @@ export const buyerXpVerticals = {
     addMoney: 'Add money',
     processing: 'Processing…',
     emptyTitle: 'No transactions yet',
-    emptyMessage: 'Top up your wallet or pay at checkout — activity will show here.',
+    emptyMessage: 'Pay at checkout with mobile money or card — activity will show here.',
     depositInitiated: 'Deposit initiated.',
     depositFailed: 'Deposit failed',
   },

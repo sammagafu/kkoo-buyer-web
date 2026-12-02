@@ -131,7 +131,7 @@ export const buyerXpVerticalsSw = {
     account: {
       orders: { title: 'Maagizo', subtitle: 'Fuatilia' },
       reservations: { title: 'Uhifadhi', subtitle: 'Meza na hoteli' },
-      wallet: { title: 'Pochi', subtitle: 'Salio' },
+      wallet: { title: 'Malipo yangu', subtitle: 'Pesa simu na risiti' },
       payments: { title: 'Malipo yangu', subtitle: 'Risiti WhatsApp' },
       rewards: { title: 'Zawadi', subtitle: 'Hadi 1%' },
       gamification: { title: 'XP', subtitle: 'Mafanikio' },

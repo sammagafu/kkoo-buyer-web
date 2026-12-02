@@ -131,7 +131,7 @@ export const buyerXpVerticalsFr = {
     account: {
       orders: { title: 'Commandes', subtitle: 'Suivi & historique' },
       reservations: { title: 'Réservations', subtitle: 'Tables & hôtels' },
-      wallet: { title: 'Portefeuille', subtitle: 'Solde & recharge' },
+      wallet: { title: 'Mes paiements', subtitle: 'Mobile money & reçus' },
       payments: { title: 'Mes paiements', subtitle: 'Reçus WhatsApp' },
       rewards: { title: 'Récompenses', subtitle: 'Jusqu\'à 1 % · valable sur toute commande' },
       gamification: { title: 'XP & séries', subtitle: 'Succès' },

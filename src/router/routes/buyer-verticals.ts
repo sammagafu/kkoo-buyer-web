@@ -183,7 +183,7 @@ export const buyerVerticalRoutes = [
   {
     path: '/wallet',
     name: 'buyer.wallet',
-    redirect: { name: 'buyer.share-earn' },
+    redirect: { name: 'buyer.payments' },
   },
   {
     path: '/payments',
