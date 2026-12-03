@@ -109,7 +109,7 @@ function onKeydown(e: KeyboardEvent) {
 
 watch(modelValue, (open) => {
   document.body.style.overflow = open ? 'hidden' : ''
-  if (open && auth.isAuthenticated) void loadNotifications(true)
+  if (open && auth.isAuthenticated) void loadNotifications(false)
 })
 
 onMounted(() => window.addEventListener('keydown', onKeydown))

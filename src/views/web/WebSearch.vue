@@ -164,11 +164,12 @@ const suggestions = ref<SuggestItem[]>([])
 const popular = ref<string[]>(['Rice', 'Chicken', 'Bread', 'Milk', 'Phone charger'])
 const history = ref<string[]>([])
 const searching = ref(false)
+const hasSearched = ref(false)
 const showSuggest = ref(false)
 const addingId = ref<number | null>(null)
 let suggestTimer: ReturnType<typeof setTimeout> | null = null
 
-const hasResults = computed(() => query.value.length > 0 && (results.value.length > 0 || searching.value === false))
+const hasResults = computed(() => hasSearched.value && query.value.trim().length > 0 && !searching.value)
 
 function suggestIcon(type: string) {
   if (type === 'category') return 'solar:widget-4-bold'
@@ -178,7 +179,7 @@ function suggestIcon(type: string) {
 
 function formatPrice(val?: number | null) {
   if (val == null) return '—'
-  return new Intl.NumberFormat('en-TZ', { style: 'currency', currency: 'TZS', maximumFractionDigits: 0 }).format(val)
+  return `TZS ${Math.round(Number(val) || 0).toLocaleString('en-US')}`
 }
 
 function productImage(prod: Product) {
@@ -208,10 +209,23 @@ async function loadHistory() {
   if (!auth.isAuthenticated) return
   try {
     const { data } = await catalogSearchApi.getHistory()
-    history.value = (data?.search_history ?? [])
-      .map((term) => String(term ?? '').trim())
-      .filter((term) => term.length > 0)
-      .slice(0, 8)
+    const seen = new Set<string>()
+    const cleaned: string[] = []
+    for (const raw of data?.search_history ?? []) {
+      const term =
+        typeof raw === 'string'
+          ? raw.trim()
+          : typeof raw === 'object' && raw != null && 'query' in (raw as Record<string, unknown>)
+            ? String((raw as Record<string, unknown>).query ?? '').trim()
+            : ''
+      if (term.length < 2) continue
+      const key = term.toLowerCase()
+      if (seen.has(key)) continue
+      seen.add(key)
+      cleaned.push(term)
+      if (cleaned.length >= 8) break
+    }
+    history.value = cleaned
   } catch {
     history.value = []
   }
@@ -257,9 +271,10 @@ async function runSearch() {
   if (!q) return
   showSuggest.value = false
   searching.value = true
+  hasSearched.value = true
   results.value = []
   try {
-    if (auth.isAuthenticated) {
+    if (auth.isAuthenticated && q.length >= 2) {
       try {
         await catalogSearchApi.saveHistory(q)
         await loadHistory()
@@ -298,6 +313,7 @@ async function addProduct(prod: Product, quantity = 1) {
 watch(query, (q) => {
   if (suggestTimer) clearTimeout(suggestTimer)
   if (!q.trim()) {
+    hasSearched.value = false
     results.value = []
     suggestions.value = []
     showSuggest.value = false

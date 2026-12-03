@@ -229,6 +229,14 @@ body.authentication-bg {
       background: var(--kkoo-primary-hover) !important;
       border-color: var(--kkoo-primary-hover) !important;
     }
+
+    &:disabled {
+      background: #c9bed6 !important;
+      border-color: #c9bed6 !important;
+      color: #5c4b70 !important;
+      cursor: not-allowed !important;
+      opacity: 0.85 !important;
+    }
   }
 }
 

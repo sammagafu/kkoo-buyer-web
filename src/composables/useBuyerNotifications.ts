@@ -47,8 +47,16 @@ export function notificationLink(n: BuyerNotification) {
   }
   const rawId = data.order_id
   const id = typeof rawId === 'string' || typeof rawId === 'number' ? rawId : undefined
-  if (id !== undefined) return { name: 'buyer.orders' as const, query: { order: String(id) } }
+  if (id !== undefined) return { name: 'buyer.order' as const, params: { id: String(id) } }
   return { name: 'account.notifications' as const }
+}
+
+function isHiddenSystemNotification(n: BuyerNotification & { notification_type?: string }): boolean {
+  const type = String(n.notification_type ?? '').toLowerCase()
+  if (type === 'otp_delivery') return true
+  const title = String(n.title ?? '').toLowerCase()
+  if (title === 'verification code') return true
+  return false
 }
 
 export function useBuyerNotifications() {
@@ -61,7 +69,7 @@ export function useBuyerNotifications() {
     }
   }
 
-  async function loadNotifications(unreadOnly = true) {
+  async function loadNotifications(unreadOnly = false) {
     loading.value = true
     try {
       const [listRes, countRes] = await Promise.all([
@@ -70,7 +78,9 @@ export function useBuyerNotifications() {
       ])
       const raw = listRes.data
       const list = Array.isArray(raw) ? raw : (raw as { results?: BuyerNotification[] })?.results ?? []
-      items.value = list as BuyerNotification[]
+      items.value = (list as (BuyerNotification & { notification_type?: string })[]).filter(
+        (n) => !isHiddenSystemNotification(n),
+      )
       unreadCount.value = countRes.data?.unread_count ?? 0
     } catch {
       items.value = []

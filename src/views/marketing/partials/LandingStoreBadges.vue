@@ -1,6 +1,7 @@
 <template>
   <div class="lp-store-badges" :class="{ 'lp-store-badges--row': layout === 'row' }">
     <a
+      v-if="appLinks.marketplace.appStore"
       :href="appLinks.marketplace.appStore"
       target="_blank"
       rel="noopener noreferrer"
@@ -15,6 +16,15 @@
         <span class="lp-store-badge__brand">{{ t('landing.storeBadgeAppleBrand') }}</span>
       </span>
     </a>
+    <span v-else class="lp-store-badge" aria-disabled="true" style="opacity: 0.72; cursor: default;">
+      <span class="lp-store-badge__icon" aria-hidden="true">
+        <Icon icon="simple-icons:apple" />
+      </span>
+      <span class="lp-store-badge__text">
+        <span class="lp-store-badge__kicker">Coming soon</span>
+        <span class="lp-store-badge__brand">iPhone (iOS)</span>
+      </span>
+    </span>
     <a
       :href="appLinks.marketplace.googlePlay"
       target="_blank"

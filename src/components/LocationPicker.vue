@@ -6,7 +6,7 @@
         <h3 class="loc-title">Search, pin, and save a place for your orders.</h3>
         <p class="loc-copy">Search via Kkoo community maps and geocoding. Pin a place, name it, and contribute for others.</p>
       </div>
-      <span v-if="!mapsApiKey" class="loc-warning">Add VITE_GOOGLE_MAPS_API_KEY to enable maps.</span>
+      <span v-if="!mapsApiKey" class="loc-warning">Live map preview is temporarily unavailable.</span>
     </header>
 
     <div class="loc-search">
@@ -15,7 +15,7 @@
         v-model.trim="query"
         type="search"
         class="form-control loc-input"
-        :placeholder="mapsApiKey ? 'Search a place or address' : 'Add Google Maps key to search'"
+        :placeholder="mapsApiKey ? 'Search a place or address' : 'Enter a place name or landmark below'"
         :disabled="!mapsApiKey"
         @keyup.enter="fetchPredictions"
       />
@@ -50,8 +50,8 @@
           <Marker :options="{ position: center }" />
         </GoogleMap>
         <div v-else class="loc-map-placeholder">
-          <p class="mb-1 fw-semibold">Map preview</p>
-          <p class="small text-muted mb-0">Provide Google Maps API key to enable map search.</p>
+          <p class="mb-1 fw-semibold">Live map preview unavailable</p>
+          <p class="small text-muted mb-0">Enter your place name and delivery notes on the right to save it.</p>
         </div>
         <div class="loc-note mt-2">
           <p class="mb-1 fw-semibold">Selected</p>

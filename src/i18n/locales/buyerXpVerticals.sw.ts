@@ -73,7 +73,7 @@ export const buyerXpVerticalsSw = {
   hub: {
     servicesOverline: 'Huduma',
     servicesTitle: 'Mahali pamoja',
-    servicesTagline: 'Kama programu ya wanunuzi.',
+    servicesTagline: 'Nunua madukani, agiza chakula, weka chumba, au tuma kifurushi kote Tanzania.',
     shopAndMove: 'Nunua & tembea',
     accountSupport: 'Akaunti',
     accountSupportSub: 'Maagizo, zawadi, na msaada',
@@ -110,7 +110,7 @@ export const buyerXpVerticalsSw = {
       restricted: 'Imezuiliwa',
       openBuyer: 'Fungua mnunuzi',
       openSellerAccount: 'Fungua akaunti ya muuzaji',
-      sellOnKkoo: 'Uza kwenye KKOO',
+      sellOnKkoo: 'Uza kwenye KkooApp',
       openCrm: 'Fungua CRM',
       openAdmin: 'Fungua admin',
       switchHere: 'Badilisha hapa',
@@ -165,7 +165,7 @@ export const buyerXpVerticalsSw = {
     saveFailed: 'Imeshindwa kuhifadhi',
   },
   search: {
-    overline: 'Tafuta KKOO',
+    overline: 'Tafuta KkooApp',
     title: 'Pata chochote mjini',
     placeholder: 'Bidhaa, mboga, mikahawa…',
     recent: 'Utafutaji wa hivi karibuni',
@@ -187,7 +187,7 @@ export const buyerXpVerticalsSw = {
   },
   eats: {
     title: 'Chakula',
-    meta: 'Mikahawa karibu nawe — kula hapa, chukua, au uwasilishaji wa KKOO',
+    meta: 'Mikahawa karibu nawe — kula hapa, chukua, au uwasilishaji wa KkooApp',
     searchPlaceholder: 'Tafuta mikahawa au vyakula',
     backToRestaurants: 'Rudi kwenye mikahawa',
     fulfillmentLabel: 'Unataka chakula vipi?',
@@ -213,7 +213,7 @@ export const buyerXpVerticalsSw = {
     preOrderCheckout: 'Agiza mapema & malipo',
     addedDineIn: 'Imeongezwa. Kamilisha malipo kwa meza yako.',
     addedPickup: 'Imeongezwa. Chukua ukiwa tayari.',
-    addedDelivery: 'Imeongezwa. Omba KKOO boda ukiwa tayari.',
+    addedDelivery: 'Imeongezwa. Omba KkooApp boda ukiwa tayari.',
     comboCta: 'Tengeneza combo',
     comboTitle: 'Tengeneza combo',
     comboSub: 'Chaguo moja kwa wakati. Side na kinywaji si lazima.',
@@ -281,7 +281,7 @@ export const buyerXpVerticalsSw = {
     expressUnavailable: 'Chini ya km 5 tu',
     paymentRecommended: 'Inapendekezwa',
     loyaltyPolicyNote:
-      'Pata hadi 1% ya pointi za KKOO kila unaponunua. Tumia pointi zako kwa chakula, safari, maduka na zaidi — punguzo hadi 25% kwa agizo lako.',
+      'Pata hadi 1% ya pointi za KkooApp kila unaponunua. Tumia pointi zako kwa chakula, safari, maduka na zaidi — punguzo hadi 25% kwa agizo lako.',
   },
   orders: {
     title: 'Maagizo yako',
@@ -319,7 +319,7 @@ export const buyerXpVerticalsSw = {
     couldNotCancel: 'Haikuwezekana kufuta',
     deliveryFee: 'Ada ya uwasilishaji',
     discount: 'Punguzo',
-    pointsEarned: 'Pointi za KKOO ulizopata',
+    pointsEarned: 'Pointi za KkooApp ulizopata',
     pointsUnit: 'pts',
     pointsPending: 'Utapata baada ya malipo kuchukuliwa',
     fulfillment: 'Utekelezaji',
@@ -368,7 +368,7 @@ export const buyerXpVerticalsSw = {
   },
   ride: {
     brand: 'KKooApp Ride',
-    overline: 'KKOO Move',
+    overline: 'KkooApp Move',
     title: 'Unaenda wapi?',
     tagline: 'Boda, bajaj au gari — ona nauli kabla ya kuomba.',
     asideTitle: 'Usafiri salama mjini',
@@ -418,7 +418,7 @@ export const buyerXpVerticalsSw = {
     pickUpNow: 'Chukua sasa',
     forMe: 'Kwa ajili yangu',
     tripOptions: 'Chaguo za safari',
-    mapPreviewHint: 'Onyesho la ramani — ongeza VITE_GOOGLE_MAPS_API_KEY kwa ramani hai.',
+    mapPreviewHint: 'Onyesho la ramani halipatikani kwa sasa. Ingiza eneo la kuchukua na kupeleka hapa chini ili kuona nauli.',
     historyTitle: 'Safari zangu',
     historyMeta: 'Historia ya safari na vifurushi na ufuatiliaji',
     historyFilterLabel: 'Chuja safari',
@@ -498,7 +498,7 @@ export const buyerXpVerticalsSw = {
   flashSales: {
     overline: 'Muda mdogo',
     title: 'Mauzo ya haraka',
-    tagline: 'Ofa za umeme kwenye KKOO — chukua kabla hazijaisha.',
+    tagline: 'Ofa za umeme kwenye KkooApp — chukua kabla hazijaisha.',
     deals: 'ofa {count} | ofa {count}',
     viewDeals: 'Angalia ofa',
     emptyTitle: 'Hakuna mauzo ya haraka sasa',
@@ -580,9 +580,9 @@ export const buyerXpVerticalsSw = {
   },
   rewards: {
     tagline:
-      'Pata hadi 1% ya pointi za KKOO kila unaponunua. Tumia pointi zako kwa chakula, safari, maduka na zaidi — punguzo hadi 25% kwa agizo lako.',
+      'Pata hadi 1% ya pointi za KkooApp kila unaponunua. Tumia pointi zako kwa chakula, safari, maduka na zaidi — punguzo hadi 25% kwa agizo lako.',
     policyTagline:
-      'Pata hadi 1% ya pointi za KKOO kila unaponunua. Tumia pointi zako kwa chakula, safari, maduka na zaidi — punguzo hadi 25% kwa agizo lako.',
+      'Pata hadi 1% ya pointi za KkooApp kila unaponunua. Tumia pointi zako kwa chakula, safari, maduka na zaidi — punguzo hadi 25% kwa agizo lako.',
     cashoutTitle: 'Toa pointi',
     cashoutBody: 'Geuza pointi za rufaa na zawadi kuwa M-Pesa, Mixx, au Airtel Money.',
     cashoutCta: 'Omba malipo',
@@ -625,7 +625,7 @@ export const buyerXpVerticalsSw = {
   },
   wallet: {
     policyTagline:
-      'Pata hadi 1% ya pointi za KKOO kila unaponunua. Tumia pointi zako kwa chakula, safari, maduka na zaidi — punguzo hadi 25% kwa agizo lako.',
+      'Pata hadi 1% ya pointi za KkooApp kila unaponunua. Tumia pointi zako kwa chakula, safari, maduka na zaidi — punguzo hadi 25% kwa agizo lako.',
   },
   venue: {
     backTo: 'Rudi kwenye {label}',

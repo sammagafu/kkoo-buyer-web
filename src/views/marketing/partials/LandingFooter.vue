@@ -9,6 +9,7 @@
           <p class="hp-footer__tagline">{{ t('landing.footerTaglineShort') }}</p>
           <div class="hp-footer__stores">
             <a
+              v-if="appLinks.marketplace.appStore"
               :href="appLinks.marketplace.appStore"
               target="_blank"
               rel="noopener noreferrer"
@@ -16,6 +17,9 @@
             >
               {{ t('landing.footerAppStore') }}
             </a>
+            <span v-else class="hp-footer__store" aria-disabled="true" style="opacity: 0.72;">
+              iOS · Coming soon
+            </span>
             <a
               :href="appLinks.marketplace.googlePlay"
               target="_blank"

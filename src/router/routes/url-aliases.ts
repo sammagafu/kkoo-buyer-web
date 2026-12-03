@@ -12,6 +12,7 @@ function redirectToBiz(url: string, to: RouteLocationGeneric) {
 }
 
 export const urlAliasRoutes = [
+    { path: '/cart', redirect: { name: 'buyer.checkout' } },
     { path: '/login', redirect: { name: 'auth.sign-in' } },
     { path: '/register', redirect: { name: 'auth.sign-up' } },
     {

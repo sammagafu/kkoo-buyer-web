@@ -61,7 +61,7 @@
           </div>
           <div class="buyer-order-card-v2__foot">
             <div class="buyer-order-card-v2__total">
-              <span class="buyer-order-card-v2__total-label">{{ t('buyerXp.common.estimateTotal') }}</span>
+              <span class="buyer-order-card-v2__total-label">{{ orderTotalLabel(order) }}</span>
               <strong>{{ formatBuyerMoney(order.final_total ?? order.total_amount) }}</strong>
             </div>
             <div class="buyer-order-card-v2__actions">
@@ -147,11 +147,41 @@ function orderSummary(order: OrderRow) {
   return ''
 }
 
+function orderTotalLabel(order: OrderRow) {
+  const pay = String(order.payment_status ?? '').toLowerCase()
+  const st = String(order.status ?? '').toLowerCase()
+  if (pay === 'paid' || ['paid', 'confirmed', 'processing', 'shipped', 'delivered', 'completed'].includes(st)) {
+    return 'Total paid'
+  }
+  return 'Order total'
+}
+
+function extractItemName(it: Record<string, unknown>): string {
+  const direct = it.product_title ?? it.product_name ?? it.title ?? it.name
+  if (typeof direct === 'string' && direct.trim()) return direct.trim()
+  const prod = it.product as Record<string, unknown> | undefined
+  if (prod) {
+    const pName = prod.title ?? prod.name
+    if (typeof pName === 'string' && pName.trim()) return pName.trim()
+  }
+  if (typeof it.sku_snapshot === 'string' && it.sku_snapshot.trim()) {
+    try {
+      const parsed = JSON.parse(it.sku_snapshot)
+      const obj = Array.isArray(parsed) ? parsed[0] : parsed
+      const snapName = obj?.product?.title ?? obj?.product_title ?? obj?.title ?? obj?.name
+      if (typeof snapName === 'string' && snapName.trim()) return snapName.trim()
+    } catch {
+      // ignore malformed snapshot
+    }
+  }
+  return ''
+}
+
 function firstItemName(order: OrderRow) {
   const raw = order.items ?? order.order_items
   if (Array.isArray(raw) && raw.length > 0) {
-    const it = raw[0] as Record<string, unknown>
-    return String(it.product_title ?? it.title ?? it.name ?? `#${order.order_number || order.id}`)
+    const found = extractItemName(raw[0] as Record<string, unknown>)
+    if (found) return found
   }
   return `#${order.order_number || order.id}`
 }

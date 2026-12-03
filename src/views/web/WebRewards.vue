@@ -29,7 +29,10 @@
     </div>
 
     <section v-if="!loading && !error" class="buyer-rewards__panel">
-      <BuyerSectionHeader :title="t('buyerXp.rewards.cashoutTitle')" :subtitle="t('buyerXp.rewards.cashoutBody')" />
+      <BuyerSectionHeader :title="t('buyerXp.rewards.cashoutTitle')" :subtitle="cashoutSubtitle" />
+      <b-alert v-if="isMockPayments" variant="info" show class="mb-3 py-2 px-3 small">
+        <strong>Test mode:</strong> Mobile-money cash-outs (M-Pesa, Mixx by Yas, Airtel Money) are simulated while payments are in test mode — no live transfer will be sent.
+      </b-alert>
       <label class="buyer-rewards__field-label" for="rewards-cashout-points">{{ t('buyerXp.rewards.pointsAmount') }}</label>
       <input
         id="rewards-cashout-points"
@@ -138,11 +141,18 @@ import { useI18n } from 'vue-i18n'
 import { rewardsUserApi, type GiftVoucherRow } from '@/api/rewards'
 import { formatApiError } from '@/utils/formatApiError'
 import { formatBuyerMoney } from '@/utils/buyerFormat'
+import { usePaymentMode } from '@/composables/usePaymentMode'
 import BuyerSectionHeader from '@/components/buyer/experience/BuyerSectionHeader.vue'
 import BuyerHubCard from '@/components/buyer/experience/BuyerHubCard.vue'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
 
 const { t } = useI18n()
+const { isMockPayments, loadPaymentMode } = usePaymentMode()
+const cashoutSubtitle = computed(() =>
+  isMockPayments.value
+    ? 'Convert points to M-Pesa, Mixx by Yas, or Airtel Money (simulated in test mode — no live transfer).'
+    : t('buyerXp.rewards.cashoutBody'),
+)
 const loading = ref(false)
 const error = ref('')
 const balance = ref<{ total_balance?: number; available_balance?: number } | null>(null)
@@ -237,6 +247,7 @@ function formatTxDate(iso: string): string {
 }
 
 async function load() {
+  void loadPaymentMode()
   loading.value = true
   error.value = ''
   try {

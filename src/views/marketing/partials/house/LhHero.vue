@@ -63,26 +63,26 @@ const rootRef = ref<HTMLElement | null>(null)
 
 <style scoped>
 .lh-hero {
-  padding-block: clamp(3rem, 8vw, 6.5rem);
+  padding-block: clamp(1rem, 2.8vw, 2.25rem);
 }
 
 .lh-hero.lh-page {
-  width: min(100% - clamp(1.75rem, 5.5vw, 4rem), var(--lh-content-max, 72rem));
+  width: min(100% - clamp(1.25rem, 4.5vw, 4rem), var(--lh-content-max, 72rem));
 }
 
 .lh-hero__copy {
   container-type: inline-size;
-  gap: calc(1rem * var(--lh-phi, 1.618));
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.6rem, 3vw, 2.5rem);
+  gap: clamp(0.85rem, 2vw, 1.35rem);
+  padding: clamp(1.25rem, 2.6vw, 2.15rem) clamp(1.25rem, 2.6vw, 2.25rem);
 }
 
 .lh-hero__billboard {
   --lh-phi: 1.6180339887;
-  --lh-hero-module: clamp(2.85rem, 7vw, 5.25rem);
+  --lh-hero-module: clamp(2.05rem, 5.2vw, 3.85rem);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: calc(var(--lh-hero-module) / var(--lh-phi) / var(--lh-phi));
+  gap: clamp(0.45rem, 1.2vw, 0.85rem);
   font-size: var(--lh-hero-module);
 }
 
@@ -102,7 +102,7 @@ const rootRef = ref<HTMLElement | null>(null)
   font-size: 1em;
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.12;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -115,27 +115,43 @@ const rootRef = ref<HTMLElement | null>(null)
 
 .lh-hero__lead {
   margin: 0;
-  max-width: 32ch;
-  font-size: clamp(0.95rem, 1.4vw, 1.06rem);
+  max-width: 34ch;
+  font-size: clamp(0.92rem, 1.3vw, 1.04rem);
   line-height: 1.4;
 }
 
 .lh-hero__cta {
   gap: 0.5rem;
-  margin-top: 0;
+  margin-top: 0.1rem;
 }
 
 .lh-hero__assurance {
   margin: 0;
+  font-size: 0.82rem;
 }
 
 @media (min-width: 900px) {
   .lh-hero__copy {
-    padding: clamp(2.75rem, 5vw, 4.25rem) clamp(1.85rem, 3.2vw, 2.75rem);
+    padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1.65rem, 3vw, 2.5rem);
   }
 
   .lh-hero__grid {
-    min-height: 40rem;
+    min-height: clamp(28rem, 62vh, 34rem);
+  }
+}
+
+@media (max-width: 575px) {
+  .lh-hero {
+    padding-block: 0.75rem 1.25rem;
+  }
+
+  .lh-hero__copy {
+    padding: 1.1rem 1.05rem;
+    gap: 0.75rem;
+  }
+
+  .lh-hero__billboard {
+    --lh-hero-module: clamp(1.85rem, 7.6vw, 2.45rem);
   }
 }
 </style>

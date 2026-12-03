@@ -906,10 +906,17 @@ html[data-bs-theme='dark'] .lh-root .lh-process-card__num {
 
 .lh-cta__ghost.lh-btn--ghost {
   color: #fffaf6 !important;
-  border-color: rgba(255, 250, 246, 0.28) !important;
+  background: rgba(255, 250, 246, 0.1) !important;
+  border: 1.5px solid rgba(255, 250, 246, 0.6) !important;
+
+  .lh-btn__label,
+  svg {
+    color: #fffaf6 !important;
+  }
 
   &:hover:not(:disabled) {
-    background: rgba(255, 250, 246, 0.1) !important;
+    background: rgba(255, 250, 246, 0.2) !important;
+    border-color: #fffaf6 !important;
   }
 }
 
@@ -1426,6 +1433,8 @@ html[data-bs-theme='dark'] .lh-root .lh-process-card__num {
 
 .lh-header__lang-select,
 .lh-footer__lang-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   border: 1px solid var(--lh-border, rgba(0, 0, 0, 0.12));
   border-radius: 999px;

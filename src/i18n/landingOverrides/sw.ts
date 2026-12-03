@@ -19,9 +19,9 @@ export default {
     heroTrust1: 'Dhamana ya saa 24',
     heroTrust2: 'Ufuatiliaji wa GPS moja kwa moja',
     heroTrust3: 'Dhamana ya kurejeshewa pesa',
-    heroTrust4: 'M-Pesa, Airtel Money, Tigo Pesa',
+    heroTrust4: 'M-Pesa, Airtel Money, Mixx by Yas',
     heroTrustLine:
-      'Hakuna kadi · M-Pesa, Airtel Money au Tigo Pesa · Pesa yako imelindwa hadi uthibitisho wa usafirishaji',
+      'Hakuna kadi · M-Pesa, Airtel Money au Mixx by Yas · Pesa yako imelindwa hadi uthibitisho wa usafirishaji',
     whatsInsideHeadline: 'Nunua. Uza.',
     verticalsTitleAccent: 'Imelindwa.',
     verticalsSub:
@@ -53,7 +53,7 @@ export default {
       'Shiriki bidhaa au kiungo chako kutoka programu ya wanunuzi. Mtu anapojiunga au kununua kupitia wewe, KkooApp inafuatilia—unaona mapato kwenye programu na unalipwa kwa ratiba tunayochapisha.',
     influencerHowLabel: 'Jinsi inavyofanya kazi',
     influencerNote:
-      'M-Pesa, Airtel Money, Tigo Pesa au benki. Viwango vya kamisheni vinachapishwa wazi—hakuna chochote kilichofichwa.',
+      'M-Pesa, Airtel Money, Mixx by Yas au benki. Viwango vya kamisheni vinachapishwa wazi—hakuna chochote kilichofichwa.',
     influencerStep1Title: 'Shiriki kiungo chako',
     influencerStep1Desc:
       'Kutoka programu hadi WhatsApp, Hadithi, au wasifu. Mguso mmoja—bila copy-paste nyingi.',
@@ -74,7 +74,7 @@ export default {
       'Kamisheni inasasishwa watu wanapojiunga na kununua. Daima ujue unachostahili.',
     influencerPerk3Title: 'Malipo kwa njia ya ndani',
     influencerPerk3Desc:
-      'M-Pesa, Airtel Money, Tigo Pesa au benki—kwa tarehe za malipo tunazochapisha.',
+      'M-Pesa, Airtel Money, Mixx by Yas au benki—kwa tarehe za malipo tunazochapisha.',
     influencerPerksAria: 'Faida za programu ya shiriki na uipate',
     influencerCta: 'Pata kiungo chako kwenye programu',
     sellerTiersLabel: 'Viwango vya muuzaji kwenye KkooApp',
@@ -119,7 +119,7 @@ export default {
       'Mauzo ya wanachama pekee na agizo la pamoja na marafiki — watu wengi, bei bora. Programu inaratibu.',
     buyerFeature6Title: 'Lipa jinsi Afrika Mashariki inavyolipa',
     buyerFeature6Desc:
-      'M-Pesa, Airtel Money, Tigo Pesa. Hakuna kadi wala ada za ubadilishaji. Pesa ya simu unayotumia — sasa imelindwa.',
+      'M-Pesa, Airtel Money, Mixx by Yas. Hakuna kadi wala ada za ubadilishaji. Pesa ya simu unayotumia — sasa imelindwa.',
     ifYouSellLabel: 'JUKWAA LA WAUZAJI',
     ifYouSellHeadline1: 'Kukuza biashara yako',
     ifYouSellHeadline2: 'kwenye jukwaa moja.',

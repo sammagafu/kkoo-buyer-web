@@ -19,9 +19,9 @@ export default {
     heroTrust1: 'Garantie de remboursement 24 h',
     heroTrust2: 'Suivi GPS en direct',
     heroTrust3: 'Garantie de remboursement',
-    heroTrust4: 'M-Pesa, Airtel Money, Tigo Pesa',
+    heroTrust4: 'M-Pesa, Airtel Money, Mixx by Yas',
     heroTrustLine:
-      "Sans carte · M-Pesa, Airtel Money ou Tigo Pesa · Votre argent est protégé jusqu'à confirmation de livraison",
+      "Sans carte · M-Pesa, Airtel Money ou Mixx by Yas · Votre argent est protégé jusqu'à confirmation de livraison",
     whatsInsideHeadline: 'Achetez. Vendez.',
     verticalsTitleAccent: 'Protégé.',
     verticalsSub:
@@ -53,7 +53,7 @@ export default {
       'Partagez un produit ou votre lien depuis l’app acheteurs. Quand quelqu’un s’inscrit ou commande via vous, KkooApp le suit—vous voyez vos gains dans l’app et êtes payé selon notre calendrier publié.',
     influencerHowLabel: 'Comment ça marche',
     influencerNote:
-      'M-Pesa, Airtel Money, Tigo Pesa ou virement bancaire. Les taux de commission sont publiés—rien de caché dans les réglages.',
+      'M-Pesa, Airtel Money, Mixx by Yas ou virement bancaire. Les taux de commission sont publiés—rien de caché dans les réglages.',
     influencerStep1Title: 'Partagez votre lien',
     influencerStep1Desc:
       'Depuis l’app vers WhatsApp, Stories ou votre bio. Un tap—sans copier-coller compliqué.',
@@ -74,7 +74,7 @@ export default {
       'Les commissions se mettent à jour quand les gens rejoignent et achètent. Vous savez toujours ce qui vous est dû.',
     influencerPerk3Title: 'Payé à la locale',
     influencerPerk3Desc:
-      'M-Pesa, Airtel Money, Tigo Pesa ou banque—aux dates de paiement que nous publions.',
+      'M-Pesa, Airtel Money, Mixx by Yas ou banque—aux dates de paiement que nous publions.',
     influencerPerksAria: 'Avantages du programme partage et gains',
     influencerCta: 'Obtenir votre lien dans l’app',
     sellerTiersLabel: 'Niveaux vendeur sur KkooApp',
@@ -119,7 +119,7 @@ export default {
       'Ventes flash réservées aux membres et commandes groupées entre amis ou voisins — plus vous êtes nombreux, meilleur est le prix.',
     buyerFeature6Title: 'Payez comme l\'Afrique de l\'Est paie',
     buyerFeature6Desc:
-      'M-Pesa, Airtel Money, Tigo Pesa. Pas de carte ni de frais de conversion. L\'argent mobile que vous utilisez déjà — enfin protégé.',
+      'M-Pesa, Airtel Money, Mixx by Yas. Pas de carte ni de frais de conversion. L\'argent mobile que vous utilisez déjà — enfin protégé.',
     ifYouSellLabel: 'PLATEFORME VENDEUR',
     ifYouSellHeadline1: 'Développez votre activité',
     ifYouSellHeadline2: 'sur une plateforme pro.',

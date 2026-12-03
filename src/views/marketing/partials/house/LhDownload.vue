@@ -27,6 +27,7 @@
         <p>{{ t(activeTab.bodyKey) }}</p>
         <div class="lh-download__stores">
           <a
+            v-if="activeTab.links.appStore"
             :href="activeTab.links.appStore"
             class="lh-download__store"
             target="_blank"
@@ -38,6 +39,18 @@
               <strong>{{ t('trust.downloadStoreIphone') }}</strong>
             </span>
           </a>
+          <span
+            v-else
+            class="lh-download__store"
+            aria-disabled="true"
+            style="opacity: 0.72; cursor: default;"
+          >
+            <Icon icon="ic:baseline-apple" width="22" height="22" />
+            <span>
+              <small>Coming soon</small>
+              <strong>iPhone (iOS)</strong>
+            </span>
+          </span>
           <a
             :href="activeTab.links.googlePlay"
             class="lh-download__store"

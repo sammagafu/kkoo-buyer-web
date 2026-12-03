@@ -11,7 +11,7 @@
     <section class="buyer-detail-card">
       <p class="buyer-page-head__meta">
         One-time codes you can use at sign-in if you cannot receive a WhatsApp OTP. Each code works once. Store them in a
-        password manager or print them—KKOO cannot show the same codes again from the server after you leave this page.
+        password manager or print them — KkooApp cannot show the same codes again from the server after you leave this page.
       </p>
 
       <p v-if="error" class="buyer-xp-toast buyer-xp-toast--err mt-3">{{ error }}</p>
@@ -31,11 +31,11 @@
         </div>
 
         <div v-if="allCodes.length" class="mt-4">
-          <BuyerSectionHeader title="All your codes" subtitle="Saved on this browser. Copy or print them—regenerating replaces unused codes on the server." />
+          <BuyerSectionHeader title="All your codes" subtitle="Saved on this browser. Copy or print them — regenerating replaces unused codes on the server." />
           <div class="backup-codes-grid mt-2">
             <div v-for="(code, index) in allCodes" :key="`${index}-${code}`" class="backup-code-tile">
-              <span class="backup-code-index">{{ index + 1 }}</span>
-              <code class="backup-code-value">{{ code }}</code>
+              <span class="backup-code-index">{{ index + 1 }}.</span>
+              <code class="backup-code-value ms-2">{{ code }}</code>
             </div>
           </div>
           <button type="button" class="buyer-venue__chip mt-3" @click="copyCodes">Copy all</button>

@@ -108,3 +108,11 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+// Prevent duplicate native + custom chevrons in WebKit/Safari on Bootstrap selects
+select.form-select,
+.form-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}

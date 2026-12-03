@@ -1,6 +1,6 @@
 <template>
   <img
-    v-if="resolvedSrc"
+    v-if="resolvedSrc && !failed"
     :src="resolvedSrc"
     :srcset="resolvedSrcset"
     :sizes="resolvedSizes"
@@ -11,12 +11,13 @@
     :width="width"
     :height="height"
     :class="imgClass"
-    @error="emit('error', $event)"
+    referrerpolicy="no-referrer"
+    @error="onImgError"
   />
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import {
   mediaSizes,
   mediaSrcset,
@@ -49,6 +50,18 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{ error: [Event] }>()
+
+const failed = ref(false)
+watch(
+  () => props.src,
+  () => {
+    failed.value = false
+  },
+)
+function onImgError(e: Event) {
+  failed.value = true
+  emit('error', e)
+}
 
 const activeSlot = computed<MediaImageSlot>(() => (props.lcp ? 'detail' : props.mediaSlot))
 const resolvedSrc = computed(() => sizedAssetUrl(props.src, activeSlot.value))

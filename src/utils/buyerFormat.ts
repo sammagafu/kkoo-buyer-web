@@ -1,7 +1,7 @@
 export function formatBuyerMoney(value: unknown, fallback = '—') {
   const n = Number(value)
   if (!Number.isFinite(n)) return fallback
-  return new Intl.NumberFormat('en-TZ', { style: 'currency', currency: 'TZS', maximumFractionDigits: 0 }).format(n)
+  return `TZS ${Math.round(n).toLocaleString('en-US')}`
 }
 
 export function formatBuyerDateTime(value: unknown) {

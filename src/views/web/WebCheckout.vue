@@ -79,7 +79,7 @@
               :class="{ 'buyer-venue__chip--primary': deliveryType === 'normal' }"
               @click="deliveryType = 'normal'"
             >
-              {{ t('buyerXp.checkout.standardEv') }} · {{ formatMoney(standardFee) }}
+              {{ standardDeliveryLabel }} · {{ formatMoney(standardFee) }}
             </button>
             <button
               type="button"
@@ -119,6 +119,9 @@
 
       <div class="webcheckout-block">
         <h2 class="webcheckout-block__title mb-3">{{ t('buyerXp.checkout.payment') }}</h2>
+        <b-alert v-if="isMockMode" variant="info" show class="mb-3 py-2 px-3 small">
+          <strong>Test mode:</strong> Online payments are simulated — no real mobile-money or card charge will be made.
+        </b-alert>
         <p v-if="paymentMethodsLoading" class="text-muted small mb-2">{{ t('buyerXp.checkout.loadingPayments') }}</p>
         <p v-else-if="paymentSelectOptions.length === 0" class="text-muted small mb-2">
           {{ t('buyerXp.checkout.noPaymentMethods') }}
@@ -184,14 +187,40 @@
         </div>
       </div>
 
+      <div v-if="itemCount > 0" class="webcheckout-block webcheckout-summary">
+        <h2 class="webcheckout-block__title mb-2">Order summary</h2>
+        <dl class="webcheckout-breakdown">
+          <div class="webcheckout-breakdown__row">
+            <dt>Subtotal ({{ itemCountLabel }})</dt>
+            <dd>{{ formatMoney(cartSubtotal) }}</dd>
+          </div>
+          <div v-if="needsDeliveryLocation" class="webcheckout-breakdown__row">
+            <dt>Delivery ({{ deliveryType === 'express' && expressEligible ? t('buyerXp.checkout.express') : standardDeliveryLabel }})</dt>
+            <dd>{{ formatMoney(effectiveDeliveryFee) }}</dd>
+          </div>
+          <div v-if="voucherDiscount > 0" class="webcheckout-breakdown__row webcheckout-breakdown__row--discount">
+            <dt>Voucher discount</dt>
+            <dd>−{{ formatMoney(voucherDiscount) }}</dd>
+          </div>
+          <div v-if="pointsDiscount > 0" class="webcheckout-breakdown__row webcheckout-breakdown__row--discount">
+            <dt>Loyalty points ({{ pointsToRedeem }} pts)</dt>
+            <dd>−{{ formatMoney(pointsDiscount) }}</dd>
+          </div>
+          <div class="webcheckout-breakdown__row webcheckout-breakdown__row--total">
+            <dt>Total</dt>
+            <dd>{{ formatMoney(computedGrandTotal) }}</dd>
+          </div>
+        </dl>
+      </div>
+
       <footer class="webcheckout-footer">
         <div class="webcheckout-footer__summary">
-          <span class="webcheckout-footer__count">{{ t('buyerXp.checkout.itemsCount', { count: itemCount }) }}</span>
-          <strong class="webcheckout-footer__total">{{ formattedTotal }}</strong>
+          <span class="webcheckout-footer__count">{{ itemCountLabel }}</span>
+          <strong class="webcheckout-footer__total">{{ formatMoney(computedGrandTotal) }}</strong>
         </div>
         <button
           type="button"
-          class="buyer-venue__chip buyer-venue__chip--primary buyer-venue__chip--lg webcheckout-footer__cta"
+          class="webcheckout-footer__cta"
           :disabled="!canPlaceOrder"
           @click="placeOrder"
         >
@@ -227,6 +256,7 @@ import { useInShopFulfillment } from '@/composables/useInShopFulfillment'
 import { catalogPublicApi } from '@/api/catalog'
 import { useAddToCart, type CartableProduct } from '@/composables/useAddToCart'
 import { setPendingShareCode, takePendingShareCode } from '@/composables/usePendingShareCode'
+import { usePaymentMode } from '@/composables/usePaymentMode'
 import { formatApiError } from '@/utils/formatApiError'
 import type { AddressPayload } from '@/api/addresses'
 
@@ -236,9 +266,13 @@ const auth = useAuthStore()
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
-const { itemCount, formattedTotal, loadCart, cartItems } = useWebCart()
+const { itemCount, loadCart, cartItems } = useWebCart()
 const { addProduct: addProductToCart } = useAddToCart()
 const { fulfillmentMode } = useInShopFulfillment()
+const { isMockPayments, loadPaymentMode } = usePaymentMode()
+const methodsMockFlag = ref<boolean | null>(null)
+const isMockMode = computed(() => (methodsMockFlag.value != null ? methodsMockFlag.value : isMockPayments.value))
+const pointsToCashRate = ref(10)
 
 const loadingAddresses = ref(false)
 const placingOrder = ref(false)
@@ -333,6 +367,10 @@ async function refreshLoyaltyQuote() {
       subtotal,
       fees: 0,
     })
+    const quoteObj = data as Record<string, unknown> | undefined
+    if (quoteObj?.points_to_cash_rate != null && Number(quoteObj.points_to_cash_rate) > 0) {
+      pointsToCashRate.value = Number(quoteObj.points_to_cash_rate)
+    }
     if (data?.eligible) {
       maxLoyaltyPoints.value = Math.floor(Number(data.max_points_usable ?? 0))
     } else {
@@ -381,13 +419,18 @@ const addressSelectOptions = computed(() => [
 const paymentSelectOptions = computed(() =>
   paymentMethods.value
     .filter((m) => m.is_enabled !== false)
-    .map((m, i) => ({
-      value: m.code,
-      text:
-        i === 0
-          ? `${m.label || m.code} · ${t('buyerXp.checkout.paymentRecommended')}`
-          : m.label || m.code,
-    })),
+    .map((m, i) => {
+      const baseLabel = m.label || m.code
+      const suffix = isMockMode.value
+        ? 'Simulated test mode (no real charge)'
+        : i === 0
+          ? t('buyerXp.checkout.paymentRecommended')
+          : ''
+      return {
+        value: m.code,
+        text: suffix ? `${baseLabel} · ${suffix}` : baseLabel,
+      }
+    }),
 )
 
 const selectedPaymentMethod = computed(() =>
@@ -398,8 +441,57 @@ const selectedDeliveryFee = computed(() =>
   deliveryType.value === 'express' && expressEligible.value ? expressFee.value : standardFee.value,
 )
 
+const hasHotFoodItems = computed(() => {
+  if (checkoutVertical() === 'food') return true
+  return cartItems.value.some((item) => {
+    const title = String(item.product?.title ?? '').toLowerCase()
+    const channel = String((item as Record<string, unknown>).channel ?? '').toLowerCase()
+    return channel === 'food' || /pizza|chicken|burger|biryani|pilau|ugali|chapati|salad|pasta|grill/.test(title)
+  })
+})
+
+const standardDeliveryLabel = computed(() =>
+  hasHotFoodItems.value ? 'Standard delivery (same day)' : t('buyerXp.checkout.standardEv'),
+)
+
+const cartSubtotal = computed(() =>
+  cartItems.value.reduce((sum, item) => {
+    if (item.total_price != null) return sum + Number(item.total_price)
+    const price = Number(item.product?.base_price ?? item.product?.price ?? 0)
+    return sum + price * Number(item.quantity ?? 1)
+  }, 0),
+)
+
+const effectiveDeliveryFee = computed(() =>
+  needsDeliveryLocation.value && itemCount.value > 0 ? selectedDeliveryFee.value : 0,
+)
+
+const voucherDiscount = computed(() =>
+  Math.max(0, Math.min(cartSubtotal.value, Number(voucherAppliedAmount.value) || 0)),
+)
+
+const pointsToRedeem = computed(() => {
+  if (!useLoyaltyPoints.value || maxLoyaltyPoints.value <= 0) return 0
+  return Math.min(maxLoyaltyPoints.value, loyaltyBalance.value)
+})
+
+const pointsDiscount = computed(() => {
+  if (pointsToRedeem.value <= 0) return 0
+  const remainingSubtotal = Math.max(0, cartSubtotal.value - voucherDiscount.value)
+  const rawValue = pointsToRedeem.value * pointsToCashRate.value
+  return Math.max(0, Math.min(remainingSubtotal, rawValue))
+})
+
+const computedGrandTotal = computed(() =>
+  Math.max(0, cartSubtotal.value - voucherDiscount.value - pointsDiscount.value) + effectiveDeliveryFee.value,
+)
+
+const itemCountLabel = computed(() =>
+  itemCount.value === 1 ? '1 item' : `${itemCount.value} items`,
+)
+
 function formatMoney(v: number) {
-  return new Intl.NumberFormat('en-TZ', { style: 'currency', currency: 'TZS', maximumFractionDigits: 0 }).format(v)
+  return `TZS ${Math.round(Number(v) || 0).toLocaleString('en-US')}`
 }
 
 function clearVoucher() {
@@ -462,13 +554,14 @@ async function refreshDeliveryQuote() {
 
 const canPlaceOrder = computed(() => {
   if (!isAuthenticated.value || placingOrder.value || itemCount.value === 0) return false
+  if (paymentSelectOptions.value.length === 0) return false
   if (needsDeliveryLocation.value) {
     return Boolean(selectedAddressId.value || deliveryLocationText.value.trim())
   }
   if (fulfillmentType.value === 'dine_in') {
     return partySize.value >= 1 && partySize.value <= 200
   }
-  return paymentSelectOptions.value.length > 0
+  return true
 })
 
 const deliveryReady = computed(() => {
@@ -492,10 +585,9 @@ type StepId = 'cart' | 'delivery' | 'pay'
 function stepStatus(id: StepId): 'done' | 'current' | 'todo' {
   const cartDone = itemCount.value > 0
   const deliveryDone = cartDone && isAuthenticated.value && deliveryReady.value
-  const payDone = canPlaceOrder.value
+  const payDone = Boolean(orderMessage.value)
 
   if (id === 'cart') {
-    if (cartDone && (deliveryDone || !isAuthenticated.value)) return 'done'
     return cartDone ? 'done' : 'current'
   }
   if (id === 'delivery') {
@@ -528,6 +620,12 @@ async function loadPaymentMethods() {
   paymentMethodsLoading.value = true
   try {
     const { data } = await paymentsApi.listMethods({ country_code: 'TZ' })
+    const rawResp = data as Record<string, unknown> | undefined
+    if (typeof rawResp?.is_mock === 'boolean') {
+      methodsMockFlag.value = rawResp.is_mock
+    } else if (typeof rawResp?.payment_mode === 'string') {
+      methodsMockFlag.value = rawResp.payment_mode.toUpperCase() === 'MOCK'
+    }
     // Only methods the backend marks enabled — never invent a local list.
     // Checkout is mobile-money / online aggregator only (no cash, wallet, COD).
     paymentMethods.value = (data?.results ?? []).filter((m) => {
@@ -766,6 +864,7 @@ onMounted(() => {
   void loadAddresses()
   void loadPaymentMethods()
   void loadLoyalty()
+  void loadPaymentMode()
 })
 </script>
 
@@ -917,8 +1016,83 @@ onMounted(() => {
   color: var(--buyer-ink, #3b1a5a);
 }
 
+.webcheckout-summary {
+  background: rgba(92, 48, 143, 0.025);
+}
+
+.webcheckout-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.webcheckout-breakdown__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--buyer-ink, #3b1a5a);
+}
+
+.webcheckout-breakdown__row dt {
+  margin: 0;
+  font-weight: 500;
+  color: var(--buyer-muted, #6a4c86);
+}
+
+.webcheckout-breakdown__row dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.webcheckout-breakdown__row--discount dd {
+  color: #16794c;
+}
+
+.webcheckout-breakdown__row--total {
+  padding-top: 0.55rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid rgba(92, 48, 143, 0.14);
+  font-size: 1rem;
+}
+
+.webcheckout-breakdown__row--total dt,
+.webcheckout-breakdown__row--total dd {
+  font-weight: 800;
+  color: var(--buyer-ink, #3b1a5a);
+}
+
 .webcheckout-footer__cta {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.65rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--kkoo-primary, #5c308f);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(92, 48, 143, 0.22);
+  transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.webcheckout-footer__cta:hover:not(:disabled) {
+  background: #4a2376;
+  transform: translateY(-1px);
+}
+
+.webcheckout-footer__cta:disabled {
+  background: #c9bed6;
+  color: #5c4b70;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.8;
 }
 
 @media (max-width: 575px) {

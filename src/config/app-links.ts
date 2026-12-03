@@ -12,10 +12,9 @@ export const appLinks = {
   marketplace: {
     googlePlay:
       (env.VITE_KKOO_BUYERS_GOOGLE_PLAY_URL as string | undefined) ??
-      'https://play.google.com/apps/internaltest/4701130685281760062',
+      'https://play.google.com/store/apps/details?id=co.tz.kkooapp.buyers',
     appStore:
-      (env.VITE_KKOO_BUYERS_APP_STORE_URL as string | undefined) ??
-      'https://apps.apple.com/app/kkoo-marketplace/id123456789',
+      (env.VITE_KKOO_BUYERS_APP_STORE_URL as string | undefined) ?? '',
   },
   /** Kkoo Business (sellers) - mobile + desktop */
   business: {
@@ -23,8 +22,7 @@ export const appLinks = {
       (env.VITE_KKOO_BUSINESS_GOOGLE_PLAY_URL as string | undefined) ??
       'https://play.google.com/store/apps/details?id=co.tz.kkooapp.kkooBusiness',
     appStore:
-      (env.VITE_KKOO_BUSINESS_APP_STORE_URL as string | undefined) ??
-      'https://apps.apple.com/app/kkoo-business/id123456789',
+      (env.VITE_KKOO_BUSINESS_APP_STORE_URL as string | undefined) ?? '',
     windows:
       (env.VITE_KKOO_BUSINESS_WINDOWS_URL as string | undefined) ??
       'https://kkooapp.co.tz/downloads/kkoo-business/Kkoo-Business-Setup.exe',
@@ -35,17 +33,17 @@ export const appLinks = {
   /** KKOO Eats (food & groceries) - mobile apps */
   eats: {
     googlePlay: 'https://play.google.com/store/apps/details?id=com.kkoo.eats',
-    appStore: 'https://apps.apple.com/app/kkoo-eats/id123456789',
+    appStore: (env.VITE_KKOO_EATS_APP_STORE_URL as string | undefined) ?? '',
   },
   /** KKOO Rides (drivers / earn) - mobile apps */
   rides: {
     googlePlay: 'https://play.google.com/store/apps/details?id=com.kkoo.rides',
-    appStore: 'https://apps.apple.com/app/kkoo-rides/id123456789',
+    appStore: (env.VITE_KKOO_RIDES_APP_STORE_URL as string | undefined) ?? '',
   },
   /** KKOO Stay (accommodation) - mobile apps */
   stay: {
     googlePlay: 'https://play.google.com/store/apps/details?id=com.kkoo.stay',
-    appStore: 'https://apps.apple.com/app/kkoo-stay/id123456789',
+    appStore: (env.VITE_KKOO_STAY_APP_STORE_URL as string | undefined) ?? '',
   },
 
   /** Subdomain apps (web) - routing for main domain */

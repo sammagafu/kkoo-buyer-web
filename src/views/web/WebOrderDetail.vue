@@ -9,7 +9,7 @@
           <h1 class="buyer-page-head__title">{{ t('buyerXp.common.orderNumber', { number: order?.order_number || id }) }}</h1>
           <p v-if="order?.status" class="buyer-page-head__meta">
             <span :class="orderStatusPillClass(order.status)">{{ formatOrderStatus(order.status) }}</span>
-            <span v-if="order.payment_status" class="buyer-order-card__meta ms-2">{{ order.payment_status }}</span>
+            <span v-if="order.payment_status" class="buyer-order-card__meta ms-2">{{ formatPaymentStatusLabel(order.payment_status) }}</span>
           </p>
         </div>
       </div>
@@ -35,7 +35,7 @@
           </div>
           <div v-if="order.payment_method" class="buyer-order-receipt-ticket__row">
             <span class="buyer-order-receipt-ticket__row-label">{{ t('buyerXp.common.payment') }}</span>
-            <span class="buyer-order-receipt-ticket__row-value">{{ order.payment_method }}</span>
+            <span class="buyer-order-receipt-ticket__row-value">{{ formatPaymentMethodLabel(order.payment_method) }}</span>
           </div>
           <div v-if="pointsEarned > 0" class="buyer-order-receipt-ticket__row">
             <span class="buyer-order-receipt-ticket__row-label">{{ t('buyerXp.orders.pointsEarned') }}</span>
@@ -53,11 +53,11 @@
           </div>
           <div v-if="order.payment_method" class="buyer-order-detail-row">
             <span class="buyer-order-detail-row__label">{{ t('buyerXp.common.payment') }}</span>
-            <span class="buyer-order-detail-row__value">{{ order.payment_method }}</span>
+            <span class="buyer-order-detail-row__value">{{ formatPaymentMethodLabel(order.payment_method) }}</span>
           </div>
           <div v-if="order.fulfillment_type" class="buyer-order-detail-row">
             <span class="buyer-order-detail-row__label">{{ t('buyerXp.orders.fulfillment') }}</span>
-            <span class="buyer-order-detail-row__value">{{ String(order.fulfillment_type).replace(/_/g, ' ') }}</span>
+            <span class="buyer-order-detail-row__value">{{ formatFulfillmentLabel(order.fulfillment_type) }}</span>
           </div>
           <div v-if="order.delivery_fee != null" class="buyer-order-detail-row">
             <span class="buyer-order-detail-row__label">{{ t('buyerXp.orders.deliveryFee') }}</span>
@@ -187,7 +187,7 @@
         <div class="buyer-order-detail-tracking__grid">
           <div class="buyer-order-detail-stat">
             <span class="buyer-order-detail-stat__label">{{ t('buyerXp.common.status') }}</span>
-            <span class="buyer-order-detail-stat__value">{{ tracking.status || '—' }}</span>
+            <span class="buyer-order-detail-stat__value">{{ formatOrderStatus(tracking.status) }}</span>
           </div>
         </div>
         <a
@@ -210,7 +210,7 @@
               <Icon icon="solar:bag-check-bold" />
             </div>
             <div class="buyer-order-item-card__info">
-              <p class="buyer-order-item-card__title">{{ item.product_title ?? item.title ?? item.name ?? t('buyerXp.common.itemFallback') }}</p>
+              <p class="buyer-order-item-card__title">{{ resolveItemName(item) }}</p>
               <span class="buyer-order-item-card__qty">x{{ item.quantity ?? 1 }}</span>
             </div>
             <p class="buyer-order-item-card__price">{{ formatMoney(item.total_price ?? item.line_total ?? item.unit_price) }}</p>
@@ -481,19 +481,85 @@ function formatDate(v: unknown) {
 function formatMoney(v: unknown) {
   const n = Number(v)
   if (!Number.isFinite(n)) return '—'
-  return new Intl.NumberFormat('en-TZ', { style: 'currency', currency: 'TZS', maximumFractionDigits: 0 }).format(n)
+  return `TZS ${Math.round(n).toLocaleString('en-US')}`
+}
+
+function resolveItemName(item: Record<string, unknown>): string {
+  const direct = item.product_title ?? item.product_name ?? item.title ?? item.name
+  if (typeof direct === 'string' && direct.trim()) return direct.trim()
+  const prod = item.product as Record<string, unknown> | undefined
+  if (prod) {
+    const pName = prod.title ?? prod.name
+    if (typeof pName === 'string' && pName.trim()) return pName.trim()
+  }
+  if (typeof item.sku_snapshot === 'string' && item.sku_snapshot.trim()) {
+    try {
+      const parsed = JSON.parse(item.sku_snapshot)
+      const obj = Array.isArray(parsed) ? parsed[0] : parsed
+      const snapName = obj?.product?.title ?? obj?.product_title ?? obj?.title ?? obj?.name
+      if (typeof snapName === 'string' && snapName.trim()) return snapName.trim()
+    } catch {
+      // ignore
+    }
+  }
+  return t('buyerXp.common.itemFallback')
+}
+
+function formatPaymentMethodLabel(raw: unknown): string {
+  const code = String(raw ?? '').trim().toLowerCase()
+  const map: Record<string, string> = {
+    selcom: 'Selcom (M-Pesa / Card)',
+    mobile_money: 'Mobile Money',
+    mpesa: 'M-Pesa',
+    mixx: 'Mixx by Yas',
+    tigo_pesa: 'Mixx by Yas',
+    airtel_money: 'Airtel Money',
+    card: 'Card',
+    cash: 'Cash',
+    wallet: 'KkooApp Wallet',
+    pay_on_delivery: 'Pay on Delivery',
+  }
+  if (map[code]) return map[code]
+  return code ? code.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : '—'
+}
+
+function formatPaymentStatusLabel(raw: unknown): string {
+  const code = String(raw ?? '').trim().toLowerCase()
+  const map: Record<string, string> = {
+    paid: 'Paid',
+    pending: 'Payment pending',
+    partial: 'Partially paid',
+    failed: 'Payment failed',
+    refunded: 'Refunded',
+    cancelled: 'Cancelled',
+  }
+  return map[code] ?? (code ? code.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : '')
+}
+
+function formatFulfillmentLabel(raw: unknown): string {
+  const code = String(raw ?? '').trim().toLowerCase()
+  const map: Record<string, string> = {
+    delivery: 'Delivery',
+    pickup: 'Pickup',
+    dine_in: 'Dine-in',
+  }
+  return map[code] ?? (code ? code.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : '—')
 }
 
 function itemLabel(item: Record<string, unknown>) {
   const qty = item.quantity ?? 1
-  const name = item.product_title ?? item.title ?? item.name ?? t('buyerXp.common.itemFallback')
+  const name = resolveItemName(item)
   return `${qty}× ${name}`
 }
 
 function subOrderLabel(so: SubOrderRow) {
-  const name = typeof so.business_name === 'string' ? so.business_name.trim() : ''
-  if (name) return name
+  const rawName = typeof so.business_name === 'string' ? so.business_name.trim() : ''
+  if (rawName) {
+    if (/medicine|pharmacy/i.test(rawName)) return 'Archived Store'
+    return rawName
+  }
   const channel = so.channel ? String(so.channel) : 'Store'
+  if (/pharmacy/i.test(channel)) return 'Archived Store'
   const sid = so.seller_id != null ? `#${so.seller_id}` : ''
   return `${channel}${sid ? ` ${sid}` : ''}`
 }

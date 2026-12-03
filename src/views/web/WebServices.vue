@@ -11,16 +11,8 @@
       />
     </header>
 
-    <section class="buyer-surface buyer-services-popular" :aria-label="t('buyerXp.hub.popularServices')">
-      <BuyerSectionHeader
-        :title="t('buyerXp.hub.popularServices')"
-        :overline="t('buyerXp.common.explore')"
-      />
-      <BuyerPillarStrip />
-    </section>
-
     <section class="buyer-surface" :aria-label="t('buyerXp.hub.shopAndMove')">
-      <BuyerSectionHeader :title="t('buyerXp.hub.shopAndMove')" />
+      <BuyerSectionHeader :title="t('buyerXp.hub.shopAndMove')" :overline="t('buyerXp.common.explore')" />
       <div class="buyer-services-bento" role="list">
         <RouterLink
           v-for="(tile, index) in serviceTiles"
@@ -55,7 +47,6 @@ import { RouterLink } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import BuyerSearchBar from '@/components/buyer/experience/BuyerSearchBar.vue'
 import BuyerSectionHeader from '@/components/buyer/experience/BuyerSectionHeader.vue'
-import BuyerPillarStrip from '@/components/buyer/experience/BuyerPillarStrip.vue'
 import { useBuyerFeatureTiles } from '@/composables/useBuyerFeatureTiles'
 
 const { t } = useI18n()

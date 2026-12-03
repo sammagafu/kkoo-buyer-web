@@ -25,11 +25,13 @@
         <div class="footer__links-block">
           <nav class="footer__app-links" aria-label="Get the apps">
             <a
+              v-if="appLinks.marketplace.appStore"
               :href="appLinks.marketplace.appStore"
               target="_blank"
               rel="noopener noreferrer"
               class="footer-app-link"
             >App Store</a>
+            <span v-else class="footer-app-link text-muted">iOS · Coming soon</span>
             <a
               :href="appLinks.marketplace.googlePlay"
               target="_blank"

@@ -2,13 +2,15 @@
   <footer id="contacts" ref="rootRef" class="lh-footer lh-page lh-reveal">
     <div class="lh-footer__top">
       <div class="lh-footer__brand">
-        <img
-          :src="houseLogoLight"
-          class="lh-footer__logo"
-          :alt="houseCopy.brand"
-          width="128"
-          height="40"
-        />
+        <RouterLink to="/" class="lh-footer__logo-link" aria-label="KkooApp Home">
+          <img
+            :src="houseLogoLight"
+            class="lh-footer__logo"
+            :alt="houseCopy.brand"
+            width="128"
+            height="40"
+          />
+        </RouterLink>
         <p class="lh-footer__tagline">{{ t('landingHouse.footer.meta') }}</p>
         <a class="lh-footer__phone" :href="houseCopy.phoneHref">{{ houseCopy.phone }}</a>
         <ul class="lh-footer__social" role="list">
@@ -30,6 +32,9 @@
         <nav class="lh-footer__col" :aria-label="t('landing.footerProduct')">
           <h2 class="lh-footer__heading">{{ t('landing.footerProduct') }}</h2>
           <ul role="list">
+            <li>
+              <RouterLink to="/">Home</RouterLink>
+            </li>
             <li v-for="item in productNav" :key="item.id">
               <a :href="sectionHref(item.id)" @click="onFooterNavClick(item.id, $event)">
                 {{ t(`landingHouse.nav.${item.id}`) }}
@@ -75,7 +80,7 @@
       <div class="lh-footer__meta-tools">
         <small class="lh-footer__credit">
           {{ t('landing.footerDevelopedBy') }}
-          <a href="http://neotelabs.co.tz/" target="_blank" rel="noopener noreferrer">{{
+          <a href="https://neotelabs.co.tz/" target="_blank" rel="noopener noreferrer">{{
             t('landing.footerAgencyName')
           }}</a>
         </small>

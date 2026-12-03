@@ -48,9 +48,14 @@
                   </div>
                 </div>
                 <div class="se-chip-row">
-                  <span class="se-chip">{{ t('shareEarn.stats.livePricingChip') }}</span>
+                  <span class="se-chip">
+                    {{ isMockPayments || source !== 'live' ? 'Test mode · Simulated payouts' : t('shareEarn.stats.livePricingChip') }}
+                  </span>
                   <span class="se-chip se-chip--gold">{{ t('landing.navShareEarn') }}</span>
                 </div>
+                <p v-if="isMockPayments" class="small text-muted mt-2 mb-0">
+                  Test mode: Share &amp; Earn commissions are simulated until Selcom payouts go live. Supported networks at launch: M-Pesa, Airtel Money, and Mixx by Yas.
+                </p>
               </div>
             </div>
           </div>
@@ -157,6 +162,7 @@ import MarketingLayout from './MarketingLayout.vue'
 import LhButton from './partials/house/LhButton.vue'
 import shareEarnPlaceholder from '@/assets/images/landing/placeholders/share-earn-placeholder.svg'
 import { useKkooPricing } from '@/composables/useKkooPricing'
+import { usePaymentMode } from '@/composables/usePaymentMode'
 import {
   estimateCreatorOrderCommission,
   formatCompactTzs,
@@ -164,9 +170,11 @@ import {
 
 const { t } = useI18n()
 const { config, source, load } = useKkooPricing()
+const { isMockPayments, loadPaymentMode } = usePaymentMode()
 
 onMounted(() => {
   void load()
+  void loadPaymentMode()
 })
 
 const exampleCommissionLabel = computed(() => {

@@ -52,10 +52,10 @@ export const BUYER_PILLARS: BuyerPillar[] = [
   },
   {
     id: 'more',
-    label: 'More',
-    subtitle: 'Groceries',
-    icon: 'solar:widget-5-bold',
-    routeName: 'buyer.services',
+    label: 'Stays',
+    subtitle: 'Hotels & rooms',
+    icon: 'solar:bed-bold',
+    routeName: 'buyer.booking',
     tone: 'gold',
   },
 ]

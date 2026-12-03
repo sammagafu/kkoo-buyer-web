@@ -19,7 +19,7 @@
 
     <div v-else-if="mappedHotels.length" class="buyer-hotels-map__fallback">
       <p class="buyer-hotels-map__fallback-note">
-        {{ mapsApiKey ? 'No mapped hotels yet.' : 'Simple map preview — add VITE_GOOGLE_MAPS_API_KEY for Google Maps.' }}
+        {{ mapsApiKey ? 'No mapped hotels yet.' : 'Live map preview is temporarily unavailable. Browse stays below or tap any pin.' }}
       </p>
       <div v-if="bounds" class="buyer-hotels-map__pins">
         <button
