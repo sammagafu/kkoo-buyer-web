@@ -7,7 +7,7 @@ export const pagesRoutes = [
         meta: {
             title: setLandingTitle('Home'),
             description:
-                'KkooApp — buy, sell, deliver, and earn in one trusted ecosystem. Marketplace, POS, business tools, riders, referrals, and rewards for East Africa.',
+                'KkooApp — buy, sell, deliver, and earn in one trusted ecosystem. Marketplace, Point of Sale, business tools, riders, referrals, and rewards for East Africa.',
             keywords:
                 'KKOO, KkooApp, Tanzania marketplace, Dar es Salaam, online shopping, food delivery, grocery, rides, escrow, rewards',
         },
@@ -223,7 +223,7 @@ export const pagesRoutes = [
         meta: {
             title: setLandingTitle('Partner API'),
             description:
-                'Apply for KKOO Partner API access. B2B API keys for hotels, events, menus, discovery, and careers data in your application.',
+                'Apply for KkooApp Partner API access. Business-to-business API keys for hotels, events, menus, discovery, and careers data in your application.',
         },
         component: () => import('@/views/marketing/PartnerRegister.vue'),
     },

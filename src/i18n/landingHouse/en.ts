@@ -4,7 +4,7 @@ export default {
     nav: {
       buy: 'Buy',
       sell: 'Sell',
-      pos: 'POS',
+      pos: 'Point of Sale',
       business: 'Business',
       ride: 'Deliver',
       earn: 'Earn',
@@ -109,11 +109,11 @@ export default {
         imageAlt: 'Selling on KkooApp',
       },
       pos: {
-        name: 'KkooApp POS',
+        name: 'KkooApp Point of Sale',
         title: 'Counter and online, same stock.',
         lead: 'Serve walk-ins and app orders from one inventory — no double counting.',
-        cta: 'Open POS',
-        imageAlt: 'KkooApp POS',
+        cta: 'Open Point of Sale',
+        imageAlt: 'KkooApp Point of Sale',
       },
       business: {
         name: 'Business',
@@ -151,7 +151,7 @@ export default {
         },
         ecosystem: {
           title: 'One verified account',
-          text: 'Shop, sell, POS, and delivery — the same profile, the same trust score.',
+          text: 'Shop, sell, Point of Sale, and delivery — the same profile, the same trust score.',
         },
         registered: {
           title: 'Registered in Tanzania',
@@ -256,7 +256,7 @@ export default {
           text: 'Food, shops, groceries, stays, and parcels.',
         },
         pos: {
-          title: 'Shop + POS',
+          title: 'Shop + Point of Sale',
           text: 'Sell online and at the counter — same stock.',
         },
         business: {

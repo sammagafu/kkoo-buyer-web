@@ -43,7 +43,7 @@ export default {
     downloadBuyersBody:
       'Marketplace, repas, courses, colis et trajets dans un compte avec garantie de remboursement 24 h.',
     downloadBusinessTitle: 'kkooApp Business',
-    downloadBusinessBody: 'Catalogue, commandes, POS, CRM et paiements pour marchands et équipes.',
+    downloadBusinessBody: 'Catalogue, commandes, point de vente, gestion commerciale et paiements pour marchands et équipes.',
     downloadRidesTitle: 'kkooApp Rides',
     downloadRidesBody: 'Acceptez livraisons et courses, suivez vos gains, restez connecté sur la route.',
     aboutKicker: 'Entreprise',
@@ -74,7 +74,7 @@ export default {
       },
       2: {
         title: 'Vendre & opérer',
-        copy: 'Vitrine, catalogue, POS, stock et paiements pour marchands et restaurants.',
+        copy: 'Vitrine, catalogue, point de vente, stock et paiements pour marchands et restaurants.',
       },
       3: {
         title: 'Bouger & gagner',
@@ -172,7 +172,7 @@ export default {
     supportBack: 'Toute l’assistance',
     supportEmailNote: 'Toujours bloqué ? Écrivez à',
     supportBuyersTeaser: 'Commandes, paiements, suivi et remboursements.',
-    supportSellersTeaser: 'Catalogue, paiements, POS et outils business.',
+    supportSellersTeaser: 'Catalogue, paiements, point de vente et outils professionnels.',
     supportRidersTeaser: 'Courses, gains et sécurité sur la route.',
     supportRestaurantsTeaser: 'Menus, commandes et remises livraison.',
     supportAudience: {
@@ -191,13 +191,13 @@ export default {
       },
       sellers: {
         title: 'Assistance vendeur',
-        lead: 'Vitrine, commandes, POS et paiements.',
+        lead: 'Vitrine, commandes, point de vente et paiements.',
         cta: 'Ouvrir la page marchand',
         q1: 'Comment ouvrir une boutique ?',
         a1: 'Inscrivez-vous sur KkooApp Business, complétez le profil et publiez produits ou menu.',
         q2: 'Quand suis-je payé ?',
         a2: 'Après confirmation de livraison par l’acheteur (ou selon la politique), les paiements suivent votre calendrier dans les outils Business.',
-        q3: 'Qu’est-ce que KkooApp POS ?',
+        q3: 'Qu’est-ce que le Point de Vente KkooApp ?',
         a3: 'Une caisse en magasin synchronisée avec votre catalogue, stock et CRM en ligne.',
         q4: 'Où obtenir de l’aide ?',
         a4: 'Utilisez les canaux d’aide Business, la Community pour le feedback, ou info@kkooapp.co.tz.',

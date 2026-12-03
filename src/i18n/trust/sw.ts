@@ -43,7 +43,7 @@ export default {
     downloadBuyersBody:
       'Soko, chakula, mboga, vifurushi na safari — akaunti moja, na dhamana ya kurudishiwa pesa ndani ya saa 24 kwa kila agizo.',
     downloadBusinessTitle: 'KkooApp Biashara',
-    downloadBusinessBody: 'Duka, POS, stoo na ankara — endesha duka kwa simu yako.',
+    downloadBusinessBody: 'Duka, mauzo ya dukani, stoo na ankara — endesha duka kwa simu yako.',
     downloadRidesTitle: 'KkooApp kwa wapelekaji',
     downloadRidesBody: 'Ona kazi zilizo karibu nawe, fuata njia hadi mwisho, na uone mapato yako yakiongezeka.',
     aboutKicker: 'Kampuni',
@@ -74,7 +74,7 @@ export default {
       },
       2: {
         title: 'Uza na endesha',
-        copy: 'Duka, katalogi, POS, stoo, na malipo kwa wauzaji na migahawa.',
+        copy: 'Duka, katalogi, mauzo ya dukani, stoo, na malipo kwa wauzaji na migahawa.',
       },
       3: {
         title: 'Sogeza na chuma',
@@ -171,7 +171,7 @@ export default {
     supportBack: 'Msaada wote',
     supportEmailNote: 'Bado umekwama? Tuma barua pepe',
     supportBuyersTeaser: 'Maagizo, malipo, ufuatiliaji, na refund.',
-    supportSellersTeaser: 'Katalogi, malipo, POS, na zana za biashara.',
+    supportSellersTeaser: 'Katalogi, malipo, mauzo ya dukani, na zana za biashara.',
     supportRidersTeaser: 'Kazi, mapato, na usalama barabarani.',
     supportRestaurantsTeaser: 'Menyu, maagizo, na makabidhiano ya delivery.',
     supportAudience: {
@@ -190,13 +190,13 @@ export default {
       },
       sellers: {
         title: 'Msaada wa muuzaji',
-        lead: 'Storefront, maagizo, POS, na malipo.',
+        lead: 'Duka, maagizo, mauzo ya dukani, na malipo.',
         cta: 'Fungua ukurasa wa merchant',
         q1: 'Nifungue dukaje?',
         a1: 'Jisajili kwenye KkooApp Business, kamilisha wasifu, na chapisha bidhaa au menyu.',
         q2: 'Ninalipwa lini?',
         a2: 'Baada ya mnunuzi kuthibitisha uwasilishaji (au agizo kukamilika kulingana na sera), malipo hufuata ratiba yako katika zana za Biashara.',
-        q3: 'KkooApp POS ni nini?',
+        q3: 'Mauzo ya Dukani ya KkooApp ni nini?',
         a3: 'Checkout ya dukani inayolingana na katalogi, stoo, na CRM yako ya mtandaoni.',
         q4: 'Nipate msaada wapi?',
         a4: 'Tumia njia za msaada za zana za Biashara, Community kwa maoni, au barua pepe info@kkooapp.co.tz.',

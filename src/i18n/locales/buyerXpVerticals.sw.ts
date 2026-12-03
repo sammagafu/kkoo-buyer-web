@@ -277,8 +277,8 @@ export const buyerXpVerticalsSw = {
     fleetHint: 'Msafara wetu wa umeme na baiskeli tatu hutoa. Kawaida inafika asubuhi ijayo. Gari la umeme huchukua agizo moja, au moja zaidi kwenye njia ileile.',
     standardEv: 'Kawaida — kesho',
     express: 'Haraka',
-    expressHint: 'Siku hiyo hiyo kwa gari la umeme, TZS 3,000 chini ya km 5.',
-    expressUnavailable: 'Chini ya km 5 tu',
+    expressHint: 'Uwasilishaji wa haraka siku hiyo hiyo katika maeneo yote tunayohudumia.',
+    expressUnavailable: 'Eneo halihudumiwi bado',
     paymentRecommended: 'Inapendekezwa',
     loyaltyPolicyNote:
       'Pata hadi 1% ya pointi za KkooApp kila unaponunua. Tumia pointi zako kwa chakula, safari, maduka na zaidi — punguzo hadi 25% kwa agizo lako.',

@@ -18,7 +18,7 @@ export const logisticsPublicApi = {
   listAreas() {
     return client.get('/logistics/areas/')
   },
-  /** Internal EV fleet quote: standard_fee, express_fee (TZS 3000 under 5 km), total_fee. */
+  /** Fleet delivery quote: standard_fee, express_fee (all serviceable areas), total_fee. */
   deliveryQuote(params: {
     delivery_area_id?: number
     base_fee?: number

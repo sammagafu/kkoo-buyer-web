@@ -96,6 +96,7 @@ declare module 'vue' {
     KkooIcon: typeof import('./src/components/KkooIcon.vue')['default']
     KkooMediaImg: typeof import('./src/components/kkoo/KkooMediaImg.vue')['default']
     Leaderboard: typeof import('./src/components/kkoo/Leaderboard.vue')['default']
+    LiveRouteMap: typeof import('./src/components/buyer/LiveRouteMap.vue')['default']
     LocationPicker: typeof import('./src/components/LocationPicker.vue')['default']
     LogoBox: typeof import('./src/components/LogoBox.vue')['default']
     LpIconButton: typeof import('./src/components/marketing/LpIconButton.vue')['default']

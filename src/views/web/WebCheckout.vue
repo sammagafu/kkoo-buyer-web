@@ -299,7 +299,7 @@ const scheduledFor = ref('')
 const deliveryType = ref<'normal' | 'express'>('normal')
 const standardFee = ref(1500)
 const expressFee = ref(3000)
-const expressEligible = ref(false)
+const expressEligible = ref(true)
 
 const isAuthenticated = computed(() => auth.isAuthenticated)
 
@@ -539,16 +539,17 @@ async function refreshDeliveryQuote() {
       lat: addr?.latitude,
       lng: addr?.longitude,
     })
-    standardFee.value = Number(data?.standard_fee ?? data?.total_fee ?? 1500)
-    expressFee.value = Number(data?.express_fee ?? 3000)
-    expressEligible.value = data?.express_eligible === true
+    const std = Number(data?.standard_fee ?? data?.total_fee ?? 1500)
+    standardFee.value = std
+    expressFee.value = Number(data?.express_fee ?? Math.max(3000, Math.round((std * 1.5) / 100) * 100))
+    expressEligible.value = data?.express_eligible !== false && data?.serviceable !== false
     if (deliveryType.value === 'express' && !expressEligible.value) {
       deliveryType.value = 'normal'
     }
   } catch {
     standardFee.value = 1500
-    expressEligible.value = false
-    if (deliveryType.value === 'express') deliveryType.value = 'normal'
+    expressFee.value = 3000
+    expressEligible.value = true
   }
 }
 

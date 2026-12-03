@@ -4,7 +4,7 @@ export default {
     nav: {
       buy: 'Acheter',
       sell: 'Vendre',
-      pos: 'POS',
+      pos: 'Point of Sale',
       business: 'Business',
       ride: 'Livrer',
       earn: 'Gagner',
@@ -109,11 +109,11 @@ export default {
         imageAlt: 'Vendre sur KkooApp',
       },
       pos: {
-        name: 'KkooApp POS',
+        name: 'KkooApp Point of Sale',
         title: 'Vendez au comptoir.',
         lead: 'Même stock et clients que votre boutique en ligne.',
-        cta: 'Ouvrir POS',
-        imageAlt: 'KkooApp POS',
+        cta: 'Ouvrir le Point de Vente',
+        imageAlt: 'KkooApp Point of Sale',
       },
       business: {
         name: 'Business',
@@ -151,7 +151,7 @@ export default {
         },
         ecosystem: {
           title: 'Une plateforme',
-          text: 'Acheteurs, vendeurs, POS et livreurs — un KkooApp.',
+          text: 'Acheteurs, vendeurs, point de vente et livreurs — un KkooApp.',
         },
         registered: {
           title: 'Enregistré en Tanzanie',
@@ -256,7 +256,7 @@ export default {
           text: 'Repas, boutiques, courses et colis.',
         },
         pos: {
-          title: 'Boutique + POS',
+          title: 'Boutique + Point de Vente',
           text: 'Vendez en ligne et au comptoir — même stock.',
         },
         business: {

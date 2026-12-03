@@ -92,6 +92,19 @@
 
       <section v-if="tracking || isActiveTrip" class="buyer-detail-card buyer-ride-detail-tracking">
         <BuyerSectionHeader :title="t('buyerXp.ride.liveTracking')" />
+        <LiveRouteMap
+          v-if="liveRidePickup || liveRideDropoff || liveRideDriver"
+          :pickup="liveRidePickup"
+          :dropoff="liveRideDropoff"
+          :rider="liveRideDriver"
+          :rider-distance-km="typeof tracking?.rider_distance_km === 'number' ? tracking.rider_distance_km : null"
+          :rider-distance-meters="typeof tracking?.rider_distance_meters === 'number' ? tracking.rider_distance_meters : null"
+          :rider-eta-minutes="typeof tracking?.rider_eta_minutes === 'number' ? tracking.rider_eta_minutes : null"
+          :rider-leg="typeof tracking?.rider_leg === 'string' ? tracking.rider_leg : null"
+          pickup-label="Pickup"
+          dropoff-label="Destination"
+          class="mb-3"
+        />
         <div class="buyer-ride-detail-tracking__grid">
           <div class="buyer-ride-detail-stat">
             <span class="buyer-ride-detail-stat__label">{{ t('buyerXp.common.status') }}</span>
@@ -100,6 +113,10 @@
           <div v-if="riderName" class="buyer-ride-detail-stat">
             <span class="buyer-ride-detail-stat__label">{{ t('buyerXp.ride.rider') }}</span>
             <span class="buyer-ride-detail-stat__value">{{ riderName }}</span>
+          </div>
+          <div v-if="liveRideDistanceLabel" class="buyer-ride-detail-stat">
+            <span class="buyer-ride-detail-stat__label">Driver distance</span>
+            <span class="buyer-ride-detail-stat__value">{{ liveRideDistanceLabel }}</span>
           </div>
           <div v-if="pickupEta" class="buyer-ride-detail-stat">
             <span class="buyer-ride-detail-stat__label">{{ t('buyerXp.ride.etaPickup') }}</span>
@@ -147,6 +164,7 @@ import { ridesApi } from '@/api/rides'
 import { formatApiError } from '@/utils/formatApiError'
 import { formatRideStatus, rideStatusPillClass } from '@/utils/buyerFormat'
 import BuyerSectionHeader from '@/components/buyer/experience/BuyerSectionHeader.vue'
+import LiveRouteMap from '@/components/buyer/LiveRouteMap.vue'
 import BuyerRideRouteSummary from '@/components/buyer/experience/BuyerRideRouteSummary.vue'
 import BuyerPostSuccessTrust from '@/components/buyer/experience/BuyerPostSuccessTrust.vue'
 
@@ -191,9 +209,47 @@ const riderName = computed(() => {
 })
 
 const pickupEta = computed(() => {
+  const liveMin = tracking.value?.rider_eta_minutes
+  if (typeof liveMin === 'number' && liveMin > 0) return `~${liveMin} min`
   const sec = tracking.value?.estimated_pickup_eta_seconds
   if (typeof sec === 'number' && sec > 0) return `${Math.round(sec / 60)} min`
   return ''
+})
+
+const liveRidePickup = computed(() => {
+  const tp = tracking.value?.pickup as { lat?: number; lng?: number } | undefined
+  if (tp && typeof tp.lat === 'number' && typeof tp.lng === 'number' && (tp.lat !== 0 || tp.lng !== 0)) {
+    return { lat: tp.lat, lng: tp.lng }
+  }
+  return rideCoord(ride.value, 'pickup_lat', 'pickup_lng')
+})
+
+const liveRideDropoff = computed(() => {
+  const td = tracking.value?.dropoff as { lat?: number; lng?: number } | undefined
+  if (td && typeof td.lat === 'number' && typeof td.lng === 'number' && (td.lat !== 0 || td.lng !== 0)) {
+    return { lat: td.lat, lng: td.lng }
+  }
+  return rideCoord(ride.value, 'dropoff_lat', 'dropoff_lng')
+})
+
+const liveRideDriver = computed(() => {
+  const r = tracking.value?.rider_location as { lat?: number; lng?: number } | undefined
+  if (r && typeof r.lat === 'number' && typeof r.lng === 'number' && (r.lat !== 0 || r.lng !== 0)) {
+    return { lat: r.lat, lng: r.lng }
+  }
+  return null
+})
+
+const liveRideDistanceLabel = computed(() => {
+  const m = typeof tracking.value?.rider_distance_meters === 'number'
+    ? tracking.value.rider_distance_meters
+    : typeof tracking.value?.rider_distance_km === 'number'
+      ? tracking.value.rider_distance_km * 1000
+      : null
+  if (m == null || m <= 0) return ''
+  const dist = m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`
+  const dest = tracking.value?.rider_leg === 'to_pickup' ? 'from pickup' : 'to destination'
+  return `${dist} ${dest}`
 })
 
 const mapsDrawerOpen = ref(false)

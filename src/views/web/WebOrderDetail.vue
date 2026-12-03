@@ -184,10 +184,27 @@
 
       <section v-if="tracking" class="buyer-detail-card buyer-order-detail-tracking">
         <BuyerSectionHeader :title="t('buyerXp.orders.tracking')" />
+        <LiveRouteMap
+          v-if="liveOrderPickup || liveOrderDropoff || liveOrderRider"
+          :pickup="liveOrderPickup"
+          :dropoff="liveOrderDropoff"
+          :rider="liveOrderRider"
+          :rider-distance-km="typeof tracking.rider_distance_km === 'number' ? tracking.rider_distance_km : null"
+          :rider-distance-meters="typeof tracking.rider_distance_meters === 'number' ? tracking.rider_distance_meters : null"
+          :rider-eta-minutes="typeof tracking.rider_eta_minutes === 'number' ? tracking.rider_eta_minutes : null"
+          :rider-leg="typeof tracking.rider_leg === 'string' ? tracking.rider_leg : null"
+          :pickup-label="pickupName || 'Pickup'"
+          dropoff-label="Your delivery location"
+          class="mb-3"
+        />
         <div class="buyer-order-detail-tracking__grid">
           <div class="buyer-order-detail-stat">
             <span class="buyer-order-detail-stat__label">{{ t('buyerXp.common.status') }}</span>
             <span class="buyer-order-detail-stat__value">{{ formatOrderStatus(tracking.status) }}</span>
+          </div>
+          <div v-if="liveRiderDistanceLabel" class="buyer-order-detail-stat">
+            <span class="buyer-order-detail-stat__label">Rider distance</span>
+            <span class="buyer-order-detail-stat__value">{{ liveRiderDistanceLabel }}</span>
           </div>
         </div>
         <a
@@ -265,6 +282,7 @@ import { formatApiError } from '@/utils/formatApiError'
 import { formatOrderStatus, googleMapsNavigateUrl, googleMapsSearchUrl, orderStatusPillClass } from '@/utils/buyerFormat'
 import { normalizeStoreStatus, storeProgressStates, type StoreProgressKey } from '@/utils/orderProgress'
 import BuyerSectionHeader from '@/components/buyer/experience/BuyerSectionHeader.vue'
+import LiveRouteMap from '@/components/buyer/LiveRouteMap.vue'
 import BuyerHubCard from '@/components/buyer/experience/BuyerHubCard.vue'
 import BuyerPostSuccessTrust from '@/components/buyer/experience/BuyerPostSuccessTrust.vue'
 import BuyerOrderProgress from '@/components/buyer/BuyerOrderProgress.vue'
@@ -355,6 +373,49 @@ const pickupMapsHref = computed(() => {
 })
 
 const hasDropoffPin = computed(() => dropoff.lat != null && dropoff.lng != null)
+
+const liveOrderPickup = computed(() => {
+  if (pickupLat.value != null && pickupLng.value != null) {
+    return { lat: pickupLat.value, lng: pickupLng.value }
+  }
+  const p = tracking.value?.pickup as { lat?: number; lng?: number } | undefined
+  if (p && typeof p.lat === 'number' && typeof p.lng === 'number' && (p.lat !== 0 || p.lng !== 0)) {
+    return { lat: p.lat, lng: p.lng }
+  }
+  return null
+})
+
+const liveOrderDropoff = computed(() => {
+  const dLat = asCoord(tracking.value?.dropoff_lat) ?? asCoord((tracking.value?.dropoff as Record<string, unknown> | undefined)?.lat) ?? asCoord(order.value?.delivery_lat) ?? dropoff.lat
+  const dLng = asCoord(tracking.value?.dropoff_lng) ?? asCoord((tracking.value?.dropoff as Record<string, unknown> | undefined)?.lng) ?? asCoord(order.value?.delivery_lng) ?? dropoff.lng
+  if (dLat != null && dLng != null && (dLat !== 0 || dLng !== 0)) {
+    return { lat: dLat, lng: dLng }
+  }
+  return null
+})
+
+const liveOrderRider = computed(() => {
+  const r = tracking.value?.rider_location as { lat?: number; lng?: number } | undefined
+  if (r && typeof r.lat === 'number' && typeof r.lng === 'number' && (r.lat !== 0 || r.lng !== 0)) {
+    return { lat: r.lat, lng: r.lng }
+  }
+  return null
+})
+
+const liveRiderDistanceLabel = computed(() => {
+  const m = typeof tracking.value?.rider_distance_meters === 'number'
+    ? tracking.value.rider_distance_meters
+    : typeof tracking.value?.rider_distance_km === 'number'
+      ? tracking.value.rider_distance_km * 1000
+      : null
+  if (m == null || m <= 0) return ''
+  const dist = m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`
+  const eta = typeof tracking.value?.rider_eta_minutes === 'number' && tracking.value.rider_eta_minutes > 0
+    ? ` (~${tracking.value.rider_eta_minutes} min)`
+    : ''
+  const dest = tracking.value?.rider_leg === 'to_pickup' ? 'from pickup' : 'from you'
+  return `${dist} ${dest}${eta}`
+})
 
 async function sharePickupMaps() {
   const href = pickupMapsHref.value

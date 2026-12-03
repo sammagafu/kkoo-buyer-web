@@ -4,7 +4,7 @@ export default {
     nav: {
       buy: 'Nunua',
       sell: 'Uza',
-      pos: 'POS',
+      pos: 'Point of Sale',
       business: 'Biashara',
       ride: 'Peleka',
       earn: 'Chuma',
@@ -109,11 +109,11 @@ export default {
         imageAlt: 'Kuuzia kwenye KkooApp',
       },
       pos: {
-        name: 'KkooApp POS',
+        name: 'KkooApp Point of Sale',
         title: 'Kaunta na mtandaoni, hisa moja.',
         lead: 'Hudumia wateja wa duka na oda za app kutoka hisa moja.',
-        cta: 'Fungua POS',
-        imageAlt: 'KkooApp POS',
+        cta: 'Fungua Mauzo ya Dukani',
+        imageAlt: 'KkooApp Point of Sale',
       },
       business: {
         name: 'Biashara',
@@ -151,7 +151,7 @@ export default {
         },
         ecosystem: {
           title: 'Akaunti moja iliyothibitishwa',
-          text: 'Nunua, uza, POS, na usafirishaji — wasifu ule ule wa kuaminika.',
+          text: 'Nunua, uza, mauzo ya dukani, na usafirishaji — wasifu ule ule wa kuaminika.',
         },
         registered: {
           title: 'Imesajiliwa Tanzania',
@@ -256,7 +256,7 @@ export default {
           text: 'Chakula, maduka, mboga, na parcels.',
         },
         pos: {
-          title: 'Duka + POS',
+          title: 'Duka + Mauzo ya Dukani',
           text: 'Uza mtandaoni na kaunta — hisa sawa.',
         },
         business: {

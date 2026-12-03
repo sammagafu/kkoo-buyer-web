@@ -13,16 +13,13 @@
         <Marker v-if="pickupMarker" :options="pickupMarker" />
         <Marker v-if="dropoffMarker" :options="dropoffMarker" />
       </GoogleMap>
-      <div v-else class="buyer-ride-map buyer-ride-map--fallback">
-        <div class="buyer-ride-map__fallback-grid" />
-        <div v-if="pickup.lat != null && pickup.lng != null" class="buyer-ride-map__pin buyer-ride-map__pin--pickup" :style="fallbackPinStyle(pickup)">
-          <span />
-        </div>
-        <div v-if="dropoff.lat != null && dropoff.lng != null" class="buyer-ride-map__pin buyer-ride-map__pin--dropoff" :style="fallbackPinStyle(dropoff)">
-          <span />
-        </div>
-        <p class="buyer-ride-map__fallback-note">{{ t('buyerXp.ride.mapPreviewHint') }}</p>
-      </div>
+      <LiveRouteMap
+        v-else
+        class="buyer-ride-map"
+        :pickup="pickup.lat != null && pickup.lng != null ? { lat: pickup.lat, lng: pickup.lng } : { lat: -6.8161, lng: 39.2804 }"
+        :dropoff="dropoff.lat != null && dropoff.lng != null ? { lat: dropoff.lat, lng: dropoff.lng } : null"
+        :height="360"
+      />
     </div>
 
     <div class="buyer-ride-panel" :class="{ 'buyer-ride-panel--ready': hasRoute }">
@@ -144,6 +141,7 @@ import { Icon } from '@iconify/vue'
 import { GoogleMap, Marker } from 'vue3-google-map'
 import { ridesApi } from '@/api/rides'
 import RidePlaceField from '@/components/buyer/RidePlaceField.vue'
+import LiveRouteMap from '@/components/buyer/LiveRouteMap.vue'
 import { useAuthStore } from '@/stores/auth'
 import { isAuthSessionError } from '@/utils/authRedirect'
 

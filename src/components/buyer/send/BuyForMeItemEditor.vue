@@ -76,7 +76,7 @@
     </template>
 
     <div class="send-item-editor__qty">
-      <span>Qty</span>
+      <span>Quantity</span>
       <div class="send-qty-stepper">
         <button type="button" :disabled="item.quantity <= 1" @click="$emit('quantity', item.quantity - 1)">−</button>
         <span>{{ item.quantity }}</span>
