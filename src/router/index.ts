@@ -5,7 +5,6 @@ import { initNavigationAnalytics } from '@/services/navigationAnalytics'
 import { isPublicMarketingRouteName } from '@/constants/publicRoutes'
 import { ensureAuthSessionValid } from '@/utils/ensureAuthSession'
 import {
-  canUseStoreSubdomain,
   isStoreSubdomainHost,
   storeSlugFromHostname,
 } from '@/utils/storePublicUrl'
@@ -67,7 +66,8 @@ router.beforeEach(async (to, from, next) => {
  * Store subdomain hosts ({slug}.kkooapp.co.tz):
  * - `/` and `/store/*` → microsite
  * - checkout / auth / other app routes stay available on the same host
- * Apex production: `/store/:slug` → https://{slug}.kkooapp.co.tz
+ * Apex: keep `/store/:slug` on the apex — do NOT force-redirect to the subdomain
+ * (wildcard DNS/TLS may be missing; path fallback always works).
  */
 router.beforeEach((to, _from, next) => {
   const hostSlug = storeSlugFromHostname();
@@ -101,22 +101,6 @@ router.beforeEach((to, _from, next) => {
       hash: to.hash,
       replace: true,
     });
-  }
-
-  if (
-    to.name === 'store.microsite' &&
-    typeof window !== 'undefined' &&
-    import.meta.env.PROD &&
-    !isStoreSubdomainHost()
-  ) {
-    const slug = String(to.params.slugOrId || '').trim().toLowerCase();
-    const host = window.location.hostname.toLowerCase();
-    const onApex = host === 'kkooapp.co.tz' || host === 'www.kkooapp.co.tz';
-    if (onApex && canUseStoreSubdomain(slug)) {
-      const search = to.fullPath.includes('?') ? to.fullPath.slice(to.fullPath.indexOf('?')) : '';
-      window.location.replace(`https://${slug}.kkooapp.co.tz/${search}${to.hash || ''}`);
-      return;
-    }
   }
 
   next();

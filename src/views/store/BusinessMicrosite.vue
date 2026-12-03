@@ -39,7 +39,13 @@
                   <span class="verified-badge-text">Verified</span>
                 </span>
               </div>
+              <p v-if="welcomeMessage" class="microsite-welcome mb-1">{{ welcomeMessage }}</p>
               <p v-if="storeBio" class="microsite-bio mb-0">{{ storeBio }}</p>
+              <div
+                v-if="personalMessageHtml"
+                class="microsite-personal mb-2"
+                v-html="personalMessageHtml"
+              />
               <div class="microsite-header__cta-row">
                 <a v-if="allMenuItems.length" href="#store-menu" class="microsite-order-cta">
                   {{ catalogCta }}
@@ -409,6 +415,7 @@ import { useAddToCart } from '@/composables/useAddToCart'
 import { useWebCart } from '@/composables/useWebCart'
 import { resolveAssetUrl } from '@/utils/assetUrl'
 import { storeSlugFromHostname } from '@/utils/storePublicUrl'
+import { sanitizePersonalHtml } from '@/utils/sanitizePersonalHtml'
 
 /** Menu item with optional category for filtering (restaurant = from category; grocery = from product). */
 interface MenuItem extends StorePublicProduct {
@@ -482,6 +489,14 @@ const referralCode = computed(() => (payload.value?.referral_code ?? '').trim())
 const storeBio = computed(() => {
   const bio = (store.value.bio ?? (store.value as { description?: string }).description) as string | undefined
   return bio?.trim() || ''
+})
+const welcomeMessage = computed(() => {
+  const theme = storefrontTheme.value as { welcome_message?: string; tagline?: string }
+  return (theme.welcome_message || theme.tagline || '').trim()
+})
+const personalMessageHtml = computed(() => {
+  const theme = storefrontTheme.value as { personal_message?: string }
+  return sanitizePersonalHtml(String(theme.personal_message || ''))
 })
 const storeInitials = computed(() => {
   const name = (store.value.business_name || 'Store').trim()
@@ -727,6 +742,8 @@ const accentColor = computed(() => {
 })
 const micrositeStyle = computed(() => {
   const isDark = micrositeTheme.value === 'dark'
+  const theme = storefrontTheme.value as { background_color?: string }
+  const themedBg = String(theme.background_color || '').trim()
   return {
     '--microsite-primary': primaryColor.value,
     '--microsite-accent': accentColor.value,
@@ -735,7 +752,7 @@ const micrositeStyle = computed(() => {
     '--microsite-primary-soft': isDark
       ? `color-mix(in srgb, ${primaryColor.value} 45%, #fff)`
       : primaryColor.value,
-    '--microsite-bg': isDark ? '#0F0817' : '#F9F7FC',
+    '--microsite-bg': isDark ? '#0F0817' : (themedBg || '#F9F7FC'),
     '--microsite-surface': isDark ? '#1c1822' : '#ffffff',
     '--microsite-border': isDark ? 'rgba(92, 48, 143, 0.25)' : 'rgba(0, 0, 0, 0.08)',
   } as Record<string, string>

@@ -1,6 +1,7 @@
 /**
- * Public store microsite URLs: https://{slug}.kkooapp.co.tz
- * Local / preview keep path form: {origin}/store/{slug}
+ * Public store microsite URLs.
+ * Always expose a working path fallback: https://kkooapp.co.tz/store/{slug}
+ * Subdomain https://{slug}.kkooapp.co.tz is optional (needs wildcard DNS + TLS).
  */
 
 const PRODUCTION_APEX = 'kkooapp.co.tz'
@@ -63,7 +64,7 @@ export function isReservedStoreSubdomain(slug: string): boolean {
   return RESERVED_STORE_SUBDOMAINS.has(slug.trim().toLowerCase())
 }
 
-/** Whether this handle should use https://{slug}.apex (vs /store/{slug}). */
+/** Whether this handle could use https://{slug}.apex (vs /store/{slug}). */
 export function canUseStoreSubdomain(slug: string): boolean {
   const s = slug.trim().toLowerCase()
   if (!s || /^\d+$/.test(s) || s.startsWith('store-') || isReservedStoreSubdomain(s)) {
@@ -94,19 +95,20 @@ export function isStoreSubdomainHost(hostname?: string): boolean {
   return storeSlugFromHostname(hostname) != null
 }
 
-export function storePublicUrl(
+function resolveBuyerOrigin(opts?: { buyerOrigin?: string }): string {
+  return (opts?.buyerOrigin || String(import.meta.env.VITE_BUYER_WEB_ORIGIN || '').trim()).replace(/\/$/, '')
+}
+
+/** Always-working path URL: /store/{slug} on the buyer apex (or local origin). */
+export function storePublicPathUrl(
   slugOrId: string,
   opts?: { buyerOrigin?: string },
 ): string {
   const slug = String(slugOrId || '').trim()
   if (!slug) return ''
-
   const encoded = encodeURIComponent(slug)
+  const buyerOrigin = resolveBuyerOrigin(opts)
 
-  const buyerOrigin = (opts?.buyerOrigin || String(import.meta.env.VITE_BUYER_WEB_ORIGIN || '').trim()).replace(
-    /\/$/,
-    '',
-  )
   if (buyerOrigin) {
     try {
       const u = new URL(buyerOrigin)
@@ -114,11 +116,9 @@ export function storePublicUrl(
         return `${buyerOrigin}/store/${encoded}`
       }
       if (u.hostname === PRODUCTION_APEX || u.hostname === `www.${PRODUCTION_APEX}`) {
-        if (canUseStoreSubdomain(slug)) {
-          return `https://${slug}.${PRODUCTION_APEX}`
-        }
         return `https://${PRODUCTION_APEX}/store/${encoded}`
       }
+      return `${buyerOrigin}/store/${encoded}`
     } catch {
       /* fall through */
     }
@@ -129,9 +129,22 @@ export function storePublicUrl(
     return `${origin.replace(/\/$/, '')}/store/${encoded}`
   }
 
-  if (!canUseStoreSubdomain(slug)) {
-    return `https://${PRODUCTION_APEX}/store/${encoded}`
-  }
+  return `https://${PRODUCTION_APEX}/store/${encoded}`
+}
 
+/** Optional vanity subdomain when DNS/TLS wildcard is configured. Empty if slug cannot use subdomain. */
+export function storePublicSubdomainUrl(slugOrId: string): string {
+  const slug = String(slugOrId || '').trim()
+  if (!slug || !canUseStoreSubdomain(slug)) return ''
   return `https://${slug}.${PRODUCTION_APEX}`
+}
+
+/**
+ * Primary share URL — path fallback so customers are never bounced to a host that may lack DNS/TLS.
+ */
+export function storePublicUrl(
+  slugOrId: string,
+  opts?: { buyerOrigin?: string },
+): string {
+  return storePublicPathUrl(slugOrId, opts)
 }
