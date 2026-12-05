@@ -664,6 +664,16 @@ html.theme-dark {
     color: var(--buyer-ink);
   }
 
+  .buyer-ride-tier {
+    background: var(--buyer-surface);
+    border-color: var(--buyer-border);
+  }
+
+  .buyer-ride-tier--active {
+    background: color-mix(in srgb, var(--kkoo-primary) 20%, var(--buyer-surface));
+    border-color: var(--kkoo-secondary, #f7a829);
+  }
+
   .buyer-ride-fare,
   .buyer-ride-fare--aside {
     background: transparent;

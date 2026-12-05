@@ -1391,6 +1391,130 @@ button.buyer-search-bar {
   font-size: 1.5rem;
 }
 
+.buyer-ride-tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.buyer-ride-tier-head__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--buyer-muted);
+}
+
+.buyer-ride-tier-head__meta {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--kkoo-primary);
+  background: color-mix(in srgb, var(--kkoo-primary) 10%, var(--buyer-surface));
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.buyer-ride-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.buyer-ride-tier {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border-radius: 0.9rem;
+  border: 2px solid var(--buyer-border);
+  background: var(--buyer-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--kkoo-primary) 45%, var(--buyer-border));
+  }
+}
+
+.buyer-ride-tier--active {
+  border-color: var(--kkoo-primary);
+  background: color-mix(in srgb, var(--kkoo-primary) 9%, var(--buyer-surface));
+}
+
+.buyer-ride-tier__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--kkoo-primary) 12%, var(--buyer-chip-bg, #f3f3f3));
+  color: var(--kkoo-primary);
+}
+
+.buyer-ride-tier--active .buyer-ride-tier__icon-wrap {
+  background: var(--kkoo-primary);
+  color: #fff;
+}
+
+.buyer-ride-tier__icon {
+  font-size: 1.35rem;
+}
+
+.buyer-ride-tier__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.buyer-ride-tier__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.buyer-ride-tier__name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--buyer-ink);
+}
+
+.buyer-ride-tier__badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--buyer-muted);
+}
+
+.buyer-ride-tier__desc {
+  font-size: 0.74rem;
+  color: var(--buyer-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.buyer-ride-tier__price {
+  text-align: right;
+  flex-shrink: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--buyer-ink);
+}
+
+.buyer-ride-tier__loading,
+.buyer-ride-tier__placeholder {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--buyer-muted);
+}
+
 .buyer-ride-fare {
   display: flex;
   align-items: center;

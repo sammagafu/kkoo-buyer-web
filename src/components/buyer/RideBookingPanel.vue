@@ -83,14 +83,71 @@
           </button>
         </div>
 
-        <div class="buyer-ride-chips" role="group" :aria-label="t('buyerXp.ride.tripOptions')">
-          <button type="button" class="buyer-ride-chip buyer-ride-chip--active" disabled>
-            <Icon icon="solar:clock-circle-bold" aria-hidden="true" />
-            {{ t('buyerXp.ride.pickUpNow') }}
+        <div class="buyer-ride-tier-head">
+          <span class="buyer-ride-tier-head__label">
+            {{ isParcel ? 'Choose delivery vehicle' : 'Choose your ride' }}
+          </span>
+          <span v-if="hasRoute && routeDistanceKm != null" class="buyer-ride-tier-head__meta">
+            {{ routeDistanceKm.toFixed(1) }} km
+            <template v-if="surgeMultiplier > 1.05">
+              · {{ surgeMultiplier.toFixed(1) }}x busy
+            </template>
+          </span>
+        </div>
+
+        <div class="buyer-ride-tiers" role="radiogroup" :aria-label="isParcel ? 'Choose delivery vehicle' : 'Choose your ride'">
+          <button
+            v-for="tier in vehicleTiers"
+            :key="tier.id"
+            type="button"
+            role="radio"
+            :aria-checked="vehicleType === tier.id"
+            class="buyer-ride-tier"
+            :class="{ 'buyer-ride-tier--active': vehicleType === tier.id }"
+            @click="selectVehicle(tier.id)"
+          >
+            <span class="buyer-ride-tier__icon-wrap" aria-hidden="true">
+              <Icon :icon="tier.icon" class="buyer-ride-tier__icon" />
+            </span>
+            <span class="buyer-ride-tier__info">
+              <span class="buyer-ride-tier__top">
+                <strong class="buyer-ride-tier__name">{{ tier.name }}</strong>
+                <span class="buyer-ride-tier__badge">{{ tier.eta }} · {{ tier.capacity }}</span>
+              </span>
+              <span class="buyer-ride-tier__desc">{{ isParcel ? tier.parcelDesc : tier.desc }}</span>
+            </span>
+            <span class="buyer-ride-tier__price">
+              <template v-if="hasRoute && quoting">
+                <span class="buyer-ride-tier__loading">…</span>
+              </template>
+              <template v-else-if="hasRoute && vehicleQuotes[tier.id] != null">
+                <strong>{{ formatPrice(vehicleQuotes[tier.id]!) }}</strong>
+              </template>
+              <template v-else>
+                <span class="buyer-ride-tier__placeholder">Set route</span>
+              </template>
+            </span>
           </button>
-          <button type="button" class="buyer-ride-chip buyer-ride-chip--active" disabled>
-            <Icon icon="solar:user-bold" aria-hidden="true" />
-            {{ t('buyerXp.ride.forMe') }}
+        </div>
+
+        <div class="buyer-ride-chips" role="group" aria-label="Payment method">
+          <button
+            type="button"
+            class="buyer-ride-chip"
+            :class="{ 'buyer-ride-chip--active': paymentMethod === 'cash' }"
+            @click="paymentMethod = 'cash'"
+          >
+            <Icon icon="solar:banknote-2-bold" aria-hidden="true" />
+            Cash
+          </button>
+          <button
+            type="button"
+            class="buyer-ride-chip"
+            :class="{ 'buyer-ride-chip--active': paymentMethod === 'selcom' }"
+            @click="paymentMethod = 'selcom'"
+          >
+            <Icon icon="solar:smartphone-2-bold" aria-hidden="true" />
+            Selcom / Mobile Money
           </button>
         </div>
 
@@ -109,7 +166,9 @@
           <span class="buyer-ride-fare__label">{{ t('buyerXp.ride.quoteLoading') }}</span>
         </div>
         <div v-else-if="hasRoute && estimatedFare != null" class="buyer-ride-fare">
-          <span class="buyer-ride-fare__label">{{ fareLabel }}</span>
+          <span class="buyer-ride-fare__label">
+            {{ selectedTier.name }} · {{ fareLabel }}
+          </span>
           <strong class="buyer-ride-fare__amount">{{ formatPrice(estimatedFare) }}</strong>
         </div>
 
@@ -162,17 +221,74 @@ const auth = useAuthStore()
 
 type PlacePin = { label: string; lat: number | null; lng: number | null; mapPlaceId: number | null }
 
+type VehicleId = 'boda' | 'bajaj' | 'car'
+
+type VehicleTier = {
+  id: VehicleId
+  name: string
+  icon: string
+  eta: string
+  capacity: string
+  desc: string
+  parcelDesc: string
+}
+
+const vehicleTiers: VehicleTier[] = [
+  {
+    id: 'boda',
+    name: 'Bodaboda',
+    icon: 'solar:scooter-bold',
+    eta: '~3 min',
+    capacity: '1 seat',
+    desc: 'Fastest through traffic',
+    parcelDesc: 'Documents & small parcels',
+  },
+  {
+    id: 'bajaj',
+    name: 'Bajaj',
+    icon: 'solar:routing-2-bold',
+    eta: '~4 min',
+    capacity: '3 seats',
+    desc: 'Affordable 3-wheeler ride',
+    parcelDesc: 'Medium boxes & bags',
+  },
+  {
+    id: 'car',
+    name: 'Car',
+    icon: 'solar:wheel-bold',
+    eta: '~6 min',
+    capacity: '4 seats',
+    desc: 'Comfortable sedan with AC',
+    parcelDesc: 'Large packages & fragile items',
+  },
+]
+
 const pickup = reactive<PlacePin>({ label: '', lat: null, lng: null, mapPlaceId: null })
 const dropoff = reactive<PlacePin>({ label: '', lat: null, lng: null, mapPlaceId: null })
-const vehicleType = ref('boda')
+const vehicleType = ref<VehicleId>(props.mode === 'parcel' ? 'boda' : 'bajaj')
+const paymentMethod = ref<'cash' | 'selcom'>('cash')
+const vehicleQuotes = reactive<Record<VehicleId, number | null>>({
+  boda: null,
+  bajaj: null,
+  car: null,
+})
+const routeDistanceKm = ref<number | null>(null)
+const surgeMultiplier = ref<number>(1)
 const notes = ref('')
 const submitting = ref(false)
 const quoting = ref(false)
 const bookingError = ref('')
 const stepError = ref('')
-const estimatedFare = ref<number | null>(null)
+const estimatedFare = computed<number | null>(() => vehicleQuotes[vehicleType.value])
+const selectedTier = computed<VehicleTier>(
+  () => vehicleTiers.find((v) => v.id === vehicleType.value) ?? vehicleTiers[0],
+)
 const mapRef = ref<{ map?: { fitBounds: (b: unknown, p?: number) => void; panTo: (c: { lat: number; lng: number }) => void; setZoom: (z: number) => void } } | null>(null)
 const mapZoom = ref(13)
+
+function selectVehicle(id: VehicleId) {
+  vehicleType.value = id
+}
 
 const isParcel = computed(() => props.mode === 'parcel')
 
@@ -196,7 +312,6 @@ const submitLabel = computed(() =>
 const submittingLabel = computed(() =>
   isParcel.value ? t('buyerXp.parcel.sending') : t('buyerXp.ride.startingTrip'),
 )
-const submitIcon = computed(() => (isParcel.value ? 'solar:box-bold' : 'solar:scooter-bold'))
 const historyLabel = computed(() => t('buyerXp.ride.historyTitle'))
 
 const hasRoute = computed(
@@ -222,10 +337,13 @@ const primaryLabel = computed(() => {
   if (!auth.isAuthenticated) {
     return isParcel.value ? t('buyerXp.parcel.signInToSend') : t('buyerXp.ride.signInToBook')
   }
+  if (hasRoute.value && estimatedFare.value != null && estimatedFare.value > 0) {
+    return `Confirm ${selectedTier.value.name} · ${formatPrice(estimatedFare.value)}`
+  }
   return submitLabel.value
 })
 
-const primaryIcon = computed(() => submitIcon.value)
+const primaryIcon = computed(() => (isParcel.value ? 'solar:box-bold' : selectedTier.value.icon))
 
 const mapCenter = computed(() => {
   if (pickup.lat != null && pickup.lng != null && dropoff.lat == null) {
@@ -306,6 +424,14 @@ function formatPrice(val: number) {
   return new Intl.NumberFormat('en-TZ', { style: 'currency', currency: 'TZS', maximumFractionDigits: 0 }).format(val)
 }
 
+function clearQuotes() {
+  vehicleQuotes.boda = null
+  vehicleQuotes.bajaj = null
+  vehicleQuotes.car = null
+  routeDistanceKm.value = null
+  surgeMultiplier.value = 1
+}
+
 function swapRoute() {
   const p = { ...pickup }
   pickup.label = dropoff.label
@@ -316,12 +442,20 @@ function swapRoute() {
   dropoff.lat = p.lat
   dropoff.lng = p.lng
   dropoff.mapPlaceId = p.mapPlaceId
-  estimatedFare.value = null
+  clearQuotes()
+}
+
+type QuoteOptionRow = { vehicle_type?: string; total_fee?: number }
+type QuoteResponseShape = {
+  total_fee?: number
+  distance_km?: number
+  surge_multiplier?: number
+  vehicle_options?: QuoteOptionRow[]
 }
 
 async function refreshQuote() {
   if (!hasRoute.value) {
-    estimatedFare.value = null
+    clearQuotes()
     return false
   }
   quoting.value = true
@@ -333,11 +467,47 @@ async function refreshQuote() {
       dropoff_lng: dropoff.lng!,
       vehicle_type: vehicleType.value,
     })
-    const fee = (data as { total_fee?: number })?.total_fee
-    estimatedFare.value = typeof fee === 'number' ? fee : null
+    const q = (data ?? {}) as QuoteResponseShape
+    routeDistanceKm.value = typeof q.distance_km === 'number' ? q.distance_km : null
+    surgeMultiplier.value = typeof q.surge_multiplier === 'number' ? q.surge_multiplier : 1
+
+    const opts = Array.isArray(q.vehicle_options) ? q.vehicle_options : []
+    let populated = false
+    for (const row of opts) {
+      const vt = String(row.vehicle_type ?? '').toLowerCase()
+      if ((vt === 'boda' || vt === 'bajaj' || vt === 'car') && typeof row.total_fee === 'number') {
+        vehicleQuotes[vt] = Math.round(row.total_fee)
+        populated = true
+      }
+    }
+
+    // Fallback if older backend omits vehicle_options: fetch each tier in parallel.
+    if (!populated) {
+      const tiers: VehicleId[] = ['boda', 'bajaj', 'car']
+      const results = await Promise.allSettled(
+        tiers.map((vt) =>
+          ridesApi.getQuote({
+            pickup_lat: pickup.lat!,
+            pickup_lng: pickup.lng!,
+            dropoff_lat: dropoff.lat!,
+            dropoff_lng: dropoff.lng!,
+            vehicle_type: vt,
+          }),
+        ),
+      )
+      results.forEach((res, idx) => {
+        if (res.status === 'fulfilled') {
+          const fee = (res.value.data as QuoteResponseShape)?.total_fee
+          if (typeof fee === 'number') vehicleQuotes[tiers[idx]] = Math.round(fee)
+        }
+      })
+    } else if (vehicleQuotes[vehicleType.value] == null && typeof q.total_fee === 'number') {
+      vehicleQuotes[vehicleType.value] = Math.round(q.total_fee)
+    }
+
     return estimatedFare.value != null && estimatedFare.value > 0
   } catch {
-    estimatedFare.value = null
+    clearQuotes()
     return false
   } finally {
     quoting.value = false
@@ -384,11 +554,15 @@ async function submit() {
       dropoff_map_place_id: dropoff.mapPlaceId ?? undefined,
       fare: estimatedFare.value,
       vehicle_type: vehicleType.value,
-      payment_method: 'cash',
+      payment_method: paymentMethod.value,
       trip_type: isParcel.value ? 'parcel' : 'passenger',
       rider_notes: notes.value.trim() || undefined,
     })
     const booked = data as { id?: number; payment_gateway_url?: string }
+    if (booked.payment_gateway_url && paymentMethod.value === 'selcom') {
+      window.location.href = booked.payment_gateway_url
+      return
+    }
     if (booked.id) {
       await router.push({ name: 'buyer.ride.detail', params: { id: String(booked.id) }, query: { booked: '1' } })
     }
@@ -405,9 +579,9 @@ async function submit() {
 }
 
 watch(
-  () => [pickup.lat, pickup.lng, dropoff.lat, dropoff.lng, vehicleType.value] as const,
+  () => [pickup.lat, pickup.lng, dropoff.lat, dropoff.lng] as const,
   () => {
-    estimatedFare.value = null
+    clearQuotes()
     fitMapToRoute()
     if (hasRoute.value) void refreshQuote()
   },
