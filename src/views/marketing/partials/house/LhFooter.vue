@@ -4,7 +4,7 @@
       <div class="lh-footer__brand">
         <RouterLink to="/" class="lh-footer__logo-link" aria-label="KkooApp Home">
           <img
-            :src="houseLogoLight"
+            :src="brandLogoSrc"
             class="lh-footer__logo"
             :alt="houseCopy.brand"
             width="128"
@@ -91,16 +91,21 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { useI18n } from 'vue-i18n'
-import { houseCopy, houseLogoLight } from '@/config/landing-house'
+import { houseCopy, houseLogoDark, houseLogoLight } from '@/config/landing-house'
 import { companyLegal, companySocialLinks } from '@/config/company-trust'
 import { useLandingScroll } from '@/composables/useLandingScroll'
 import { useHouseReveal } from '@/composables/useHouseReveal'
+import { useLayoutStore } from '@/stores/layout'
 
 const { t } = useI18n()
+const { layout } = storeToRefs(useLayoutStore())
 const { sectionHref, onAnchorClick } = useLandingScroll()
+
+const brandLogoSrc = computed(() => (layout.value.theme === 'dark' ? houseLogoDark : houseLogoLight))
 
 const productNav = computed(() =>
   (['buy', 'sell', 'pos', 'business', 'ride', 'earn'] as const).map((id) => ({ id })),

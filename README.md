@@ -1,15 +1,33 @@
 # KKOO Buyer Web
 
-Vue 3 + Vite buyer experience: landing, marketplace, eats, groceries, send (buy-for-me), ride.
-
-Rides use the same backend as the Flutter buyer app: place search, fare quote, create ride, live tracking on `/rides/:id`. Service cities load from `GET /logistics/markets/` — see [PHASE2_AND_MARKETS.md](../kkoo-buyers-app/docs/PHASE2_AND_MARKETS.md).
+Vue 3 + Vite buyer experience for KKOO: marketing landing, marketplace, eats, groceries, parcel & send (buy-for-me), hotels, rides, and Share & Earn.
 
 | Environment | URL |
 |-------------|-----|
-| Staging / production | `https://kkooapp.co.tz` and `https://www.kkooapp.co.tz` |
+| Production | `https://kkooapp.co.tz` and `https://www.kkooapp.co.tz` |
 | API | `https://api.kkooapp.co.tz/api/v1` |
 
-## Routes (canonical)
+## Key Features
+
+- **Buyer Verticals & Express Delivery**: Marketplace (`/marketplace`), Eats (`/eats`), Groceries (`/grocery`), Send / Buy-for-Me (`/send`), Parcels (`/parcel`), Rides (`/ride`), and Hotels (`/booking`). Express delivery is enabled across **all service areas** (the legacy 5 km cap has been removed).
+- **Live Road-Routing Maps**: Interactive road-routing maps on live ride tracking (`/rides/:id`) and live order tracking (`/orders/:id`), using the same logistics backend as the Flutter buyer app (place search, fare quote, ride creation, live rider position). Service cities load dynamically from `GET /logistics/markets/` — see [PHASE2_AND_MARKETS.md](../kkoo-buyers-app/docs/PHASE2_AND_MARKETS.md).
+- **Share & Earn Payouts**: Referral and affiliate reward tracking with payout requests directly from the buyer account.
+- **Unified Typography**: Standardized `Poppins` typography (`--kkoo-font-primary` / `--kkoo-font-display`) across marketing, authentication, and buyer app surfaces.
+
+## Brand Logo Policy
+
+> **No black logo anywhere.** Only the two official brand SVGs are used across the app:
+>
+> - **Light surfaces** → **Purple + Gold** (`src/assets/images/logo-light.svg` / `public/logo-icon.svg`)
+> - **Dark surfaces** → **Gold + Off-white** (`src/assets/images/logo-dark.svg` / `public/logo-icon-dark.svg`)
+
+`LogoBox.vue` accepts `variant?: 'auto' | 'light' | 'dark'` (default `'auto'` follows `layout.theme`). Fixed-surface chrome pins the matching variant explicitly:
+
+- `LeftSideBar.vue` binds `:variant` to `leftSideBarColor` so the dark purple sidebar always renders Gold + Off-white.
+- `AuthCard.vue` passes `variant="light"` so off-white auth forms always render Purple + Gold even in dark mode.
+- `LhHeader.vue` and `LhFooter.vue` switch between `houseLogoLight` and `houseLogoDark` based on active theme.
+
+## Routes (Canonical)
 
 | Path | Vertical |
 |------|----------|
@@ -18,11 +36,12 @@ Rides use the same backend as the Flutter buyer app: place search, fare quote, c
 | `/eats` | Food delivery |
 | `/grocery` | Groceries |
 | `/send` | Buy-for-me / proxy shopping |
-| `/ride` | Rides |
+| `/ride` | Rides (tracking on `/rides/:id`) |
+| `/orders` | Orders (live map tracking on `/orders/:id`) |
 
-Legacy `/web/*` paths redirect to the routes above.
+Legacy `/web/*` paths redirect to the canonical routes above. See [src/router/routes/README.md](src/router/routes/README.md) for route module conventions.
 
-## Local dev
+## Local Development
 
 ```bash
 cp .env.example .env.local
@@ -31,11 +50,17 @@ npm run dev
 ```
 
 Dev server proxies `/api` → **`http://localhost:8000`**.  
-See [../docs/CROSS_APP_INTEGRATION.md](../docs/CROSS_APP_INTEGRATION.md).
+Platform architecture & cross-app matrix: [../docs/CROSS_APP_INTEGRATION.md](../docs/CROSS_APP_INTEGRATION.md).
 
-## Deploy (production)
+## Build
 
-Push to `main` → CI (test + build + e2e) → SSH deploy that:
+```bash
+npm run build
+```
+
+## Deploy (Production)
+
+Push to `main` → CI (test + build + e2e) → SSH deploy:
 
 1. `git pull` in `/home/sammy/kkoo-buyer`
 2. `docker compose -f docker-compose.prod.yml up -d --build web-buyer` from `/home/sammy/kkooapp-backend-fiber`
