@@ -142,10 +142,52 @@
           :aria-expanded="showExtras"
           @click="showExtras = !showExtras"
         >
-          <span>{{ showExtras ? t('buyerXp.checkout.hideExtras') : t('buyerXp.checkout.showExtras') }}</span>
+          <span>
+            {{ showExtras ? t('buyerXp.checkout.hideExtras') : t('buyerXp.checkout.showExtras') }}
+            <span v-if="usableScratchCards.length" class="webcheckout-scratch-badge ms-1">
+              {{ usableScratchCards.length }} reward{{ usableScratchCards.length === 1 ? '' : 's' }}
+            </span>
+          </span>
           <Icon :icon="showExtras ? 'solar:alt-arrow-up-linear' : 'solar:alt-arrow-down-linear'" aria-hidden="true" />
         </button>
         <div v-if="showExtras" class="webcheckout-extras">
+          <div v-if="usableScratchCards.length" class="webcheckout-scratch mb-3">
+            <p class="webcheckout-scratch__title mb-2">Your scratch card vouchers</p>
+            <div class="webcheckout-scratch__list">
+              <div
+                v-for="card in usableScratchCards"
+                :key="card.id"
+                class="webcheckout-scratch__item"
+                :class="{
+                  'is-applied': giftVoucherCode.trim().toUpperCase() === (card.code || '').toUpperCase() && voucherAppliedAmount > 0,
+                  'is-ineligible': isScratchCardBelowMin(card),
+                }"
+              >
+                <div class="webcheckout-scratch__info">
+                  <strong class="webcheckout-scratch__reward">{{ formatScratchCardReward(card) }}</strong>
+                  <div v-if="scratchCardRuleSummary(card)" class="webcheckout-scratch__rules">
+                    {{ scratchCardRuleSummary(card) }}
+                  </div>
+                  <code class="webcheckout-scratch__code">{{ card.code }}</code>
+                </div>
+                <button
+                  type="button"
+                  class="buyer-venue__chip"
+                  :class="{ 'buyer-venue__chip--primary': !isScratchCardBelowMin(card) }"
+                  :disabled="applyingVoucher || isScratchCardBelowMin(card)"
+                  @click="applyScratchCardVoucher(card)"
+                >
+                  {{
+                    giftVoucherCode.trim().toUpperCase() === (card.code || '').toUpperCase() && voucherAppliedAmount > 0
+                      ? 'Applied ✓'
+                      : isScratchCardBelowMin(card)
+                        ? 'Min not met'
+                        : 'Apply'
+                  }}
+                </button>
+              </div>
+            </div>
+          </div>
           <b-form-group :label="t('buyerXp.checkout.giftVoucher')" label-for="gift-voucher" class="mb-3">
             <div class="d-flex gap-2">
               <b-form-input
@@ -248,6 +290,8 @@ import KkooAccountButton from '@/components/auth/KkooAccountButton.vue'
 import { addressesApi, ordersUserApi, cartApi, paymentsApi, logisticsPublicApi, logisticsBuyerApi } from '@/api'
 import { promotionsApi } from '@/api/promotions'
 import { rewardsUserApi } from '@/api/rewards'
+import { listMyScratchCards } from '@/api/gamification'
+import type { ScratchCard } from '@/types/gamification'
 import type { PaymentMethodRow } from '@/api/payments'
 import { useAuthStore } from '@/stores/auth'
 import { useI18n } from 'vue-i18n'
@@ -294,6 +338,7 @@ const useLoyaltyPoints = ref(false)
 const loyaltyBalance = ref(0)
 const maxLoyaltyPoints = ref(0)
 const loyaltyLoading = ref(false)
+const scratchCards = ref<ScratchCard[]>([])
 const showExtras = ref(false)
 const scheduledFor = ref('')
 const deliveryType = ref<'normal' | 'express'>('normal')
@@ -489,6 +534,71 @@ const computedGrandTotal = computed(() =>
 const itemCountLabel = computed(() =>
   itemCount.value === 1 ? '1 item' : `${itemCount.value} items`,
 )
+
+const usableScratchCards = computed(() => {
+  const now = Date.now()
+  return scratchCards.value.filter((card) => {
+    if (!card.is_scratched || card.is_used || !card.code) return false
+    if (card.expires_at) {
+      const exp = Date.parse(card.expires_at)
+      if (!Number.isNaN(exp) && exp < now) return false
+    }
+    return (
+      card.reward_type === 'fixed_discount' ||
+      card.reward_type === 'discount_percent' ||
+      card.reward_type === 'free_delivery' ||
+      card.reward_type === 'wallet_credit'
+    )
+  })
+})
+
+function formatScratchCardReward(card: ScratchCard): string {
+  const value = Number(card.reward_value) || 0
+  if (card.reward_type === 'fixed_discount' || card.reward_type === 'wallet_credit') {
+    return `${formatMoney(value)} OFF`
+  }
+  if (card.reward_type === 'discount_percent') {
+    return `${value}% OFF`
+  }
+  if (card.reward_type === 'free_delivery') {
+    return 'Free Delivery'
+  }
+  return 'Reward'
+}
+
+function scratchCardRuleSummary(card: ScratchCard): string {
+  const parts: string[] = []
+  if (card.max_discount_amount && card.max_discount_amount > 0) {
+    parts.push(`Up to ${formatMoney(card.max_discount_amount)}`)
+  }
+  if (card.min_order_amount && card.min_order_amount > 0) {
+    parts.push(`Min order ${formatMoney(card.min_order_amount)}`)
+  }
+  return parts.join(' · ')
+}
+
+function isScratchCardBelowMin(card: ScratchCard): boolean {
+  return Boolean(card.min_order_amount && card.min_order_amount > 0 && cartSubtotal.value < card.min_order_amount)
+}
+
+async function loadScratchCards() {
+  if (!isAuthenticated.value) {
+    scratchCards.value = []
+    return
+  }
+  try {
+    const cards = await listMyScratchCards()
+    scratchCards.value = Array.isArray(cards) ? cards : []
+  } catch {
+    scratchCards.value = []
+  }
+}
+
+async function applyScratchCardVoucher(card: ScratchCard) {
+  if (!card.code) return
+  giftVoucherCode.value = card.code
+  await applyVoucher()
+}
 
 function formatMoney(v: number) {
   return `TZS ${Math.round(Number(v) || 0).toLocaleString('en-US')}`
@@ -830,7 +940,12 @@ watch(cartItems, () => {
 }, { deep: true })
 
 watch(isAuthenticated, (authed) => {
-  if (authed) void loadLoyalty()
+  if (authed) {
+    void loadLoyalty()
+    void loadScratchCards()
+  } else {
+    scratchCards.value = []
+  }
 })
 
 async function seedProductFromQuery() {
@@ -865,6 +980,7 @@ onMounted(() => {
   void loadAddresses()
   void loadPaymentMethods()
   void loadLoyalty()
+  void loadScratchCards()
   void loadPaymentMode()
 })
 </script>
@@ -987,6 +1103,79 @@ onMounted(() => {
 
 .webcheckout-extras {
   margin-top: 0.85rem;
+}
+
+.webcheckout-scratch-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(247, 168, 41, 0.22);
+  color: #7c4d00;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.webcheckout-scratch {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: rgba(92, 48, 143, 0.05);
+  border: 1px solid rgba(92, 48, 143, 0.14);
+}
+
+.webcheckout-scratch__title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--buyer-ink, #3b1a5a);
+}
+
+.webcheckout-scratch__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.webcheckout-scratch__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  border: 1px solid rgba(92, 48, 143, 0.12);
+}
+
+.webcheckout-scratch__item.is-applied {
+  border-color: #16794c;
+  background: #f0fbf5;
+}
+
+.webcheckout-scratch__item.is-ineligible {
+  opacity: 0.72;
+}
+
+.webcheckout-scratch__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.webcheckout-scratch__reward {
+  font-size: 0.88rem;
+  color: var(--kkoo-primary, #5c308f);
+}
+
+.webcheckout-scratch__rules {
+  font-size: 0.76rem;
+  color: var(--buyer-muted, #6a4c86);
+}
+
+.webcheckout-scratch__code {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--buyer-ink, #3b1a5a);
 }
 
 .webcheckout-footer {

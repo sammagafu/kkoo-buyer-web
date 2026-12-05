@@ -10,6 +10,13 @@ import type {
   ScratchCard,
   XPEvent,
   GameLeaderboardEntry,
+  DailyCheckinResult,
+  StorefrontLoyaltyStatus,
+} from '../types/gamification'
+
+export type {
+  DailyCheckinResult,
+  StorefrontLoyaltyStatus,
 } from '../types/gamification'
 
 // Public endpoints (no auth required)
@@ -46,6 +53,60 @@ export async function getMyStreak(): Promise<Streak> {
 
 export async function useStreakFreeze(): Promise<{ message: string }> {
   return client.post('/gamification/streak/freeze/', {}).then((r) => r.data)
+}
+
+export async function dailyCheckin(): Promise<DailyCheckinResult> {
+  const raw = await client
+    .post<Record<string, unknown>>('/gamification/checkin/', {})
+    .then((r) => r.data ?? {})
+
+  const nestedStreak = (raw.streak ?? undefined) as Streak | undefined
+  const milestoneCard = (raw.milestone_card ?? null) as ScratchCard | null
+  const alreadyCheckedIn = Boolean(raw.already_checked_in)
+  const xpAwarded = Number(raw.xp_awarded ?? 0) || 0
+  const currentStreak =
+    Number(raw.current_streak ?? nestedStreak?.current_streak ?? 0) || 0
+  const longestStreak =
+    Number(raw.longest_streak ?? nestedStreak?.longest_streak ?? 0) || 0
+  const streakMilestoneDays = Number(raw.streak_milestone_days ?? 7) || 7
+  const milestoneCardIssued =
+    raw.milestone_card_issued === true || Boolean(milestoneCard)
+
+  let message = typeof raw.message === 'string' ? raw.message.trim() : ''
+  if (!message) {
+    if (alreadyCheckedIn) {
+      message = 'Already checked in today.'
+    } else if (milestoneCardIssued) {
+      message = `${currentStreak}-day streak milestone! Free Delivery scratch card unlocked.`
+    } else if (xpAwarded > 0) {
+      message = `+${xpAwarded} XP earned · ${currentStreak}-day streak!`
+    } else {
+      message = `Checked in · ${currentStreak}-day streak!`
+    }
+  }
+
+  return {
+    already_checked_in: alreadyCheckedIn,
+    xp_awarded: xpAwarded,
+    current_streak: currentStreak,
+    longest_streak: longestStreak,
+    streak_milestone_days: streakMilestoneDays,
+    milestone_card_issued: milestoneCardIssued,
+    message,
+    date: typeof raw.date === 'string' ? raw.date : undefined,
+    streak: nestedStreak,
+    milestone_card: milestoneCard,
+  }
+}
+
+export async function getStorefrontLoyalty(
+  slugOrId: string
+): Promise<StorefrontLoyaltyStatus> {
+  return client
+    .get<StorefrontLoyaltyStatus>(
+      `/store/public/${encodeURIComponent(slugOrId)}/loyalty/`
+    )
+    .then((r) => r.data)
 }
 
 export async function getMyAchievements(): Promise<Achievement[]> {

@@ -11,6 +11,7 @@ import type {
   ScratchCard,
   XPEvent,
   GameLeaderboardEntry,
+  DailyCheckinResult,
 } from '../types/gamification'
 
 // State
@@ -73,6 +74,38 @@ export async function fetchMyStreak() {
     console.error('fetchMyStreak error:', err)
   } finally {
     isLoading.value = false
+  }
+}
+
+/**
+ * Perform daily check-in (idempotent per EAT day)
+ */
+export async function dailyCheckin(): Promise<DailyCheckinResult> {
+  error.value = null
+  try {
+    const result = await api.dailyCheckin()
+    if (result.streak) {
+      streak.value = result.streak
+    } else if (streak.value) {
+      streak.value = {
+        ...streak.value,
+        current_streak: result.current_streak,
+        longest_streak: Math.max(streak.value.longest_streak, result.longest_streak),
+        last_activity_date: result.date ?? streak.value.last_activity_date,
+      }
+    }
+    if (!result.already_checked_in) {
+      await Promise.all([
+        fetchMyXP(),
+        fetchMyStreak(),
+        result.milestone_card_issued ? fetchScratchCards() : Promise.resolve(),
+      ])
+    }
+    return result
+  } catch (err: any) {
+    error.value = err.message || 'Failed to check in'
+    console.error('dailyCheckin error:', err)
+    throw err
   }
 }
 
@@ -147,10 +180,18 @@ export async function scratchCard(cardId: number) {
   error.value = null
   try {
     const result = await api.scratchCard(cardId)
-    // Update local card
+    // Update local card while preserving fields omitted by reveal response
     const idx = scratchCards.value.findIndex((c) => c.id === cardId)
     if (idx !== -1) {
-      scratchCards.value[idx] = result
+      const merged: ScratchCard = {
+        ...scratchCards.value[idx],
+        ...result,
+        id: scratchCards.value[idx].id,
+        is_scratched: true,
+        scratched_at: result.scratched_at ?? new Date().toISOString(),
+      }
+      scratchCards.value[idx] = merged
+      return merged
     }
     return result
   } catch (err: any) {
@@ -230,6 +271,7 @@ export function useGamification() {
     fetchMyXP,
     fetchXPHistory,
     fetchMyStreak,
+    dailyCheckin,
     useFreeze,
     fetchAllAchievements,
     fetchMyAchievements,

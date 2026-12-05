@@ -74,6 +74,44 @@
       </header>
 
       <div class="container py-3">
+        <!-- Shop Loyalty Stamp Banner -->
+        <section
+          v-if="loyaltyProgram"
+          class="microsite-loyalty-banner mb-4"
+          aria-label="Shop loyalty stamp program"
+        >
+          <div class="microsite-loyalty-banner__top">
+            <div>
+              <p class="microsite-loyalty-banner__eyebrow mb-1">Shop Loyalty Rewards</p>
+              <h2 class="microsite-loyalty-banner__title mb-1">{{ loyaltyProgram.name }}</h2>
+              <p v-if="loyaltyRewardDescription" class="microsite-loyalty-banner__reward mb-0">
+                {{ loyaltyRewardDescription }}
+              </p>
+            </div>
+            <span class="microsite-loyalty-banner__pill">
+              {{ loyaltyProgressLabel }}
+            </span>
+          </div>
+          <div
+            v-if="loyaltyStampDots.length"
+            class="microsite-loyalty-banner__dots"
+            :aria-label="loyaltyProgressLabel"
+          >
+            <span
+              v-for="dot in loyaltyStampDots"
+              :key="dot.index"
+              class="microsite-loyalty-banner__dot"
+              :class="{ 'is-filled': dot.filled }"
+              aria-hidden="true"
+            >
+              {{ dot.filled ? '●' : '○' }}
+            </span>
+          </div>
+          <p v-if="loyaltyProgram.card_tagline" class="microsite-loyalty-banner__tagline mb-0">
+            {{ loyaltyProgram.card_tagline }}
+          </p>
+        </section>
+
         <nav v-if="hasContactLinks" class="microsite-contact" aria-label="Store contact">
           <a v-if="store.contact_phone" :href="`tel:${store.contact_phone}`" class="microsite-contact__pill">
             {{ store.contact_phone }}
@@ -410,6 +448,7 @@ import { computed, ref, watch, onMounted } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { getStorePublic, type StorePromocode, type StorePublicPayload, type StorePublicProduct } from '@/api/store'
+import { getStorefrontLoyalty, type StorefrontLoyaltyStatus } from '@/api/gamification'
 import BuyerStoreProductCard from '@/components/buyer/BuyerStoreProductCard.vue'
 import { useAddToCart } from '@/composables/useAddToCart'
 import { useWebCart } from '@/composables/useWebCart'
@@ -438,6 +477,7 @@ const loading = ref(true)
 const error = ref('')
 const logoError = ref(false)
 const payload = ref<StorePublicPayload | null>(null)
+const loyaltyStatus = ref<StorefrontLoyaltyStatus | null>(null)
 const activeFilter = ref<string>('all')
 const searchQuery = ref('')
 const categorySearch = ref('')
@@ -485,6 +525,86 @@ const storeAddress = computed(() => {
 })
 const promocodes = computed(() => payload.value?.promocodes ?? [])
 const referralCode = computed(() => (payload.value?.referral_code ?? '').trim())
+const loyaltyProgram = computed(() =>
+  loyaltyStatus.value?.has_program && loyaltyStatus.value.program
+    ? loyaltyStatus.value.program
+    : null,
+)
+const loyaltyCard = computed(() => loyaltyStatus.value?.my_card ?? null)
+const loyaltyStampsRequired = computed(() => {
+  const req = loyaltyCard.value?.stamps_required ?? loyaltyProgram.value?.stamps_required ?? 0
+  return req > 0 ? req : 0
+})
+const loyaltyStampsEarned = computed(() => Math.max(0, loyaltyCard.value?.stamps_earned ?? 0))
+const loyaltyStampDots = computed(() => {
+  const prog = loyaltyProgram.value
+  if (!prog || prog.program_type === 'points') return []
+  const total = Math.min(loyaltyStampsRequired.value, 12)
+  if (total <= 0) return []
+  const filled = Math.min(loyaltyStampsEarned.value, total)
+  return Array.from({ length: total }, (_, idx) => ({
+    index: idx + 1,
+    filled: idx < filled,
+  }))
+})
+const loyaltyProgressLabel = computed(() => {
+  const prog = loyaltyProgram.value
+  if (!prog) return ''
+  if (prog.program_type === 'points') {
+    const pts = Math.round(loyaltyCard.value?.points_balance ?? 0)
+    const target = loyaltyStampsRequired.value
+    if (loyaltyCard.value && target > 0) return `${pts} / ${target} pts`
+    return target > 0 ? `Earn ${target} pts` : 'Earn points'
+  }
+  const req = loyaltyStampsRequired.value || 10
+  if (loyaltyCard.value) {
+    if (loyaltyCard.value.remaining_stamps <= 0 && loyaltyStampsEarned.value > 0) {
+      return `${loyaltyStampsEarned.value} / ${req} stamps · Reward ready!`
+    }
+    return `${loyaltyStampsEarned.value} / ${req} stamps`
+  }
+  return `0 / ${req} stamps`
+})
+const loyaltyRewardDescription = computed(() => {
+  const prog = loyaltyProgram.value
+  if (!prog) return ''
+  const req = loyaltyStampsRequired.value || 10
+  const val = Number(prog.reward_value) || 0
+  let rewardText = 'a special reward'
+  switch (prog.reward_type) {
+    case 'discount_percent':
+    case 'percentage_discount':
+      rewardText = val > 0 ? `${val}% off your order` : 'a percentage discount'
+      break
+    case 'fixed_discount':
+    case 'discount_amount':
+    case 'fixed_amount':
+      rewardText = val > 0 ? `${formatPrice(val)} off your order` : 'a discount voucher'
+      break
+    case 'free_delivery':
+      rewardText = 'free delivery'
+      break
+    case 'free_item':
+    case 'free_product':
+      rewardText = 'a free item'
+      break
+    default:
+      if (prog.card_tagline?.trim()) return prog.card_tagline.trim()
+      if (val > 0) rewardText = `${formatPrice(val)} reward`
+      break
+  }
+  if (prog.program_type === 'points') {
+    return `Earn ${req} points to unlock ${rewardText}.`
+  }
+  if (loyaltyCard.value) {
+    const rem = loyaltyCard.value.remaining_stamps
+    if (rem <= 0 && loyaltyStampsEarned.value > 0) {
+      return `Reward unlocked: ${rewardText}!`
+    }
+    return `${rem} more stamp${rem === 1 ? '' : 's'} to unlock ${rewardText}.`
+  }
+  return `Collect ${req} stamps to unlock ${rewardText}.`
+})
 /** Bio from store object, only when present. */
 const storeBio = computed(() => {
   const bio = (store.value.bio ?? (store.value as { description?: string }).description) as string | undefined
@@ -829,6 +949,19 @@ function formatPrice(price: number): string {
   return new Intl.NumberFormat('en-TZ', { style: 'currency', currency: 'TZS', maximumFractionDigits: 0 }).format(price)
 }
 
+function loadLoyalty(slug: string) {
+  loyaltyStatus.value = null
+  getStorefrontLoyalty(slug)
+    .then((data) => {
+      if (data?.has_program && data.program) {
+        loyaltyStatus.value = data
+      }
+    })
+    .catch(() => {
+      // Silent fail when storefront has no active loyalty program
+    })
+}
+
 function load() {
   if (!slugOrId.value) {
     loading.value = false
@@ -844,6 +977,7 @@ function load() {
   showCategoryPicker.value = false
   sortBy.value = 'default'
   priceBand.value = 'all'
+  loadLoyalty(slugOrId.value)
   getStorePublic(slugOrId.value)
     .then(({ data }) => {
       payload.value = data
@@ -1000,6 +1134,70 @@ onMounted(load)
 .microsite-order-cta--ghost:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
+}
+.microsite-loyalty-banner {
+  padding: 1rem 1.2rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #5c308f 0%, #3b1a5a 65%, #6e3a9c 100%);
+  border: 1px solid rgba(247, 168, 41, 0.55);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(92, 48, 143, 0.22);
+}
+.microsite-loyalty-banner__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.microsite-loyalty-banner__eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f7a829;
+}
+.microsite-loyalty-banner__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.microsite-loyalty-banner__reward {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+.microsite-loyalty-banner__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(247, 168, 41, 0.2);
+  border: 1px solid rgba(247, 168, 41, 0.65);
+  color: #ffd37a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.microsite-loyalty-banner__dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.microsite-loyalty-banner__dot {
+  font-size: 1.15rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.42);
+}
+.microsite-loyalty-banner__dot.is-filled {
+  color: #f7a829;
+  text-shadow: 0 0 10px rgba(247, 168, 41, 0.45);
+}
+.microsite-loyalty-banner__tagline {
+  margin-top: 0.55rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
 }
 .microsite-contact {
   display: flex;

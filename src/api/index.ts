@@ -106,12 +106,17 @@ export {
   getLeaderboard,
   getMyXP,
   getMyStreak,
+  dailyCheckin,
+  getStorefrontLoyalty,
   getMyAchievements,
   listMyScratchCards,
+  scratchCard,
   adminListAchievements,
   adminCreateAchievement,
   adminPatchAchievement,
   adminGrantAchievement,
+  type DailyCheckinResult,
+  type StorefrontLoyaltyStatus,
 } from './gamification'
 export {
   adminListChallenges,
