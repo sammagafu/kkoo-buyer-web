@@ -7,6 +7,7 @@ export type GuestCartLine = {
   unitPrice: number
   imageUrl?: string
   sellerId?: number | null
+  channel?: 'marketplace' | 'microsite'
 }
 
 const STORAGE_KEY = 'kkoo_guest_cart_v1'

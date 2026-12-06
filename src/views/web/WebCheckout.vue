@@ -300,6 +300,11 @@ import { useInShopFulfillment } from '@/composables/useInShopFulfillment'
 import { catalogPublicApi } from '@/api/catalog'
 import { useAddToCart, type CartableProduct } from '@/composables/useAddToCart'
 import { setPendingShareCode, takePendingShareCode } from '@/composables/usePendingShareCode'
+import {
+  clearAttributionSource,
+  getAttributionSource,
+  type AttributionSource,
+} from '@/composables/useAttributionSource'
 import { usePaymentMode } from '@/composables/usePaymentMode'
 import { formatApiError } from '@/utils/formatApiError'
 import type { AddressPayload } from '@/api/addresses'
@@ -349,6 +354,9 @@ const expressEligible = ref(true)
 const isAuthenticated = computed(() => auth.isAuthenticated)
 
 const hasPreorderItems = computed(() => cartItems.value.some((i) => i.isPreorder))
+const attributionSource = computed<AttributionSource>(() =>
+  getAttributionSource({ routePath: route.path }),
+)
 const checkoutChannel = computed<'marketplace' | 'microsite'>(() => {
   if (route.path.toLowerCase().includes('/store/')) return 'microsite'
   if (typeof window !== 'undefined') {
@@ -803,6 +811,7 @@ async function placeOrder() {
       payment_method: paymentMethod.value,
       idempotency_key: crypto.randomUUID(),
       channel: checkoutChannel.value,
+      attribution_source: attributionSource.value,
     }
     if (scheduledFor.value.trim()) {
       payload.scheduled_for = scheduledFor.value.trim()
@@ -850,6 +859,7 @@ async function placeOrder() {
     }
 
     const { data: order } = await ordersUserApi.create(payload)
+    clearAttributionSource()
     const orderId =
       (order as { id?: number })?.id ??
       (order as { order_id?: number })?.order_id

@@ -25,6 +25,8 @@ export const ordersUserApi = {
     delivery_fee?: number
     /** marketplace | microsite — validates product channel flags */
     channel?: 'marketplace' | 'microsite'
+    /** microsite (0% launch promo attribution) | marketplace (default) */
+    attribution_source?: 'microsite' | 'marketplace'
     /** ISO date or RFC3339 for preorder / scheduled delivery */
     scheduled_for?: string
     /** One entry per shop in a multi-seller cart */

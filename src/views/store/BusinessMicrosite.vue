@@ -452,6 +452,7 @@ import { getStorefrontLoyalty, type StorefrontLoyaltyStatus } from '@/api/gamifi
 import BuyerStoreProductCard from '@/components/buyer/BuyerStoreProductCard.vue'
 import { useAddToCart } from '@/composables/useAddToCart'
 import { useWebCart } from '@/composables/useWebCart'
+import { setAttributionSource } from '@/composables/useAttributionSource'
 import { resolveAssetUrl } from '@/utils/assetUrl'
 import { storeSlugFromHostname } from '@/utils/storePublicUrl'
 import { sanitizePersonalHtml } from '@/utils/sanitizePersonalHtml'
@@ -828,6 +829,7 @@ async function addToCart(item: MenuItem, quantity = 1) {
     addError.value = 'No product available for this item.'
     return
   }
+  setAttributionSource('microsite')
   await addProductToCart({
     id: productId,
     title: item.title,

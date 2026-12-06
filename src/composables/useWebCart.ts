@@ -9,6 +9,8 @@ import {
   writeGuestCart,
   type GuestCartLine,
 } from '@/composables/guestCartStorage'
+import { clearAttributionSource, setAttributionSource } from '@/composables/useAttributionSource'
+import { isStoreSubdomainHost } from '@/utils/storePublicUrl'
 
 type CartProduct = {
   title?: string
@@ -48,6 +50,7 @@ export type WebCartItem = {
   isPreorder?: boolean
   /** Product owner (seller user id) from API `product.seller_id`. */
   seller_id?: number | null
+  channel?: 'marketplace' | 'microsite'
   product?: { title?: string; price?: number; base_price?: number; image_url?: string }
   sku?: CartSku
 }
@@ -103,6 +106,7 @@ function guestLineToWebItem(line: GuestCartLine): WebCartItem {
     quantity: line.quantity,
     total_price: line.unitPrice * line.quantity,
     seller_id: line.sellerId ?? null,
+    channel: line.channel,
     product: {
       title: line.title,
       price: line.unitPrice,
@@ -131,6 +135,7 @@ function persistGuestFromState() {
       unitPrice: i.product?.price ?? i.product?.base_price ?? 0,
       imageUrl: i.product?.image_url,
       sellerId: i.seller_id ?? null,
+      channel: i.channel,
     }))
   writeGuestCart(lines)
   isGuestCart.value = lines.length > 0
@@ -266,6 +271,7 @@ export function useWebCart() {
         quantity: qty,
         total_price: input.unitPrice * qty,
         seller_id: input.sellerId ?? null,
+        channel: input.channel,
         product: {
           title: input.title,
           price: input.unitPrice,
@@ -274,6 +280,11 @@ export function useWebCart() {
         },
       })
     }
+    if (input.channel === 'microsite' || isStoreSubdomainHost()) {
+      setAttributionSource('microsite')
+    } else if (cartItems.value.length <= 1) {
+      clearAttributionSource()
+    }
     isGuestCart.value = true
     cartFinalTotal.value = null
     persistGuestFromState()
@@ -281,6 +292,7 @@ export function useWebCart() {
 
   async function addToCart(input: AddToCartInput): Promise<boolean> {
     const auth = useAuthStore()
+    const isMicrositeAdd = input.channel === 'microsite' || isStoreSubdomainHost()
     if (!auth.isAuthenticated) {
       addGuestItem(input)
       return true
@@ -293,6 +305,11 @@ export function useWebCart() {
         await cartApi.add({ product_id: input.productId, quantity: input.quantity ?? 1, channel })
       }
       await loadCart()
+      if (isMicrositeAdd) {
+        setAttributionSource('microsite')
+      } else if (cartItems.value.length <= 1) {
+        clearAttributionSource()
+      }
       return true
     } catch {
       return false
@@ -304,17 +321,22 @@ export function useWebCart() {
     if (!auth.isAuthenticated) return
     const guestLines = readGuestCart()
     if (!guestLines.length) return
+    const hasMicrositeLine = guestLines.some((l) => l.channel === 'microsite')
     clearGuestCart()
     for (const line of guestLines) {
       try {
+        const channel = line.channel ?? 'marketplace'
         if (line.skuId > 0) {
-          await cartApi.add({ sku_id: line.skuId, quantity: line.quantity })
+          await cartApi.add({ sku_id: line.skuId, quantity: line.quantity, channel })
         } else if (line.productId > 0) {
-          await cartApi.add({ product_id: line.productId, quantity: line.quantity })
+          await cartApi.add({ product_id: line.productId, quantity: line.quantity, channel })
         }
       } catch {
         /* best-effort */
       }
+    }
+    if (hasMicrositeLine || isStoreSubdomainHost()) {
+      setAttributionSource('microsite')
     }
     await loadCart()
   }
@@ -342,12 +364,16 @@ export function useWebCart() {
     if (isGuestCart.value || isGuestCartLineId(lineId)) {
       cartItems.value = cartItems.value.filter((i) => (i.id ?? i.guestId) !== lineId)
       persistGuestFromState()
-      if (!cartItems.value.length) isGuestCart.value = false
+      if (!cartItems.value.length) {
+        isGuestCart.value = false
+        clearAttributionSource()
+      }
       return
     }
 
     await cartApi.removeItem(lineId)
     await loadCart()
+    if (!cartItems.value.length) clearAttributionSource()
   }
 
   function itemKey(item: WebCartItem) {

@@ -674,6 +674,16 @@ html.theme-dark {
     border-color: var(--kkoo-secondary, #f7a829);
   }
 
+  .buyer-ride-tier__price-discounted,
+  .buyer-ride-fare__amount--discounted {
+    color: var(--kkoo-secondary, #f7a829);
+  }
+
+  .buyer-ride-fare__savings {
+    background: rgba(247, 168, 41, 0.22);
+    color: #ffd37a;
+  }
+
   .buyer-ride-fare,
   .buyer-ride-fare--aside {
     background: transparent;

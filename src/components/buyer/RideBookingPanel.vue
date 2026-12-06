@@ -120,8 +120,12 @@
               <template v-if="hasRoute && quoting">
                 <span class="buyer-ride-tier__loading">…</span>
               </template>
+              <template v-else-if="hasRoute && hasTierOnlineDiscount(tier.id)">
+                <span class="buyer-ride-tier__price-strike">{{ formatPrice(vehicleQuotes[tier.id]!.cashFee) }}</span>
+                <strong class="buyer-ride-tier__price-discounted">{{ formatPrice(vehicleQuotes[tier.id]!.onlineTotalFee) }}</strong>
+              </template>
               <template v-else-if="hasRoute && vehicleQuotes[tier.id] != null">
-                <strong>{{ formatPrice(vehicleQuotes[tier.id]!) }}</strong>
+                <strong>{{ formatPrice(vehicleQuotes[tier.id]!.cashFee) }}</strong>
               </template>
               <template v-else>
                 <span class="buyer-ride-tier__placeholder">Set route</span>
@@ -147,7 +151,8 @@
             @click="paymentMethod = 'selcom'"
           >
             <Icon icon="solar:smartphone-2-bold" aria-hidden="true" />
-            Selcom / Mobile Money
+            <span>Selcom / Mobile Money</span>
+            <span v-if="selcomBadgeLabel" class="buyer-ride-chip__badge">{{ selcomBadgeLabel }}</span>
           </button>
         </div>
 
@@ -166,10 +171,25 @@
           <span class="buyer-ride-fare__label">{{ t('buyerXp.ride.quoteLoading') }}</span>
         </div>
         <div v-else-if="hasRoute && estimatedFare != null" class="buyer-ride-fare">
-          <span class="buyer-ride-fare__label">
-            {{ selectedTier.name }} · {{ fareLabel }}
-          </span>
-          <strong class="buyer-ride-fare__amount">{{ formatPrice(estimatedFare) }}</strong>
+          <div class="buyer-ride-fare__meta">
+            <span class="buyer-ride-fare__label">
+              {{ selectedTier.name }} · {{ fareLabel }}
+            </span>
+            <span v-if="activeOnlineDiscount > 0" class="buyer-ride-fare__savings">
+              Save {{ formatPrice(activeOnlineDiscount) }}
+            </span>
+          </div>
+          <div class="buyer-ride-fare__pricing">
+            <span v-if="activeOnlineDiscount > 0 && cashFare != null" class="buyer-ride-fare__strike">
+              {{ formatPrice(cashFare) }}
+            </span>
+            <strong
+              class="buyer-ride-fare__amount"
+              :class="{ 'buyer-ride-fare__amount--discounted': activeOnlineDiscount > 0 }"
+            >
+              {{ formatPrice(estimatedFare) }}
+            </strong>
+          </div>
         </div>
 
         <p v-if="hasRoute && !auth.isAuthenticated" class="buyer-ride-msg buyer-ride-msg--hint">
@@ -263,15 +283,25 @@ const vehicleTiers: VehicleTier[] = [
   },
 ]
 
+type VehicleQuoteEntry = {
+  cashFee: number
+  onlineTotalFee: number
+  onlineDiscountAmount: number
+  onlineDiscountPercent: number
+  onlineDiscountMaxTzs: number
+}
+
 const pickup = reactive<PlacePin>({ label: '', lat: null, lng: null, mapPlaceId: null })
 const dropoff = reactive<PlacePin>({ label: '', lat: null, lng: null, mapPlaceId: null })
 const vehicleType = ref<VehicleId>(props.mode === 'parcel' ? 'boda' : 'bajaj')
 const paymentMethod = ref<'cash' | 'selcom'>('cash')
-const vehicleQuotes = reactive<Record<VehicleId, number | null>>({
+const vehicleQuotes = reactive<Record<VehicleId, VehicleQuoteEntry | null>>({
   boda: null,
   bajaj: null,
   car: null,
 })
+const onlineDiscountPercent = ref<number>(0)
+const onlineDiscountMaxTzs = ref<number>(0)
 const routeDistanceKm = ref<number | null>(null)
 const surgeMultiplier = ref<number>(1)
 const notes = ref('')
@@ -279,12 +309,44 @@ const submitting = ref(false)
 const quoting = ref(false)
 const bookingError = ref('')
 const stepError = ref('')
-const estimatedFare = computed<number | null>(() => vehicleQuotes[vehicleType.value])
+const isSelcomPayment = computed(() => paymentMethod.value === 'selcom')
+const selectedQuote = computed<VehicleQuoteEntry | null>(() => vehicleQuotes[vehicleType.value])
+const cashFare = computed<number | null>(() => selectedQuote.value?.cashFee ?? null)
+const activeOnlineDiscount = computed<number>(() => {
+  const q = selectedQuote.value
+  if (!isSelcomPayment.value || !q || q.onlineTotalFee >= q.cashFee) return 0
+  return q.onlineDiscountAmount > 0 ? q.onlineDiscountAmount : Math.max(0, q.cashFee - q.onlineTotalFee)
+})
+const estimatedFare = computed<number | null>(() => {
+  const q = selectedQuote.value
+  if (!q) return null
+  if (isSelcomPayment.value && q.onlineTotalFee < q.cashFee) return q.onlineTotalFee
+  return q.cashFee
+})
+const selcomBadgePercent = computed<number>(() => {
+  const sel = selectedQuote.value
+  if (sel && sel.onlineDiscountPercent > 0) return sel.onlineDiscountPercent
+  if (onlineDiscountPercent.value > 0) return onlineDiscountPercent.value
+  const anyTier = vehicleQuotes.boda ?? vehicleQuotes.bajaj ?? vehicleQuotes.car
+  if (anyTier && anyTier.onlineDiscountPercent > 0) return anyTier.onlineDiscountPercent
+  return 0
+})
+const selcomBadgeLabel = computed<string>(() => {
+  const pct = selcomBadgePercent.value
+  if (pct <= 0) return ''
+  const formatted = Number.isInteger(pct) ? String(pct) : pct.toFixed(1).replace(/\.0$/, '')
+  return `Save ${formatted}%`
+})
 const selectedTier = computed<VehicleTier>(
   () => vehicleTiers.find((v) => v.id === vehicleType.value) ?? vehicleTiers[0],
 )
 const mapRef = ref<{ map?: { fitBounds: (b: unknown, p?: number) => void; panTo: (c: { lat: number; lng: number }) => void; setZoom: (z: number) => void } } | null>(null)
 const mapZoom = ref(13)
+
+function hasTierOnlineDiscount(id: VehicleId): boolean {
+  const q = vehicleQuotes[id]
+  return Boolean(isSelcomPayment.value && q && q.onlineTotalFee < q.cashFee)
+}
 
 function selectVehicle(id: VehicleId) {
   vehicleType.value = id
@@ -338,6 +400,9 @@ const primaryLabel = computed(() => {
     return isParcel.value ? t('buyerXp.parcel.signInToSend') : t('buyerXp.ride.signInToBook')
   }
   if (hasRoute.value && estimatedFare.value != null && estimatedFare.value > 0) {
+    if (activeOnlineDiscount.value > 0) {
+      return `Confirm ${selectedTier.value.name} · ${formatPrice(estimatedFare.value)} · Save ${formatPrice(activeOnlineDiscount.value)}`
+    }
     return `Confirm ${selectedTier.value.name} · ${formatPrice(estimatedFare.value)}`
   }
   return submitLabel.value
@@ -428,6 +493,8 @@ function clearQuotes() {
   vehicleQuotes.boda = null
   vehicleQuotes.bajaj = null
   vehicleQuotes.car = null
+  onlineDiscountPercent.value = 0
+  onlineDiscountMaxTzs.value = 0
   routeDistanceKm.value = null
   surgeMultiplier.value = 1
 }
@@ -445,12 +512,64 @@ function swapRoute() {
   clearQuotes()
 }
 
-type QuoteOptionRow = { vehicle_type?: string; total_fee?: number }
+type QuoteOptionRow = {
+  vehicle_type?: string
+  total_fee?: number
+  online_discount_percent?: number
+  online_discount_max_tzs?: number
+  online_discount_amount?: number
+  online_total_fee?: number
+}
 type QuoteResponseShape = {
   total_fee?: number
   distance_km?: number
   surge_multiplier?: number
+  online_discount_percent?: number
+  online_discount_max_tzs?: number
+  online_discount_amount?: number
+  online_total_fee?: number
   vehicle_options?: QuoteOptionRow[]
+}
+
+function parsePositiveNumber(val: unknown): number {
+  return typeof val === 'number' && Number.isFinite(val) && val > 0 ? val : 0
+}
+
+function parseVehicleQuote(
+  row: QuoteOptionRow,
+  top?: QuoteResponseShape,
+): VehicleQuoteEntry | null {
+  if (typeof row.total_fee !== 'number' || !Number.isFinite(row.total_fee)) return null
+  const cashFee = Math.round(row.total_fee)
+  const pct = parsePositiveNumber(row.online_discount_percent) || parsePositiveNumber(top?.online_discount_percent)
+  const maxTzs = Math.round(
+    parsePositiveNumber(row.online_discount_max_tzs) || parsePositiveNumber(top?.online_discount_max_tzs),
+  )
+
+  let onlineTotalFee = cashFee
+  let onlineDiscountAmount = 0
+
+  if (typeof row.online_total_fee === 'number' && Number.isFinite(row.online_total_fee)) {
+    onlineTotalFee = Math.max(0, Math.round(row.online_total_fee))
+    const rawDiscount = parsePositiveNumber(row.online_discount_amount)
+    onlineDiscountAmount = rawDiscount > 0 ? Math.round(rawDiscount) : Math.max(0, cashFee - onlineTotalFee)
+  } else if (parsePositiveNumber(row.online_discount_amount) > 0) {
+    onlineDiscountAmount = Math.min(cashFee, Math.round(row.online_discount_amount!))
+    onlineTotalFee = Math.max(0, cashFee - onlineDiscountAmount)
+  }
+
+  if (onlineTotalFee >= cashFee) {
+    onlineTotalFee = cashFee
+    onlineDiscountAmount = 0
+  }
+
+  return {
+    cashFee,
+    onlineTotalFee,
+    onlineDiscountAmount,
+    onlineDiscountPercent: pct,
+    onlineDiscountMaxTzs: maxTzs,
+  }
 }
 
 async function refreshQuote() {
@@ -470,14 +589,25 @@ async function refreshQuote() {
     const q = (data ?? {}) as QuoteResponseShape
     routeDistanceKm.value = typeof q.distance_km === 'number' ? q.distance_km : null
     surgeMultiplier.value = typeof q.surge_multiplier === 'number' ? q.surge_multiplier : 1
+    onlineDiscountPercent.value = parsePositiveNumber(q.online_discount_percent)
+    onlineDiscountMaxTzs.value = Math.round(parsePositiveNumber(q.online_discount_max_tzs))
 
     const opts = Array.isArray(q.vehicle_options) ? q.vehicle_options : []
     let populated = false
     for (const row of opts) {
       const vt = String(row.vehicle_type ?? '').toLowerCase()
-      if ((vt === 'boda' || vt === 'bajaj' || vt === 'car') && typeof row.total_fee === 'number') {
-        vehicleQuotes[vt] = Math.round(row.total_fee)
-        populated = true
+      if (vt === 'boda' || vt === 'bajaj' || vt === 'car') {
+        const entry = parseVehicleQuote(row, q)
+        if (entry) {
+          vehicleQuotes[vt] = entry
+          if (onlineDiscountPercent.value === 0 && entry.onlineDiscountPercent > 0) {
+            onlineDiscountPercent.value = entry.onlineDiscountPercent
+          }
+          if (onlineDiscountMaxTzs.value === 0 && entry.onlineDiscountMaxTzs > 0) {
+            onlineDiscountMaxTzs.value = entry.onlineDiscountMaxTzs
+          }
+          populated = true
+        }
       }
     }
 
@@ -497,12 +627,22 @@ async function refreshQuote() {
       )
       results.forEach((res, idx) => {
         if (res.status === 'fulfilled') {
-          const fee = (res.value.data as QuoteResponseShape)?.total_fee
-          if (typeof fee === 'number') vehicleQuotes[tiers[idx]] = Math.round(fee)
+          const tierData = (res.value.data ?? {}) as QuoteResponseShape
+          const entry = parseVehicleQuote(tierData, tierData)
+          if (entry) {
+            vehicleQuotes[tiers[idx]] = entry
+            if (onlineDiscountPercent.value === 0 && entry.onlineDiscountPercent > 0) {
+              onlineDiscountPercent.value = entry.onlineDiscountPercent
+            }
+            if (onlineDiscountMaxTzs.value === 0 && entry.onlineDiscountMaxTzs > 0) {
+              onlineDiscountMaxTzs.value = entry.onlineDiscountMaxTzs
+            }
+          }
         }
       })
     } else if (vehicleQuotes[vehicleType.value] == null && typeof q.total_fee === 'number') {
-      vehicleQuotes[vehicleType.value] = Math.round(q.total_fee)
+      const entry = parseVehicleQuote(q, q)
+      if (entry) vehicleQuotes[vehicleType.value] = entry
     }
 
     return estimatedFare.value != null && estimatedFare.value > 0
