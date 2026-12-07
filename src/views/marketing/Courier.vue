@@ -75,101 +75,8 @@
       </div>
     </section>
 
-    <!-- 2. Open Hairline-Divided Weekly Earnings Estimator -->
-    <section class="lh-ed-section">
-      <div class="lh-ed-page">
-        <header class="lh-ed-head">
-          <p class="lh-kicker">Weekly Earnings Estimator</p>
-          <h2 class="lh-ed-h2">Estimate your weekly take-home in Dar es Salaam.</h2>
-          <p class="lh-ed-sub">
-            Pick your vehicle track, choose how many hours you ride per week, and see transparent
-            TZS projections based on real Dar es Salaam demand.
-          </p>
-        </header>
-
-        <div class="lh-ed-calc">
-          <div class="lh-ed-calc__controls">
-            <div>
-              <p class="courier-group-label">Vehicle Track</p>
-              <div class="lh-ed-underline-tabs" role="radiogroup" aria-label="Vehicle type">
-                <button
-                  v-for="v in vehicles"
-                  :key="v.id"
-                  type="button"
-                  role="radio"
-                  class="lh-ed-underline-tab"
-                  :class="{ 'is-active': selectedVehicleId === v.id }"
-                  :aria-checked="selectedVehicleId === v.id"
-                  @click="selectedVehicleId = v.id"
-                >
-                  {{ v.shortLabel }}
-                </button>
-              </div>
-            </div>
-
-            <div class="lh-ed-slider-group">
-              <div class="lh-ed-slider-head">
-                <label for="rider-hours-slider">Hours per week</label>
-                <strong>{{ hoursPerWeek }} hrs / week</strong>
-              </div>
-              <input
-                id="rider-hours-slider"
-                v-model.number="hoursPerWeek"
-                type="range"
-                min="15"
-                max="60"
-                step="5"
-                class="lh-ed-range"
-              />
-              <div class="lh-ed-slider-bounds">
-                <span>15 hrs (Part-time)</span>
-                <span>35 hrs</span>
-                <span>60 hrs (Full-time)</span>
-              </div>
-            </div>
-
-            <label class="courier-quest-check">
-              <input v-model="includePeakQuests" type="checkbox" class="courier-quest-check__input" />
-              <span>
-                <strong>Include Peak-Hour Quests (+15%)</strong>
-                <small>Lunch (12:00–14:30) and evening rush (17:00–20:30) trip streak bonuses</small>
-              </span>
-            </label>
-          </div>
-
-          <div class="lh-ed-calc__result">
-            <div>
-              <p class="lh-ed-calc__eyebrow">
-                Estimated Weekly Take-Home · {{ selectedVehicle.label }}
-              </p>
-              <p class="lh-ed-calc__total">{{ formatTzs(weeklyTakeHome) }}</p>
-              <p class="lh-ed-calc__note">
-                ~{{ formatTzs(monthlyTakeHome) }} / month · {{ estimatedTripsPerWeek }} trips/week.
-                10% online-payment passenger discount brings more cashless Selcom trips.
-              </p>
-            </div>
-
-            <div class="lh-ed-calc__breakdown">
-              <div class="lh-ed-calc__row">
-                <span>Base weekly trip earnings</span>
-                <strong>{{ formatTzs(baseWeeklyEarnings) }}</strong>
-              </div>
-              <div class="lh-ed-calc__row lh-ed-calc__row--accent">
-                <span>Peak-hour quest bonus</span>
-                <strong>{{ includePeakQuests ? `+ ${formatTzs(peakBonus)}` : 'Off' }}</strong>
-              </div>
-              <div class="lh-ed-calc__row">
-                <span>Fleet advantage</span>
-                <strong>{{ selectedVehicle.perk }}</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Open 2-Column Hairline Split: Independent Riders vs Owned Electric Fleet -->
-    <section class="lh-ed-section">
+    <!-- 2. Open 2-Column Hairline Split: Independent Riders vs Owned Electric Fleet -->
+    <section class="lh-ed-section lh-ed-section--ruled">
       <div class="lh-ed-page">
         <header class="lh-ed-head">
           <p class="lh-kicker">Two Clear Fleet Tracks</p>
@@ -301,14 +208,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
 import { Icon } from '@iconify/vue'
 import { RouterLink } from 'vue-router'
 import MarketingLayout from './MarketingLayout.vue'
 import LhButton from './partials/house/LhButton.vue'
 import { houseRoles } from '@/config/landing-house'
 import { appLinks } from '@/config/app-links'
-import { formatTzs } from '@/utils/kkooPricing'
 
 const heroImage = houseRoles.find((r) => r.key === 'ride')!.image
 
@@ -316,68 +221,6 @@ const riderWhatsappUrl =
   'https://wa.me/255788419991?text=Hi%20KkooApp%2C%20I%20want%20to%20join%20as%20a%20rider'
 const evFleetWhatsappUrl =
   'https://wa.me/255788419991?text=Hi%20KkooApp%2C%20I%20want%20to%20apply%20for%20the%20owned%20EV%20e-bike%20or%20EV%20tricycle%20fleet'
-
-const vehicles = [
-  {
-    id: 'bodaboda',
-    shortLabel: 'Bodaboda',
-    label: 'Bodaboda (Own)',
-    netPerHourTzs: 5600,
-    tripsPerHour: 1.9,
-    perk: 'Flexible hours + Weekly Pass perks',
-  },
-  {
-    id: 'bajaj',
-    shortLabel: 'Bajaj',
-    label: 'Bajaj (Own)',
-    netPerHourTzs: 7200,
-    tripsPerHour: 1.5,
-    perk: 'Multi-passenger trips + parcel runs',
-  },
-  {
-    id: 'car',
-    shortLabel: 'Car',
-    label: 'Car (Own)',
-    netPerHourTzs: 10800,
-    tripsPerHour: 1.25,
-    perk: 'Higher fare tickets + Driver Premier',
-  },
-  {
-    id: 'ev-bike',
-    shortLabel: 'EV E-Bike',
-    label: 'Owned EV E-Bike (Express)',
-    netPerHourTzs: 6400,
-    tripsPerHour: 2.1,
-    perk: 'Priority express jobs · Zero petrol bills',
-  },
-  {
-    id: 'ev-tricycle',
-    shortLabel: 'EV Tricycle',
-    label: 'Owned EV Tricycle (Waves)',
-    netPerHourTzs: 7800,
-    tripsPerHour: 2.4,
-    perk: 'Batched 10:00 / 14:00 / 17:30 stops · Zero petrol',
-  },
-] as const
-
-type VehicleId = (typeof vehicles)[number]['id']
-const selectedVehicleId = ref<VehicleId>('ev-bike')
-const hoursPerWeek = ref(40)
-const includePeakQuests = ref(true)
-
-const selectedVehicle = computed(
-  () => vehicles.find((v) => v.id === selectedVehicleId.value) ?? vehicles[0],
-)
-
-const baseWeeklyEarnings = computed(
-  () => Math.round((hoursPerWeek.value * selectedVehicle.value.netPerHourTzs) / 1000) * 1000,
-)
-const peakBonus = computed(() =>
-  includePeakQuests.value ? Math.round((baseWeeklyEarnings.value * 0.15) / 1000) * 1000 : 0,
-)
-const weeklyTakeHome = computed(() => baseWeeklyEarnings.value + peakBonus.value)
-const monthlyTakeHome = computed(() => weeklyTakeHome.value * 4)
-const estimatedTripsPerWeek = computed(() => Math.round(hoursPerWeek.value * selectedVehicle.value.tripsPerHour))
 
 const onboardingChecklist = [
   {
@@ -408,45 +251,6 @@ const onboardingChecklist = [
 </script>
 
 <style scoped>
-.courier-group-label {
-  margin: 0 0 0.25rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--lh-text-muted, #4E455C);
-}
-
-.courier-quest-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
-  cursor: pointer;
-}
-
-.courier-quest-check__input {
-  width: 1.05rem;
-  height: 1.05rem;
-  margin-top: 0.2rem;
-  accent-color: var(--lh-primary, #5C308F);
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.courier-quest-check strong {
-  display: block;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--lh-text, #1A1423);
-}
-
-.courier-quest-check small {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.84rem;
-  color: var(--lh-text-muted, #4E455C);
-}
-
 .courier-track {
   display: flex;
   flex-direction: column;
