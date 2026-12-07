@@ -732,7 +732,7 @@ export const buyerXpVerticals = {
   },
   payments: {
     title: 'My payments',
-    meta: 'Receipts for shop orders, rides, and Shop for me. WhatsApp receipt delivery is simulated during testing.',
+    meta: 'Receipts for shop orders, rides, and Shop for me — view online or resend to WhatsApp anytime.',
     loading: 'Loading payments…',
     emptyTitle: 'No payments yet',
     emptyMessage: 'When you pay for an order, ride, or Shop for me request, your receipt will appear here.',

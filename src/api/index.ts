@@ -133,3 +133,23 @@ export {
   createCommunityFeatureRequest,
   supportCommunityFeatureRequest,
 } from './community'
+export {
+  fetchPublicContact,
+  submitSupportCase,
+  listMySupportCases,
+  submitDataDeletionRequest,
+  deleteMyAccountPermanently,
+  type PublicContactInfo,
+  type SupportCaseCategory,
+  type SupportCaseChannel,
+  type SupportCasePayload,
+  type SupportCaseCreatedResponse,
+  type SupportCaseNote,
+  type MySupportCase,
+  type MySupportCasesResponse,
+  type DataDeletionScope,
+  type DataDeletionRequestPayload,
+  type DataDeletionRequestResponse,
+  type DeleteAccountPayload,
+  type DeleteAccountResponse,
+} from './support'

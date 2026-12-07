@@ -292,6 +292,7 @@
       </slot>
     </div>
     <LhCookieConsent />
+    <FloatingSupportWidget />
   </div>
 </template>
 
@@ -310,6 +311,7 @@ import { BUYER_ACCOUNT_ROLE, useAuthStore, type AccountRole } from '@/stores/aut
 import LhHeader from '@/views/marketing/partials/house/LhHeader.vue'
 import LhFooter from '@/views/marketing/partials/house/LhFooter.vue'
 import LhCookieConsent from '@/views/marketing/partials/house/LhCookieConsent.vue'
+import FloatingSupportWidget from '@/components/support/FloatingSupportWidget.vue'
 import KkooAccountButton from '@/components/auth/KkooAccountButton.vue'
 import { buyerRoutes, landingAnchors, primaryNavItems, bizSellerAccountUrl, bizSellerDashboardUrl, bizCrmUrl, bizSellerRegisterUrl, adminDashboardUrl } from '@/config/landing-links'
 import logoLight from '@/assets/images/logo-light.svg'

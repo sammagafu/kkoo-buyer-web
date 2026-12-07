@@ -74,8 +74,8 @@
 
     <div class="lh-footer__meta">
       <div class="lh-footer__meta-main">
-        <span>{{ t('trust.copyrightLine', { year, entity: companyLegal.legalEntity, brela: companyLegal.brela }) }}</span>
-        <span class="lh-footer__entity">{{ companyLegal.jurisdiction }}</span>
+        <span>{{ t('trust.copyrightLine', { year, entity: companyLegal.legalEntity, brela: companyLegal.brelaNumber }) }}</span>
+        <span class="lh-footer__entity">{{ companyLegal.officeAddress }}</span>
       </div>
       <div class="lh-footer__meta-tools">
         <small class="lh-footer__credit">
@@ -134,6 +134,7 @@ const legalLinks = [
   { name: 'pages.cookies', labelKey: 'landing.footerCookiePolicy' },
   { name: 'pages.refunds', labelKey: 'landing.footerRefundPolicy' },
   { name: 'pages.acceptable-use', labelKey: 'landing.footerAcceptableUse' },
+  { name: 'pages.child-safety', labelKey: 'landing.footerChildSafety' },
   { name: 'pages.data-deletion', labelKey: 'landing.footerDataDeletion' },
 ] as const
 

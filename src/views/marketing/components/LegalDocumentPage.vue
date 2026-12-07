@@ -23,6 +23,8 @@
             </template>
           </section>
 
+          <slot name="after" />
+
           <nav v-if="relatedLinks.length" class="lp-legal-related" aria-label="Related legal pages">
             <p class="lp-legal-related__label">Related</p>
             <ul role="list">
@@ -55,6 +57,7 @@ const relatedLinks = computed(() => {
     { key: 'cookies', to: '/cookie-policy', label: 'Cookie policy' },
     { key: 'refunds', to: '/refund-policy', label: 'Refund policy' },
     { key: 'acceptableUse', to: '/acceptable-use', label: 'Acceptable use' },
+    { key: 'childSafety', to: '/child-safety', label: 'Child safety' },
     { key: 'dataDeletion', to: '/data-deletion', label: 'Data deletion' },
   ]
   return all.filter((l) => l.key !== props.docKey)

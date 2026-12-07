@@ -1403,6 +1403,7 @@ export default {
     footerCookiePolicy: 'Sera ya Vidakuzi',
     footerRefundPolicy: 'Sera ya Marejesho',
     footerAcceptableUse: 'Matumizi Yanayokubalika',
+    footerChildSafety: 'Viwango vya Usalama wa Watoto',
     footerCopyright: '© {year} Kkoo. Haki zote zimehifadhiwa.',
     footerPulseOrders: 'miamala ya dhamana ya saa 24 leo',
     footerPulseRiders: 'waendeshaji kwenye ramani',

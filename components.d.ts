@@ -81,6 +81,7 @@ declare module 'vue' {
     FeatureFlags: typeof import('./src/components/FeatureFlags.vue')['default']
     FlashSalesList: typeof import('./src/components/FlashSalesList.vue')['default']
     FlatPicker: typeof import('./src/components/FlatPicker.vue')['default']
+    FloatingSupportWidget: typeof import('./src/components/support/FloatingSupportWidget.vue')['default']
     FoodComboSheet: typeof import('./src/components/buyer/eats/FoodComboSheet.vue')['default']
     GamificationHub: typeof import('./src/components/GamificationHub.vue')['default']
     GiftVouchersPanel: typeof import('./src/components/kkoo/GiftVouchersPanel.vue')['default']

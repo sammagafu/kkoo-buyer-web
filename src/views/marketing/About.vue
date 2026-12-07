@@ -1,7 +1,7 @@
 <template>
   <MarketingLayout>
     <div class="about">
-      <!-- 1. Full-bleed cinematic open -->
+      <!-- 1. Full-bleed editorial open -->
       <section class="about-open" aria-labelledby="about-hero-title">
         <div class="about-open__stage">
           <img
@@ -34,14 +34,29 @@
         </div>
       </section>
 
-      <!-- 2. Manifesto / story -->
+      <!-- 2. Dar es Salaam launch story -->
       <section class="about-manifesto" aria-labelledby="about-story-title">
         <p class="about-eyebrow">{{ t('trust.aboutStoryKicker') }}</p>
         <h2 id="about-story-title" class="about-manifesto__title">{{ t('trust.aboutStoryTitle') }}</h2>
         <p class="about-manifesto__body">{{ t('trust.aboutStoryBody') }}</p>
+
+        <dl class="about-facts" aria-label="KkooApp Dar es Salaam launch highlights">
+          <div class="about-facts__item">
+            <dt>Storefront offer</dt>
+            <dd>Free <code>*.kkooapp.co.tz</code> microsite &amp; 0% commission on microsite orders for 90 days</dd>
+          </div>
+          <div class="about-facts__item">
+            <dt>EV Delivery &amp; Rides</dt>
+            <dd>Owned EV bikes (&lt;45 min), daily EV tricycle waves (10:00, 14:00, 17:30 EAT) &amp; 10% off online rides</dd>
+          </div>
+          <div class="about-facts__item">
+            <dt>Registered Office</dt>
+            <dd>{{ companyLegal.officeAddress }} · BRELA No. {{ companyLegal.brelaNumber }}</dd>
+          </div>
+        </dl>
       </section>
 
-      <!-- 3. What we run — giant index rail -->
+      <!-- 3. What we run — numbered index rail -->
       <section class="about-rail" aria-labelledby="about-build-title">
         <div class="about-rail__head">
           <p class="about-eyebrow">{{ t('trust.aboutWhatTitle') }}</p>
@@ -59,12 +74,13 @@
         </ol>
       </section>
 
-      <!-- 4. Trust promises as a long statement -->
+      <!-- 4. Trust promises -->
       <section class="about-trust" aria-labelledby="about-promise-title">
         <div class="about-trust__intro">
           <p class="about-eyebrow">{{ t('trust.aboutWhyTitle') }}</p>
           <h2 id="about-promise-title">{{ t('trust.aboutPromiseTitle') }}</h2>
           <p>{{ t('trust.aboutWhyBody') }}</p>
+          <RouterLink class="about-text-link" :to="buyerRoutes.safety">{{ t('trust.aboutSafetyLink') }}</RouterLink>
         </div>
         <ul class="about-trust__stack" role="list">
           <li v-for="item in promiseItems" :key="item.title">
@@ -72,10 +88,9 @@
             <p>{{ item.copy }}</p>
           </li>
         </ul>
-        <RouterLink class="about-text-link" :to="buyerRoutes.safety">{{ t('trust.aboutSafetyLink') }}</RouterLink>
       </section>
 
-      <!-- 5. Cities pulse -->
+      <!-- 5. Honest Dar-first city footprint -->
       <section class="about-pulse" aria-labelledby="about-cities-title">
         <div class="about-pulse__copy">
           <p class="about-eyebrow">{{ t('trust.coverageKicker') }}</p>
@@ -86,31 +101,93 @@
         <ul class="about-pulse__board" role="list">
           <li v-for="city in featuredCities" :key="city.name" :data-status="city.status">
             <span class="about-pulse__dot" aria-hidden="true" />
-            <strong>{{ city.name }}</strong>
-            <em>{{ t(`trust.coverageStatus.${city.status}`) }}</em>
+            <div class="about-pulse__city">
+              <strong>{{ city.name }}</strong>
+              <small>{{ city.services.join(' · ') }}</small>
+            </div>
+            <em>{{ city.phaseLabel || t(`trust.coverageStatus.${city.status}`) }}</em>
           </li>
         </ul>
       </section>
 
-      <!-- 6. Join slab -->
+      <!-- 6. Press, Media & Investors contact band -->
+      <section id="press" class="about-press" aria-labelledby="about-press-title">
+        <div id="investors" class="about-press__head">
+          <p class="about-eyebrow">Press, Media &amp; Investors</p>
+          <h2 id="about-press-title">Direct contacts at Togo Tower, Dar es Salaam.</h2>
+          <p>
+            Journalists, institutional investors, and commercial partners can reach our leadership and corporate desk directly below.
+          </p>
+        </div>
+
+        <div class="about-press__grid">
+          <article class="about-press__card">
+            <span class="about-press__icon" aria-hidden="true">
+              <Icon icon="solar:document-text-bold" width="22" height="22" />
+            </span>
+            <h3>Press &amp; Brand Inquiries</h3>
+            <p>
+              For interviews, verified KkooApp brand assets, launch announcements, and official statements.
+            </p>
+            <a class="about-press__link" :href="`mailto:${companyLegal.pressEmail}`">
+              {{ companyLegal.pressEmail }}
+              <Icon icon="solar:arrow-right-linear" width="15" height="15" aria-hidden="true" />
+            </a>
+          </article>
+
+          <article class="about-press__card">
+            <span class="about-press__icon" aria-hidden="true">
+              <Icon icon="solar:chart-square-bold" width="22" height="22" />
+            </span>
+            <h3>Investor Relations</h3>
+            <p>
+              For company updates, East Africa expansion thesis, and institutional diligence requests.
+            </p>
+            <a class="about-press__link" :href="`mailto:${companyLegal.investorsEmail}`">
+              {{ companyLegal.investorsEmail }}
+              <Icon icon="solar:arrow-right-linear" width="15" height="15" aria-hidden="true" />
+            </a>
+          </article>
+
+          <article class="about-press__card">
+            <span class="about-press__icon" aria-hidden="true">
+              <Icon icon="solar:buildings-bold" width="22" height="22" />
+            </span>
+            <h3>Headquarters &amp; General Desk</h3>
+            <p>
+              <strong>{{ companyLegal.legalEntity }}</strong> (BRELA No. {{ companyLegal.brelaNumber }})<br />
+              {{ companyLegal.officeAddress }} · {{ companyLegal.supportHours }}
+            </p>
+            <div class="about-press__inline-links">
+              <a class="about-press__link" :href="`mailto:${companyLegal.supportEmail}`">{{ companyLegal.supportEmail }}</a>
+              <a class="about-press__link" :href="companyLegal.supportPhoneHref">{{ companyLegal.supportPhoneDisplay }}</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. Join slab -->
       <section class="about-join" aria-labelledby="about-cta-title">
-        <p class="about-eyebrow about-eyebrow--inverse">{{ t('trust.aboutCtaKicker') }}</p>
+        <p class="about-eyebrow">{{ t('trust.aboutCtaKicker') }}</p>
         <h2 id="about-cta-title">{{ t('trust.aboutCtaTitle') }}</h2>
         <p>{{ t('trust.aboutCtaLead') }}</p>
         <div class="about-join__actions">
-          <LhButton as="router-link" :to="buyerRoutes.careers" variant="on-dark" size="lg" with-well>
+          <LhButton as="router-link" :to="buyerRoutes.careers" variant="primary" size="lg" with-well>
             {{ t('trust.aboutCtaCareers') }}
           </LhButton>
-          <LhButton as="router-link" :to="buyerRoutes.partnerRegister" variant="ghost" size="lg" class="about-join__ghost">
+          <LhButton as="router-link" :to="buyerRoutes.partnerRegister" variant="secondary" size="lg">
             {{ t('trust.aboutCtaPartners') }}
+          </LhButton>
+          <LhButton as="router-link" :to="buyerRoutes.support" variant="ghost" size="lg" class="about-join__ghost">
+            Help Center
           </LhButton>
         </div>
         <p class="about-join__legal">
           {{
             t('trust.aboutEntity', {
               entity: companyLegal.legalEntity,
-              place: companyLegal.jurisdiction,
-              brela: companyLegal.brela,
+              address: companyLegal.officeAddress,
+              brela: companyLegal.brelaNumber,
             })
           }}
         </p>
@@ -123,15 +200,16 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import { Icon } from '@iconify/vue'
 import MarketingLayout from '@/views/marketing/MarketingLayout.vue'
 import LhButton from '@/views/marketing/partials/house/LhButton.vue'
-import { companyLegal, coverageCities } from '@/config/company-trust'
+import { companyLegal, coverageCities, type CoverageCity } from '@/config/company-trust'
 import { buyerRoutes } from '@/config/landing-links'
 import { serviceCardImage } from '@/config/landing-images'
 
 const { t } = useI18n()
 
-/** Parcel / city motion — not Merchant shop, not homepage billboard. */
+/** Parcel / city motion — distinct from homepage billboard. */
 const heroImage = serviceCardImage('send')
 
 const buildItems = computed(() =>
@@ -148,18 +226,18 @@ const promiseItems = computed(() =>
   })),
 )
 
-const featuredCities = computed(() =>
-  coverageCities
-    .flatMap((group) => group.cities)
-    .filter((c) => c.status === 'live' || c.status === 'expanding')
-    .slice(0, 4),
-)
+/** Show Tanzania cities honestly: Dar es Salaam live; Arusha, Mwanza, Dodoma Coming Next. */
+const featuredCities = computed<CoverageCity[]>(() => {
+  const tzGroup = coverageCities.find((group) => group.countryKey === 'tanzania')
+  return tzGroup ? [...tzGroup.cities] : []
+})
 </script>
 
 <style scoped>
 .about {
   --about-gutter: clamp(1.25rem, 4.5vw, 3.25rem);
   --about-max: 74rem;
+  font-family: var(--lh-font-display, 'Poppins', sans-serif);
   color: var(--lh-text, #1a1a1a);
   background:
     radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--lh-accent, #f7a829) 14%, transparent), transparent 55%),
@@ -175,10 +253,6 @@ const featuredCities = computed(() =>
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--lh-eyebrow, #3b1a5a);
-}
-
-.about-eyebrow--inverse {
-  color: var(--lh-eyebrow-on-dark, rgba(255, 255, 255, 0.78));
 }
 
 .about-text-link {
@@ -206,7 +280,7 @@ const featuredCities = computed(() =>
 .about-open__stage {
   position: relative;
   width: 100%;
-  min-height: min(88vh, 42rem);
+  min-height: min(84vh, 40rem);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -234,17 +308,17 @@ const featuredCities = computed(() =>
       to top,
       var(--lh-bg, #f2f2f2) 0%,
       color-mix(in srgb, var(--lh-bg, #f2f2f2) 94%, transparent) 18%,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 78%, transparent) 36%,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 42%, transparent) 56%,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 12%, transparent) 74%,
-      transparent 88%
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 78%, transparent) 38%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 44%, transparent) 58%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 12%, transparent) 76%,
+      transparent 90%
     ),
     linear-gradient(
       108deg,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 88%, transparent) 0%,
-      color-mix(in srgb, var(--lh-bg, #f2f2f2) 62%, transparent) 28%,
-      color-mix(in srgb, var(--lh-primary, #5c308f) 18%, transparent) 48%,
-      transparent 68%
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 90%, transparent) 0%,
+      color-mix(in srgb, var(--lh-bg, #f2f2f2) 66%, transparent) 30%,
+      color-mix(in srgb, var(--lh-primary, #5c308f) 18%, transparent) 50%,
+      transparent 70%
     ),
     linear-gradient(
       to bottom,
@@ -259,14 +333,14 @@ const featuredCities = computed(() =>
   z-index: 1;
   width: min(100% - var(--about-gutter) * 2, var(--about-max));
   margin: 0 auto;
-  padding: clamp(4.5rem, 12vh, 7rem) 0 clamp(1.35rem, 3.5vw, 2.25rem);
+  padding: clamp(4.5rem, 11vh, 6.75rem) 0 clamp(1.35rem, 3.5vw, 2.25rem);
 }
 
 .about-open__place {
   margin: 0 0 0.5rem;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--lh-eyebrow, #3b1a5a);
   text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 70%, transparent);
@@ -276,10 +350,10 @@ const featuredCities = computed(() =>
 .about-open__brand {
   margin: 0;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(2.85rem, 11vw, 6.75rem);
+  font-size: clamp(2.85rem, 10vw, 6.2rem);
   font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.88;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
   color: var(--lh-primary, #5c308f);
   text-shadow:
     0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 85%, transparent),
@@ -288,13 +362,13 @@ const featuredCities = computed(() =>
 }
 
 .about-open__title {
-  margin: 0.4rem 0 0;
-  max-width: 14ch;
+  margin: 0.45rem 0 0;
+  max-width: 18ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(1.55rem, 4.2vw, 2.75rem);
+  font-size: clamp(1.55rem, 4vw, 2.65rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
   color: var(--lh-text, #1a1a1a);
   text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 75%, transparent);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
@@ -302,9 +376,9 @@ const featuredCities = computed(() =>
 
 .about-open__lead {
   margin: 0.75rem 0 0;
-  max-width: 34rem;
-  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
-  line-height: 1.45;
+  max-width: 38rem;
+  font-size: clamp(0.98rem, 1.55vw, 1.1rem);
+  line-height: 1.5;
   color: var(--lh-text, #1a1a1a);
   text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 70%, transparent);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
@@ -314,7 +388,7 @@ const featuredCities = computed(() =>
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  margin-top: 1.1rem;
+  margin-top: 1.2rem;
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
 }
 
@@ -322,27 +396,68 @@ const featuredCities = computed(() =>
 .about-manifesto {
   width: min(100% - var(--about-gutter) * 2, var(--about-max));
   margin: 0 auto;
-  padding: clamp(1.75rem, 4.5vw, 2.75rem) 0 clamp(2.25rem, 5.5vw, 3.5rem);
+  padding: clamp(2rem, 5vw, 3.25rem) 0 clamp(2.5rem, 6vw, 4rem);
   border-top: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
 }
 
 .about-manifesto__title {
   margin: 0;
-  max-width: 16ch;
+  max-width: 22ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-size: clamp(1.85rem, 4.8vw, 3.2rem);
   font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1.02;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
   color: var(--lh-text, #1a1a1a);
 }
 
 .about-manifesto__body {
-  margin: 1.5rem 0 0;
-  max-width: 42rem;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
-  line-height: 1.55;
+  margin: 1.35rem 0 0;
+  max-width: 48rem;
+  font-size: clamp(1rem, 1.8vw, 1.16rem);
+  line-height: 1.62;
   color: var(--lh-text-muted, #3d3d3d);
+}
+
+.about-facts {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+@media (min-width: 780px) {
+  .about-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.about-facts__item {
+  padding: 1.15rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--lh-surface, #fff);
+  border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
+}
+
+.about-facts__item dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lh-eyebrow, #3b1a5a);
+  margin-bottom: 0.4rem;
+}
+
+.about-facts__item dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--lh-text, #1a1a1a);
+}
+
+.about-facts__item code {
+  font-size: 0.86em;
+  font-weight: 700;
+  color: var(--lh-primary, #5c308f);
 }
 
 /* —— INDEX RAIL —— */
@@ -365,24 +480,25 @@ const featuredCities = computed(() =>
 }
 
 .about-rail__head .about-eyebrow {
-  color: var(--lh-eyebrow-on-dark, rgba(255, 255, 255, 0.78));
+  color: var(--lh-accent, #f7a829);
 }
 
 .about-rail__head h2 {
   margin: 0 0 0.75rem;
-  max-width: 14ch;
+  max-width: 18ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: #fff;
 }
 
 .about-rail__head p {
   margin: 0;
-  max-width: 36rem;
-  color: var(--lh-inverse-muted, #f3eef8);
-  line-height: 1.5;
+  max-width: 38rem;
+  color: rgba(243, 238, 248, 0.88);
+  line-height: 1.55;
 }
 
 .about-rail__list {
@@ -413,7 +529,7 @@ const featuredCities = computed(() =>
 
 .about-rail__index {
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
   font-weight: 800;
   letter-spacing: -0.06em;
   line-height: 0.9;
@@ -422,22 +538,23 @@ const featuredCities = computed(() =>
 
 .about-rail__copy h3 {
   margin: 0.2rem 0 0.45rem;
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-size: clamp(1.12rem, 2vw, 1.35rem);
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: #fff;
 }
 
 .about-rail__copy p {
   margin: 0;
   max-width: 34rem;
-  color: var(--lh-inverse-muted, #f3eef8);
-  line-height: 1.5;
+  color: rgba(243, 238, 248, 0.86);
+  line-height: 1.55;
 }
 
 @media (min-width: 900px) {
   .about-rail__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
 
   .about-rail__list li {
@@ -456,7 +573,7 @@ const featuredCities = computed(() =>
 .about-trust {
   width: min(100% - var(--about-gutter) * 2, var(--about-max));
   margin: 0 auto;
-  padding: clamp(3rem, 8vw, 5.5rem) 0;
+  padding: clamp(3rem, 8vw, 5.25rem) 0;
   display: grid;
   gap: 2rem;
 }
@@ -471,12 +588,13 @@ const featuredCities = computed(() =>
 
 .about-trust__intro h2 {
   margin: 0 0 0.75rem;
-  max-width: 12ch;
+  max-width: 14ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
   font-size: clamp(1.8rem, 4vw, 2.7rem);
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 1.05;
+  line-height: 1.06;
+  color: var(--lh-text, #1a1a1a);
 }
 
 .about-trust__intro p {
@@ -505,52 +623,53 @@ const featuredCities = computed(() =>
 
 .about-trust__stack h3 {
   margin: 0 0 0.35rem;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: var(--lh-text, #1a1a1a);
 }
 
 .about-trust__stack p {
   margin: 0;
   color: var(--lh-text-muted, #3d3d3d);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 /* —— CITIES PULSE —— */
 .about-pulse {
   width: min(100% - var(--about-gutter) * 2, var(--about-max));
-  margin: 0 auto clamp(1rem, 3vw, 2rem);
-  padding: clamp(2rem, 5vw, 3rem);
+  margin: 0 auto clamp(2rem, 5vw, 3.25rem);
+  padding: clamp(1.75rem, 4.5vw, 2.75rem);
   display: grid;
   gap: 1.75rem;
-  border-radius: 0;
-  background: color-mix(in srgb, var(--lh-surface, #fff) 70%, var(--lh-bg, #f2f2f2));
+  border-radius: 1.35rem;
+  background: var(--lh-surface, #fff);
   border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lh-accent, #f7a829) 35%, transparent);
 }
 
 @media (min-width: 860px) {
   .about-pulse {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     gap: 2.5rem;
-    align-items: end;
+    align-items: center;
   }
 }
 
 .about-pulse__copy h2 {
   margin: 0 0 0.65rem;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  font-size: clamp(1.7rem, 3.5vw, 2.35rem);
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.05;
+  line-height: 1.08;
+  color: var(--lh-text, #1a1a1a);
 }
 
 .about-pulse__copy p {
   margin: 0;
   color: var(--lh-text-muted, #3d3d3d);
-  line-height: 1.5;
-  max-width: 30rem;
+  line-height: 1.55;
+  max-width: 32rem;
 }
 
 .about-pulse__board {
@@ -558,26 +677,37 @@ const featuredCities = computed(() =>
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .about-pulse__board li {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 0.75rem;
+  gap: 0.8rem;
   align-items: center;
-  padding: 0.85rem 1rem;
-  background: var(--lh-surface, #fff);
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--lh-bg, #f6f5f9);
   border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
   color: var(--lh-text, #1a1a1a);
+}
+
+.about-pulse__city {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.about-pulse__city small {
+  font-size: 0.78rem;
+  color: var(--lh-text-muted, #555);
 }
 
 .about-pulse__dot {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--lh-text-muted, #3d3d3d);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--lh-success, #10b981) 40%, transparent);
+  background: var(--lh-accent, #f7a829);
 }
 
 .about-pulse__board li[data-status='live'] .about-pulse__dot {
@@ -585,47 +715,147 @@ const featuredCities = computed(() =>
   animation: about-pulse 1.8s ease-out infinite;
 }
 
-.about-pulse__board li[data-status='expanding'] .about-pulse__dot {
-  background: var(--lh-accent, #f7a829);
-}
-
 .about-pulse__board strong {
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .about-pulse__board em {
   font-style: normal;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lh-accent, #f7a829) 18%, transparent);
+  color: var(--lh-text, #1a1a1a);
+  white-space: nowrap;
+}
+
+.about-pulse__board li[data-status='live'] em {
+  background: color-mix(in srgb, #10b981 18%, transparent);
+  color: #047857;
+}
+
+/* —— PRESS, MEDIA & INVESTORS —— */
+.about-press {
+  width: min(100% - var(--about-gutter) * 2, var(--about-max));
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.about-press__head h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--lh-font-display, 'Poppins', sans-serif);
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--lh-text, #1a1a1a);
+}
+
+.about-press__head p {
+  margin: 0;
+  max-width: 40rem;
   color: var(--lh-text-muted, #3d3d3d);
+  line-height: 1.55;
+}
+
+.about-press__grid {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1.6rem;
+}
+
+@media (min-width: 860px) {
+  .about-press__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.about-press__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.4rem;
+  border-radius: 1.15rem;
+  background: var(--lh-surface, #fff);
+  border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
+}
+
+.about-press__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--lh-primary, #5c308f) 12%, transparent);
+  color: var(--lh-primary, #5c308f);
+}
+
+.about-press__card h3 {
+  margin: 0.2rem 0 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--lh-text, #1a1a1a);
+}
+
+.about-press__card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--lh-text-muted, #3d3d3d);
+  flex: 1;
+}
+
+.about-press__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--lh-primary, #5c308f);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.about-press__link:hover {
+  text-decoration: underline;
+}
+
+.about-press__inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.25rem;
 }
 
 /* —— JOIN —— */
 .about-join {
   width: min(100% - var(--about-gutter) * 2, var(--about-max));
   margin: 0 auto;
-  padding: clamp(2.5rem, 7vw, 4rem) 0 clamp(3.5rem, 9vw, 5.5rem);
+  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3.5rem, 8vw, 5.25rem);
+  border-top: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
 }
 
 .about-join h2 {
   margin: 0 0 0.75rem;
-  max-width: 16ch;
+  max-width: 18ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: clamp(1.85rem, 4.6vw, 3rem);
   font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1.02;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
   color: var(--lh-text, #1a1a1a);
 }
 
 .about-join > p {
   margin: 0;
-  max-width: 34rem;
+  max-width: 38rem;
   color: var(--lh-text-muted, #3d3d3d);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .about-join__actions {
@@ -642,6 +872,22 @@ const featuredCities = computed(() =>
 
 .about-join :deep(.about-join__ghost.lh-btn--ghost) {
   background: var(--lh-surface, #fff);
+}
+
+/* Dark mode polish */
+:global([data-bs-theme='dark']) .about-facts__item code,
+:global([data-bs-theme='dark']) .about-press__link,
+:global([data-bs-theme='dark']) .about-text-link {
+  color: var(--lh-accent, #f7a829);
+}
+
+:global([data-bs-theme='dark']) .about-press__icon {
+  background: color-mix(in srgb, var(--lh-accent, #f7a829) 16%, transparent);
+  color: var(--lh-accent, #f7a829);
+}
+
+:global([data-bs-theme='dark']) .about-pulse__board li[data-status='live'] em {
+  color: #6ee7b7;
 }
 
 @keyframes about-rise {

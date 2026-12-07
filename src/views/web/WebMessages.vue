@@ -27,7 +27,7 @@
           @click="openThread(conv.id)"
         >
           <div class="buyer-detail-row">
-            <strong>{{ conv.other_user_display_name }}</strong>
+            <strong>{{ conv.other_user_display_name || conv.title }}</strong>
             <span v-if="conv.unread_count" class="buyer-side-nav__counter">{{ conv.unread_count }}</span>
           </div>
           <p class="buyer-page-head__meta text-truncate">{{ conv.last_message || t('buyerXp.messages.noMessages') }}</p>
@@ -49,9 +49,9 @@
           v-for="msg in messages"
           :key="msg.id"
           class="buyer-chat__bubble"
-          :class="{ 'buyer-chat__bubble--mine': msg.sender_id === myUserId }"
+          :class="{ 'buyer-chat__bubble--mine': (msg.sender_user_id ?? msg.sender_id) === myUserId }"
         >
-          {{ msg.text }}
+          {{ msg.body || msg.text }}
         </div>
       </div>
       <form class="buyer-chat__composer" @submit.prevent="send">
@@ -107,7 +107,7 @@ let stream: ChatStreamController | null = null
 
 const threadTitle = computed(() => {
   const conv = conversations.value.find((c) => c.id === activeId.value)
-  return conv?.other_user_display_name || t('buyerXp.messages.chatFallback')
+  return conv?.other_user_display_name || conv?.title || t('buyerXp.messages.chatFallback')
 })
 
 function openThread(id: number) {
@@ -127,6 +127,7 @@ async function loadConversations() {
 }
 
 async function loadThread(id: number) {
+  error.value = ''
   loadingMessages.value = true
   try {
     const data = await listMessages(id, { page_size: 100 })
@@ -159,11 +160,12 @@ function startStream(id: number) {
 async function send() {
   const id = activeId.value
   if (!id || !draft.value.trim()) return
+  error.value = ''
   sending.value = true
   const text = draft.value.trim()
   draft.value = ''
   try {
-    const msg = await sendMessage({ conversation_id: id, text })
+    const msg = await sendMessage({ conversation_id: id, body: text, text })
     if (!messages.value.some((m) => m.id === msg.id)) messages.value.push(msg)
     await nextTick()
     scrollEl.value?.scrollTo({ top: scrollEl.value!.scrollHeight })

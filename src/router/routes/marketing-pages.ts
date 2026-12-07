@@ -282,4 +282,14 @@ export const pagesRoutes = [
         },
         component: () => import('@/views/marketing/AcceptableUse.vue'),
     },
+    {
+        path: '/child-safety',
+        name: 'pages.child-safety',
+        meta: {
+            title: setLandingTitle('Child Safety Standards'),
+            description:
+                'KkooApp Child Safety Standards — zero tolerance for CSAM and CSAE, 18+ age threshold, in-app reporting, law-enforcement escalation, and safety point of contact.',
+        },
+        component: () => import('@/views/marketing/ChildSafety.vue'),
+    },
 ]

@@ -1361,6 +1361,7 @@ export default {
     footerCookiePolicy: 'Politique de cookies',
     footerRefundPolicy: 'Politique de remboursement',
     footerAcceptableUse: 'Utilisation acceptable',
+    footerChildSafety: 'Sécurité des enfants',
     footerCopyright: '© {year} Kkoo. Tous droits réservés.',
     footerPulseOrders: 'commandes protégées aujourd\'hui',
     footerPulseRiders: 'livreurs sur la carte',

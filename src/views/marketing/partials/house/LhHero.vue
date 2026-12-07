@@ -115,9 +115,9 @@ const rootRef = ref<HTMLElement | null>(null)
 
 .lh-hero__lead {
   margin: 0;
-  max-width: 34ch;
+  max-width: 44ch;
   font-size: clamp(0.92rem, 1.3vw, 1.04rem);
-  line-height: 1.4;
+  line-height: 1.48;
 }
 
 .lh-hero__cta {

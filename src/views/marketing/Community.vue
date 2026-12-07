@@ -1,6 +1,7 @@
 <template>
   <MarketingLayout>
     <div class="cm-page">
+      <!-- 1. Hero -->
       <section class="lp-section cm-hero">
         <div class="lh-page cm-hero__inner">
           <p class="cm-kicker">{{ t('community.eyebrow') }}</p>
@@ -21,6 +22,34 @@
         </div>
       </section>
 
+      <!-- 2. Visible Community Guidelines Banner (Apple 1.2 + Child Safety) -->
+      <section class="cm-guidelines-wrap" aria-label="Community Guidelines">
+        <div class="lh-page">
+          <div class="cm-guidelines">
+            <span class="cm-guidelines__icon" aria-hidden="true">
+              <Icon icon="solar:shield-check-bold" width="22" height="22" />
+            </span>
+            <div class="cm-guidelines__copy">
+              <strong>Community Guidelines &amp; 24-Hour Moderation</strong>
+              <p>
+                Keep discussions respectful and constructive for Buyers, Sellers, and Riders. Harassment, scams,
+                spam, hate speech, and any content endangering minors are strictly prohibited — flagged posts are
+                reviewed within 24 hours, and you can hide or block any author immediately.
+              </p>
+            </div>
+            <div class="cm-guidelines__links">
+              <RouterLink :to="{ name: 'pages.acceptable-use' }" class="cm-guidelines__link">
+                Acceptable Use Policy
+              </RouterLink>
+              <RouterLink :to="{ name: 'pages.child-safety' }" class="cm-guidelines__link">
+                Child Safety Standards
+              </RouterLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Board Pulse + Clean Posting Tips -->
       <section class="lp-section cm-band">
         <div class="lh-page">
           <div class="cm-pulse" aria-label="Board status">
@@ -37,20 +66,33 @@
               <span>{{ t('community.statuses.shipped') }}</span>
             </div>
             <div class="cm-pulse__item">
-              <strong>{{ threads.length }}</strong>
+              <strong>{{ visibleThreads.length }}</strong>
               <span>{{ t('community.metrics.openQuestions') }}</span>
+            </div>
+          </div>
+
+          <div class="cm-tips" aria-label="Posting tips">
+            <div v-for="tip in postingTips" :key="tip.title" class="cm-tip">
+              <span class="cm-tip__num">{{ tip.num }}</span>
+              <div>
+                <strong>{{ tip.title }}</strong>
+                <p>{{ tip.copy }}</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- 4. Composers (with mandatory Community Guidelines consent checkbox) -->
       <section class="lp-section cm-band">
         <div class="lh-page">
           <div class="cm-composers">
             <article id="ask-a-question" class="cm-panel">
               <p class="cm-kicker">{{ t('community.ask.kicker') }}</p>
               <h2 class="cm-panel__title">{{ t('community.ask.title') }}</h2>
-              <p v-if="questionMessageKey" class="cm-note">{{ messageText(questionMessageKey) }}</p>
+              <p v-if="questionMessageKey" class="cm-note" :class="{ 'cm-note--error': questionMessageKey === 'questionValidation' || questionMessageKey === 'guidelinesRequired' || questionMessageKey === 'questionError' }">
+                {{ messageText(questionMessageKey) }}
+              </p>
               <form class="cm-form" @submit.prevent="submitQuestion">
                 <div class="cm-form__row">
                   <label class="lh-field">
@@ -72,6 +114,14 @@
                   <span>{{ t('community.labels.details') }}</span>
                   <textarea v-model.trim="questionForm.body" rows="4" :placeholder="t('community.placeholders.questionBody')" />
                 </label>
+                <label class="cm-consent">
+                  <input v-model="questionForm.agreed" type="checkbox" />
+                  <span>
+                    I agree to the
+                    <RouterLink :to="{ name: 'pages.acceptable-use' }">Community Guidelines &amp; Acceptable Use Policy</RouterLink>
+                    and <RouterLink :to="{ name: 'pages.child-safety' }">Child Safety Standards</RouterLink>.
+                  </span>
+                </label>
                 <LhButton type="submit" variant="primary" size="lg" with-well :disabled="questionSubmitting">
                   {{ questionSubmitting ? t('community.actions.postingQuestion') : t('community.actions.postQuestion') }}
                 </LhButton>
@@ -81,7 +131,9 @@
             <article id="request-a-feature" class="cm-panel">
               <p class="cm-kicker">{{ t('community.feature.kicker') }}</p>
               <h2 class="cm-panel__title">{{ t('community.feature.title') }}</h2>
-              <p v-if="featureMessageKey" class="cm-note">{{ messageText(featureMessageKey) }}</p>
+              <p v-if="featureMessageKey" class="cm-note" :class="{ 'cm-note--error': featureMessageKey === 'featureValidation' || featureMessageKey === 'guidelinesRequired' || featureMessageKey === 'featureError' }">
+                {{ messageText(featureMessageKey) }}
+              </p>
               <form class="cm-form" @submit.prevent="submitFeature">
                 <div class="cm-form__row">
                   <label class="lh-field">
@@ -103,6 +155,14 @@
                   <span>{{ t('community.labels.whyItMatters') }}</span>
                   <textarea v-model.trim="featureForm.why" rows="4" :placeholder="t('community.placeholders.featureWhy')" />
                 </label>
+                <label class="cm-consent">
+                  <input v-model="featureForm.agreed" type="checkbox" />
+                  <span>
+                    I agree to the
+                    <RouterLink :to="{ name: 'pages.acceptable-use' }">Community Guidelines &amp; Acceptable Use Policy</RouterLink>
+                    and <RouterLink :to="{ name: 'pages.child-safety' }">Child Safety Standards</RouterLink>.
+                  </span>
+                </label>
                 <LhButton type="submit" variant="secondary" size="lg" with-well :disabled="featureSubmitting">
                   {{ featureSubmitting ? t('community.actions.savingFeature') : t('community.actions.addFeature') }}
                 </LhButton>
@@ -112,6 +172,7 @@
         </div>
       </section>
 
+      <!-- 5. Open Threads (with Report/Flag + Hide/Block Author) -->
       <section class="lp-section cm-band">
         <div class="lh-page">
           <header class="cm-section-head">
@@ -119,28 +180,102 @@
             <h2 class="cm-section-title">{{ t('community.sections.repliesTitle') }}</h2>
           </header>
 
+          <div v-if="blockedAuthors.length > 0" class="cm-muted-bar" role="status">
+            <span>
+              <Icon icon="solar:eye-closed-bold" width="16" height="16" aria-hidden="true" />
+              Muted authors ({{ blockedAuthors.length }}):
+              <strong>{{ blockedAuthors.join(', ') }}</strong>
+            </span>
+            <button type="button" class="cm-muted-bar__btn" @click="clearBlockedAuthors">
+              Unblock all
+            </button>
+          </div>
+
           <div v-if="isLoadingBoard" class="cm-empty">{{ t('community.empty.threadsLoading') }}</div>
-          <div v-else-if="threads.length === 0" class="cm-empty">{{ t('community.empty.threads') }}</div>
+          <div v-else-if="visibleThreads.length === 0" class="cm-empty">{{ t('community.empty.threads') }}</div>
           <div v-else class="cm-threads">
-            <article v-for="thread in threads" :key="thread.id" class="cm-panel cm-thread">
-              <div class="cm-thread__meta">
-                <span class="cm-tag">{{ displayRole(thread.author_role) }}</span>
-                <span class="cm-author">{{ thread.author_name }}</span>
-                <span class="cm-age">{{ formatRelativeTime(thread.created_at) }}</span>
+            <article v-for="thread in visibleThreads" :key="thread.id" class="cm-panel cm-thread">
+              <div class="cm-thread__top">
+                <div class="cm-thread__meta">
+                  <span class="cm-tag">{{ displayRole(thread.author_role) }}</span>
+                  <span class="cm-author">{{ thread.author_name }}</span>
+                  <span class="cm-age">{{ formatRelativeTime(thread.created_at) }}</span>
+                </div>
+
+                <div class="cm-mod-actions">
+                  <span
+                    v-if="reportedKeys[`thread-${thread.id}`]"
+                    class="cm-reported-badge"
+                    role="status"
+                  >
+                    <Icon icon="solar:check-circle-bold" width="14" height="14" aria-hidden="true" />
+                    Reported — our team reviews reports within 24 hours
+                  </span>
+                  <button
+                    v-else
+                    type="button"
+                    class="cm-mod-btn"
+                    :disabled="reportingKeys[`thread-${thread.id}`]"
+                    @click="reportItem(`thread-${thread.id}`, 'Community Thread', thread.id, thread.author_name, `${thread.title}\n${thread.body}`)"
+                  >
+                    <Icon icon="solar:flag-linear" width="14" height="14" aria-hidden="true" />
+                    {{ reportingKeys[`thread-${thread.id}`] ? 'Reporting…' : 'Report / Flag' }}
+                  </button>
+
+                  <button
+                    type="button"
+                    class="cm-mod-btn"
+                    @click="blockAuthor(thread.author_name)"
+                  >
+                    <Icon icon="solar:forbidden-circle-linear" width="14" height="14" aria-hidden="true" />
+                    Hide / Block Author
+                  </button>
+                </div>
               </div>
+
               <h3 class="cm-thread__title">{{ thread.title }}</h3>
               <p class="cm-thread__body">{{ thread.body }}</p>
 
-              <div v-if="thread.replies.length" class="cm-replies">
-                <div v-for="reply in thread.replies" :key="reply.id" class="cm-reply">
+              <div v-if="visibleReplies(thread).length" class="cm-replies">
+                <div v-for="reply in visibleReplies(thread)" :key="reply.id" class="cm-reply">
                   <div class="cm-reply__avatar" :class="{ 'is-team': reply.is_team_reply }" aria-hidden="true">
                     {{ replyInitial(reply.author_name) }}
                   </div>
-                  <div>
-                    <div class="cm-reply__meta">
-                      <strong>{{ reply.author_name }}</strong>
-                      <span>{{ displayRole(reply.author_role) }}</span>
-                      <span v-if="reply.is_team_reply" class="cm-tag cm-tag--gold">{{ t('community.replies.teamBadge') }}</span>
+                  <div class="cm-reply__content">
+                    <div class="cm-reply__head">
+                      <div class="cm-reply__meta">
+                        <strong>{{ reply.author_name }}</strong>
+                        <span>{{ displayRole(reply.author_role) }}</span>
+                        <span v-if="reply.is_team_reply" class="cm-tag cm-tag--gold">{{ t('community.replies.teamBadge') }}</span>
+                      </div>
+                      <div v-if="!reply.is_team_reply" class="cm-mod-actions">
+                        <span
+                          v-if="reportedKeys[`reply-${reply.id}`]"
+                          class="cm-reported-badge"
+                          role="status"
+                        >
+                          <Icon icon="solar:check-circle-bold" width="13" height="13" aria-hidden="true" />
+                          Reported — reviewed within 24h
+                        </span>
+                        <button
+                          v-else
+                          type="button"
+                          class="cm-mod-btn"
+                          :disabled="reportingKeys[`reply-${reply.id}`]"
+                          @click="reportItem(`reply-${reply.id}`, 'Community Reply', reply.id, reply.author_name, reply.body)"
+                        >
+                          <Icon icon="solar:flag-linear" width="13" height="13" aria-hidden="true" />
+                          {{ reportingKeys[`reply-${reply.id}`] ? 'Reporting…' : 'Report' }}
+                        </button>
+                        <button
+                          type="button"
+                          class="cm-mod-btn"
+                          @click="blockAuthor(reply.author_name)"
+                        >
+                          <Icon icon="solar:forbidden-circle-linear" width="13" height="13" aria-hidden="true" />
+                          Block
+                        </button>
+                      </div>
                     </div>
                     <p>{{ reply.body }}</p>
                   </div>
@@ -172,7 +307,20 @@
                     :placeholder="t('community.placeholders.replyBody')"
                   />
                 </label>
-                <p v-if="replyMessageKeys[thread.id]" class="cm-note">{{ messageText(replyMessageKeys[thread.id]) }}</p>
+                <label class="cm-consent">
+                  <input v-model="replyDrafts[thread.id].agreed" type="checkbox" />
+                  <span>
+                    I agree to the
+                    <RouterLink :to="{ name: 'pages.acceptable-use' }">Community Guidelines &amp; Acceptable Use Policy</RouterLink>.
+                  </span>
+                </label>
+                <p
+                  v-if="replyMessageKeys[thread.id]"
+                  class="cm-note"
+                  :class="{ 'cm-note--error': replyMessageKeys[thread.id] === 'replyValidation' || replyMessageKeys[thread.id] === 'guidelinesRequired' || replyMessageKeys[thread.id] === 'replyError' }"
+                >
+                  {{ messageText(replyMessageKeys[thread.id]) }}
+                </p>
                 <LhButton type="submit" variant="primary" size="md" with-well :disabled="replySubmitting[thread.id]">
                   {{ replySubmitting[thread.id] ? t('community.actions.postingReply') : t('community.actions.reply') }}
                 </LhButton>
@@ -182,6 +330,7 @@
         </div>
       </section>
 
+      <!-- 6. Feature Ideas Board (with Report/Flag) -->
       <section id="feature-board" class="lp-section cm-band">
         <div class="lh-page">
           <header class="cm-section-head">
@@ -190,12 +339,34 @@
           </header>
 
           <div v-if="isLoadingBoard" class="cm-empty">{{ t('community.empty.featuresLoading') }}</div>
-          <div v-else-if="featureIdeas.length === 0" class="cm-empty">{{ t('community.empty.features') }}</div>
+          <div v-else-if="visibleFeatureIdeas.length === 0" class="cm-empty">{{ t('community.empty.features') }}</div>
           <div v-else class="cm-features">
-            <article v-for="idea in featureIdeas" :key="idea.id" class="cm-panel cm-feature">
+            <article v-for="idea in visibleFeatureIdeas" :key="idea.id" class="cm-panel cm-feature">
               <div class="cm-feature__head">
-                <span class="cm-tag" :class="statusClass(idea.status)">{{ statusLabel(idea.status) }}</span>
-                <span class="cm-age">{{ displayArea(idea.area) }}</span>
+                <div class="cm-feature__tags">
+                  <span class="cm-tag" :class="statusClass(idea.status)">{{ statusLabel(idea.status) }}</span>
+                  <span class="cm-age">{{ displayArea(idea.area) }}</span>
+                </div>
+                <div class="cm-mod-actions">
+                  <span
+                    v-if="reportedKeys[`feature-${idea.id}`]"
+                    class="cm-reported-badge"
+                    role="status"
+                  >
+                    <Icon icon="solar:check-circle-bold" width="13" height="13" aria-hidden="true" />
+                    Reported — reviewed within 24h
+                  </span>
+                  <button
+                    v-else
+                    type="button"
+                    class="cm-mod-btn"
+                    :disabled="reportingKeys[`feature-${idea.id}`]"
+                    @click="reportItem(`feature-${idea.id}`, 'Feature Request', idea.id, idea.author_name || 'Community member', `${idea.title}\n${idea.summary}`)"
+                  >
+                    <Icon icon="solar:flag-linear" width="13" height="13" aria-hidden="true" />
+                    {{ reportingKeys[`feature-${idea.id}`] ? 'Reporting…' : 'Report / Flag' }}
+                  </button>
+                </div>
               </div>
               <h3 class="cm-thread__title">{{ idea.title }}</h3>
               <p class="cm-thread__body">{{ idea.summary }}</p>
@@ -220,7 +391,9 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { Icon } from '@iconify/vue'
 
 import MarketingLayout from './MarketingLayout.vue'
 import LhButton from './partials/house/LhButton.vue'
@@ -232,6 +405,7 @@ import {
   listCommunityThreads,
   supportCommunityFeatureRequest,
 } from '@/api/community'
+import { submitSupportCase } from '@/api/support'
 import type {
   CommunityFeatureRequest,
   CommunityFeatureStatus,
@@ -242,6 +416,7 @@ type ReplyDraft = {
   name: string
   role: string
   body: string
+  agreed: boolean
 }
 
 type CommunityMessageCode =
@@ -256,13 +431,33 @@ type CommunityMessageCode =
   | 'replySuccess'
   | 'replyError'
   | 'supportError'
+  | 'guidelinesRequired'
 
 const SUPPORTED_IDEA_STORAGE_KEY = 'kkoo-community-supported-ideas-v1'
+const BLOCKED_AUTHORS_STORAGE_KEY = 'kkoo-community-blocked-authors-v1'
 
 const { t, locale } = useI18n()
 
 const ROLE_VALUES = ['Buyer', 'Merchant', 'Driver', 'Partner', 'Community member'] as const
 const AREA_VALUES = ['Buyer app', 'Merchant tools', 'Driver app', 'Logistics', 'Payments', 'Community'] as const
+
+const postingTips = [
+  {
+    num: '01',
+    title: 'Name the screen or flow',
+    copy: 'Mention whether you are a Buyer, Seller, or Rider and which step you hit.',
+  },
+  {
+    num: '02',
+    title: 'Share the real impact',
+    copy: 'Tell us what slowed an order, ride, or payout so we can prioritize fast.',
+  },
+  {
+    num: '03',
+    title: 'Upvote existing ideas',
+    copy: 'Support an existing thread or feature card before opening a duplicate.',
+  },
+] as const
 
 const roleOptions = computed(() =>
   ROLE_VALUES.map((value) => ({
@@ -282,6 +477,7 @@ const questionForm = reactive({
   role: 'Merchant',
   title: '',
   body: '',
+  agreed: false,
 })
 
 const featureForm = reactive({
@@ -289,6 +485,7 @@ const featureForm = reactive({
   area: 'Merchant tools',
   title: '',
   why: '',
+  agreed: false,
 })
 
 const questionMessageKey = ref<CommunityMessageCode | ''>('')
@@ -298,14 +495,40 @@ const isLoadingBoard = ref(true)
 const questionSubmitting = ref(false)
 const featureSubmitting = ref(false)
 const supportedIdeaIds = ref<number[]>([])
+const blockedAuthors = ref<string[]>([])
 
 const replyDrafts = reactive<Record<number, ReplyDraft>>({})
 const replyMessageKeys = reactive<Record<number, CommunityMessageCode | ''>>({})
 const replySubmitting = reactive<Record<number, boolean>>({})
 const voteSubmitting = reactive<Record<number, boolean>>({})
+const reportingKeys = reactive<Record<string, boolean>>({})
+const reportedKeys = reactive<Record<string, boolean>>({})
 
 const threads = ref<CommunityThread[]>([])
 const featureIdeas = ref<CommunityFeatureRequest[]>([])
+
+function normalizeAuthorKey(name: string) {
+  return name.trim().toLowerCase()
+}
+
+function isAuthorBlocked(name?: string | null) {
+  if (!name) return false
+  const key = normalizeAuthorKey(name)
+  if (!key) return false
+  return blockedAuthors.value.some((entry) => normalizeAuthorKey(entry) === key)
+}
+
+const visibleThreads = computed(() =>
+  threads.value.filter((thread) => !isAuthorBlocked(thread.author_name)),
+)
+
+const visibleFeatureIdeas = computed(() =>
+  featureIdeas.value.filter((idea) => !isAuthorBlocked(idea.author_name)),
+)
+
+function visibleReplies(thread: CommunityThread) {
+  return (thread.replies ?? []).filter((reply) => reply.is_team_reply || !isAuthorBlocked(reply.author_name))
+}
 
 const listeningCount = computed(() =>
   featureIdeas.value.filter((idea) => normalizeFeatureStatus(idea.status) === 'listening').length,
@@ -319,6 +542,7 @@ const shippedCount = computed(() =>
 
 onMounted(() => {
   hydrateSupportedIdeaIds()
+  hydrateBlockedAuthors()
   void loadBoard()
 })
 
@@ -345,11 +569,9 @@ async function loadBoard() {
 
 function hydrateSupportedIdeaIds() {
   if (typeof window === 'undefined') return
-
   try {
     const raw = window.localStorage.getItem(SUPPORTED_IDEA_STORAGE_KEY)
     if (!raw) return
-
     const parsed = JSON.parse(raw) as unknown
     if (Array.isArray(parsed)) {
       supportedIdeaIds.value = parsed.filter((item): item is number => typeof item === 'number')
@@ -364,6 +586,62 @@ function persistSupportedIdeaIds() {
   window.localStorage.setItem(SUPPORTED_IDEA_STORAGE_KEY, JSON.stringify(supportedIdeaIds.value))
 }
 
+function hydrateBlockedAuthors() {
+  if (typeof window === 'undefined') return
+  try {
+    const raw = window.localStorage.getItem(BLOCKED_AUTHORS_STORAGE_KEY)
+    if (!raw) return
+    const parsed = JSON.parse(raw) as unknown
+    if (Array.isArray(parsed)) {
+      blockedAuthors.value = parsed.filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+    }
+  } catch (error) {
+    console.warn('[Community] Failed to load blocked authors', error)
+  }
+}
+
+function persistBlockedAuthors() {
+  if (typeof window === 'undefined') return
+  window.localStorage.setItem(BLOCKED_AUTHORS_STORAGE_KEY, JSON.stringify(blockedAuthors.value))
+}
+
+function blockAuthor(authorName: string) {
+  const clean = authorName.trim()
+  if (!clean || isAuthorBlocked(clean)) return
+  blockedAuthors.value = [...blockedAuthors.value, clean]
+  persistBlockedAuthors()
+}
+
+function clearBlockedAuthors() {
+  blockedAuthors.value = []
+  persistBlockedAuthors()
+}
+
+async function reportItem(
+  key: string,
+  itemType: string,
+  itemId: number,
+  authorName: string,
+  excerpt: string,
+) {
+  if (reportingKeys[key] || reportedKeys[key]) return
+  reportingKeys[key] = true
+  try {
+    await submitSupportCase({
+      category: 'ugc_report',
+      subject: `Community Report: ${itemType} #${itemId}`,
+      description: `Reported ${itemType} #${itemId} by "${authorName}".\n\nContent excerpt:\n${excerpt.slice(0, 600)}`,
+      channel: 'web',
+    })
+    reportedKeys[key] = true
+  } catch (error) {
+    console.error('[Community] Failed to submit abuse report', error)
+    boardErrorKey.value = 'supportError'
+  } finally {
+    reportingKeys[key] = false
+  }
+}
+
 function syncReplyDrafts(items: CommunityThread[]) {
   items.forEach((thread) => ensureReplyDraft(thread.id))
 }
@@ -374,6 +652,7 @@ function ensureReplyDraft(threadId: number) {
     name: '',
     role: 'Community member',
     body: '',
+    agreed: false,
   }
 }
 
@@ -387,6 +666,10 @@ function normalizeThread(thread: CommunityThread): CommunityThread {
 async function submitQuestion() {
   if (!questionForm.title || !questionForm.body) {
     questionMessageKey.value = 'questionValidation'
+    return
+  }
+  if (!questionForm.agreed) {
+    questionMessageKey.value = 'guidelinesRequired'
     return
   }
 
@@ -410,6 +693,7 @@ async function submitQuestion() {
     questionForm.role = 'Merchant'
     questionForm.title = ''
     questionForm.body = ''
+    questionForm.agreed = false
     questionMessageKey.value = 'questionSuccess'
   } catch (error) {
     console.error('[Community] Failed to create thread', error)
@@ -426,6 +710,10 @@ async function submitReply(threadId: number) {
   const body = draft.body.trim()
   if (!body) {
     replyMessageKeys[threadId] = 'replyValidation'
+    return
+  }
+  if (!draft.agreed) {
+    replyMessageKeys[threadId] = 'guidelinesRequired'
     return
   }
 
@@ -447,6 +735,7 @@ async function submitReply(threadId: number) {
     draft.name = ''
     draft.role = 'Community member'
     draft.body = ''
+    draft.agreed = false
     replyMessageKeys[threadId] = 'replySuccess'
   } catch (error) {
     console.error('[Community] Failed to create reply', error)
@@ -459,6 +748,10 @@ async function submitReply(threadId: number) {
 async function submitFeature() {
   if (!featureForm.title || !featureForm.why) {
     featureMessageKey.value = 'featureValidation'
+    return
+  }
+  if (!featureForm.agreed) {
+    featureMessageKey.value = 'guidelinesRequired'
     return
   }
 
@@ -480,6 +773,7 @@ async function submitFeature() {
     featureForm.area = 'Merchant tools'
     featureForm.title = ''
     featureForm.why = ''
+    featureForm.agreed = false
     featureMessageKey.value = 'featureSuccess'
   } catch (error) {
     console.error('[Community] Failed to create feature request', error)
@@ -568,6 +862,8 @@ function messageText(code: CommunityMessageCode | '') {
       return t('community.messages.replyError')
     case 'supportError':
       return t('community.messages.supportError')
+    case 'guidelinesRequired':
+      return 'Please agree to the Community Guidelines & Acceptable Use Policy before posting.'
     default:
       return ''
   }
@@ -578,8 +874,10 @@ function displayRole(value: string) {
     case 'buyer':
       return t('community.roles.buyer')
     case 'merchant':
+    case 'seller':
       return t('community.roles.merchant')
     case 'driver':
+    case 'rider':
       return t('community.roles.driver')
     case 'partner':
       return t('community.roles.partner')
@@ -596,8 +894,10 @@ function displayArea(value: string) {
     case 'buyer app':
       return t('community.areas.buyerApp')
     case 'merchant tools':
+    case 'seller tools':
       return t('community.areas.merchantTools')
     case 'driver app':
+    case 'rider app':
       return t('community.areas.driverApp')
     case 'logistics':
       return t('community.areas.logistics')
@@ -648,14 +948,15 @@ function formatRelativeTime(value: string) {
 <style scoped>
 .cm-page {
   color: var(--lh-text, #1a1a1a);
+  font-family: var(--lh-font-display, 'Poppins', sans-serif);
 }
 
 .cm-hero {
-  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.25rem, 5vw, 3.5rem) !important;
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(1.75rem, 4vw, 2.75rem) !important;
 }
 
 .cm-hero__inner {
-  max-width: 42rem;
+  max-width: 44rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -680,7 +981,7 @@ function formatRelativeTime(value: string) {
   line-height: 1.05;
   letter-spacing: -0.04em;
   color: var(--lh-text, #1a1a1a);
-  max-width: 14ch;
+  max-width: 16ch;
 }
 
 .cm-title span {
@@ -690,36 +991,107 @@ function formatRelativeTime(value: string) {
 
 .cm-lead {
   margin: 1.15rem 0 0;
-  max-width: 38ch;
+  max-width: 42ch;
   font-size: clamp(1rem, 1.6vw, 1.125rem);
   line-height: 1.6;
-  color: var(--lh-text-muted, rgba(26, 26, 26, 0.62));
+  color: var(--lh-text-muted, rgba(26, 26, 26, 0.68));
 }
 
 .cm-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-top: 1.75rem;
+  margin-top: 1.65rem;
+}
+
+/* Guidelines Banner */
+.cm-guidelines-wrap {
+  padding-bottom: 0.5rem;
+}
+
+.cm-guidelines {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, var(--lh-primary, #5c308f) 8%, var(--lh-surface, #fff));
+  border: 1px solid color-mix(in srgb, var(--lh-primary, #5c308f) 24%, transparent);
+}
+
+@media (min-width: 820px) {
+  .cm-guidelines {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
+
+.cm-guidelines__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--lh-primary, #5c308f) 14%, transparent);
+  color: var(--lh-primary, #5c308f);
+}
+
+.cm-guidelines__copy strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--lh-text, #1a1a1a);
+  margin-bottom: 0.2rem;
+}
+
+.cm-guidelines__copy p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--lh-text-muted, #4a4a4a);
+}
+
+.cm-guidelines__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cm-guidelines__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--lh-surface, #fff);
+  border: 1px solid var(--lh-border-strong, rgba(26, 26, 26, 0.14));
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--lh-primary, #5c308f);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cm-guidelines__link:hover {
+  border-color: var(--lh-primary, #5c308f);
 }
 
 .cm-note {
-  margin: 1rem 0 0;
-  font-size: 0.92rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: var(--lh-text-muted, rgba(26, 26, 26, 0.62));
+  color: var(--lh-text-muted, rgba(26, 26, 26, 0.68));
 }
 
 .cm-note--error {
-  color: #b42318;
+  color: #dc2626;
 }
 
 .cm-band {
-  padding-block: clamp(2.25rem, 5vw, 4rem) !important;
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) !important;
 }
 
 .cm-band + .cm-band {
-  padding-top: clamp(1.5rem, 3vw, 2.5rem) !important;
+  padding-top: clamp(1.25rem, 2.5vw, 2.25rem) !important;
 }
 
 .cm-pulse {
@@ -758,6 +1130,52 @@ function formatRelativeTime(value: string) {
   font-weight: 600;
   line-height: 1.35;
   color: var(--lh-text-muted, rgba(26, 26, 26, 0.62));
+}
+
+/* Clean Posting Tips */
+.cm-tips {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .cm-tips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cm-tip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: var(--lh-surface, #fff);
+  border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
+}
+
+.cm-tip__num {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--lh-accent, #f7a829);
+  padding-top: 0.1rem;
+}
+
+.cm-tip strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--lh-text, #1a1a1a);
+  margin-bottom: 0.2rem;
+}
+
+.cm-tip p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--lh-text-muted, #555);
 }
 
 .cm-composers,
@@ -804,7 +1222,7 @@ function formatRelativeTime(value: string) {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.65rem;
-  margin-bottom: clamp(1.35rem, 3vw, 2rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
   max-width: 36rem;
 }
 
@@ -814,14 +1232,14 @@ function formatRelativeTime(value: string) {
 
 .cm-section-title {
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-  max-width: 16ch;
+  max-width: 18ch;
   line-height: 1.15;
 }
 
 .cm-form {
   display: grid;
-  gap: 1.1rem;
-  margin-top: 1.25rem;
+  gap: 1rem;
+  margin-top: 1.15rem;
 }
 
 .cm-form :deep(.lh-field) {
@@ -830,7 +1248,7 @@ function formatRelativeTime(value: string) {
 
 .cm-form__row {
   display: grid;
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -840,7 +1258,7 @@ function formatRelativeTime(value: string) {
 }
 
 .cm-form :deep(.lh-field textarea) {
-  min-height: 6.5rem;
+  min-height: 6rem;
   resize: vertical;
   padding: 0.7rem 0.95rem;
   border: 1px solid var(--lh-border-strong, rgba(26, 26, 26, 0.14));
@@ -856,13 +1274,81 @@ function formatRelativeTime(value: string) {
   outline-offset: 2px;
 }
 
+.cm-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--lh-text-muted, #4a4a4a);
+  cursor: pointer;
+}
+
+.cm-consent input {
+  margin-top: 0.2rem;
+  accent-color: var(--lh-primary, #5c308f);
+}
+
+.cm-consent a {
+  font-weight: 700;
+  color: var(--lh-primary, #5c308f);
+  text-decoration: underline;
+}
+
+/* Muted authors notice */
+.cm-muted-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--lh-accent, #f7a829) 14%, var(--lh-surface, #fff));
+  border: 1px solid color-mix(in srgb, var(--lh-accent, #f7a829) 35%, transparent);
+  font-size: 0.84rem;
+}
+
+.cm-muted-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cm-muted-bar__btn {
+  border: 0;
+  background: transparent;
+  color: var(--lh-primary, #5c308f);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Thread & moderation actions */
 .cm-threads {
   display: grid;
   gap: 1.25rem;
 }
 
+.cm-thread__top,
+.cm-reply__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.cm-thread__top {
+  margin-bottom: 0.7rem;
+}
+
 .cm-thread__meta,
 .cm-feature__head,
+.cm-feature__tags,
 .cm-feature__foot,
 .cm-reply__meta {
   display: flex;
@@ -871,8 +1357,49 @@ function formatRelativeTime(value: string) {
   gap: 0.55rem;
 }
 
-.cm-thread__meta {
-  margin-bottom: 0.7rem;
+.cm-feature__head {
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.cm-mod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cm-mod-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--lh-border-strong, rgba(26, 26, 26, 0.14));
+  background: transparent;
+  color: var(--lh-text-muted, #555);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.cm-mod-btn:hover:not(:disabled) {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: color-mix(in srgb, #dc2626 7%, transparent);
+}
+
+.cm-reported-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #10b981 16%, transparent);
+  color: #047857;
+  font-size: 0.74rem;
+  font-weight: 700;
 }
 
 .cm-thread__title {
@@ -883,7 +1410,7 @@ function formatRelativeTime(value: string) {
 
 .cm-thread__body {
   margin: 0;
-  color: var(--lh-text-muted, rgba(26, 26, 26, 0.62));
+  color: var(--lh-text-muted, rgba(26, 26, 26, 0.68));
   line-height: 1.55;
 }
 
@@ -944,6 +1471,10 @@ function formatRelativeTime(value: string) {
   background: color-mix(in srgb, var(--lh-text, #1a1a1a) 4%, transparent);
 }
 
+.cm-reply__content {
+  min-width: 0;
+}
+
 .cm-reply__avatar {
   width: 2.4rem;
   height: 2.4rem;
@@ -962,7 +1493,7 @@ function formatRelativeTime(value: string) {
 
 .cm-reply p {
   margin: 0.35rem 0 0;
-  color: var(--lh-text-muted, rgba(26, 26, 26, 0.62));
+  color: var(--lh-text-muted, rgba(26, 26, 26, 0.72));
   line-height: 1.5;
 }
 
@@ -997,5 +1528,30 @@ function formatRelativeTime(value: string) {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Dark mode polish */
+:global([data-bs-theme='dark']) .cm-guidelines__icon {
+  background: color-mix(in srgb, var(--lh-accent, #f7a829) 18%, transparent);
+  color: var(--lh-accent, #f7a829);
+}
+
+:global([data-bs-theme='dark']) .cm-guidelines__link,
+:global([data-bs-theme='dark']) .cm-consent a,
+:global([data-bs-theme='dark']) .cm-muted-bar__btn {
+  color: var(--lh-accent, #f7a829);
+}
+
+:global([data-bs-theme='dark']) .cm-reported-badge {
+  color: #6ee7b7;
+}
+
+:global([data-bs-theme='dark']) .cm-tag--listening,
+:global([data-bs-theme='dark']) .cm-tag--gold {
+  color: #fcd34d;
+}
+
+:global([data-bs-theme='dark']) .cm-tag--shipped {
+  color: #5eead4;
 }
 </style>

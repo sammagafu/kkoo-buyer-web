@@ -137,12 +137,9 @@
     color: var(--lh-text, #1a1a1a);
   }
 
-  /* Card / block titles (H3) — keep compact, never display-size */
-  h3,
-  .h3,
+  /* Card / block titles (H3) — scoped to legacy cards only; never override dark bands or .lh-ed-* editorial components */
   .lh-pane-card__title,
   .lh-process-card h3,
-  .lh-dark-card h3,
   .vx-card__title,
   .community-card__title,
   .courier-quick-card h3,
@@ -154,11 +151,24 @@
   .feature-card h3,
   .thread-card h3 {
     font-family: var(--lh-font-display, var(--kkoo-font-display));
-    font-size: clamp(1rem, 1.1vw, var(--lh-type-h3)) !important;
+    font-size: clamp(1rem, 1.15vw, var(--lh-type-h3));
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: -0.015em;
     color: var(--lh-text, #1a1a1a);
+  }
+
+  /* Preserve white heading ink inside dark editorial bands and dark cards */
+  .lh-dark-band h1,
+  .lh-dark-band h2,
+  .lh-dark-band h3,
+  .lh-dark-band h4,
+  .lh-trust__band h2,
+  .lh-trust__band h3,
+  .lh-cta__panel h2,
+  .lh-cta__panel h3,
+  .lh-dark-card h3 {
+    color: #fffaf6;
   }
 
   .mk-steps__index {
@@ -386,68 +396,6 @@
   .vertical-card::before,
   .feature-card::before {
     display: none;
-  }
-
-  .se-stats-card {
-    border-radius: var(--lh-radius-xl, 2rem);
-    border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
-    background: var(--lh-surface, #ffffff);
-    color: var(--lh-text, #1a1a1a);
-    box-shadow: var(--lh-shadow-soft, 0 10px 30px rgba(0, 0, 0, 0.05));
-  }
-
-  .se-stat {
-    background: color-mix(in srgb, var(--lh-bg, #f2f2f2) 88%, var(--lh-text, #1a1a1a) 12%);
-    color: var(--lh-text, #1a1a1a);
-  }
-
-  .se-stat--accent {
-    background: color-mix(in srgb, var(--lh-accent, #f7a829) 16%, var(--lh-surface, #fff) 84%);
-  }
-
-  .se-stat-icon,
-  .se-stat span {
-    color: var(--lh-text-muted, rgba(26, 26, 26, 0.62));
-    opacity: 1;
-  }
-
-  .se-stat strong {
-    font-family: var(--lh-font-display, var(--kkoo-font-display));
-    color: var(--lh-text, #1a1a1a);
-  }
-
-  .se-chip {
-    background: color-mix(in srgb, var(--lh-bg, #f2f2f2) 90%, var(--lh-text, #1a1a1a) 10%);
-    color: var(--lh-text, #1a1a1a);
-  }
-
-  .se-chip--gold {
-    background: color-mix(in srgb, var(--lh-accent, #f7a829) 18%, var(--lh-surface, #fff) 82%);
-    color: var(--lh-secondary-fg, var(--kkoo-primary-dark, #3b1a5a));
-  }
-
-  .se-feat--purple,
-  .se-feat--gold,
-  .se-feat--mix {
-    background: var(--lh-surface, #ffffff);
-    color: var(--lh-text, #1a1a1a);
-    border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
-  }
-
-  .se-feat-icon-wrap {
-    background: color-mix(in srgb, var(--lh-primary, #5c308f) 10%, var(--lh-surface, #fff) 90%);
-    color: var(--lh-primary, #5c308f);
-  }
-
-  .se-step-dot {
-    font-family: var(--lh-font-display, var(--kkoo-font-display));
-    background: var(--lh-text, #1a1a1a);
-    color: var(--lh-surface, #ffffff);
-  }
-
-  .se-step-dot--gold {
-    background: var(--lh-accent, #f7a829);
-    color: var(--lh-secondary-fg, #3b1a5a);
   }
 
   .mk-feature-list,

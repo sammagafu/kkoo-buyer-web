@@ -1,5 +1,5 @@
 /**
- * Trust / company infrastructure for marketing surfaces (footer, About, Safety, Coverage).
+ * Trust / company infrastructure for marketing surfaces (footer, About, Safety, Coverage, Support).
  * Update legal entity and social URLs when corporate details change.
  */
 
@@ -8,13 +8,19 @@ export const companyLegal = {
   /** Registered operating company (BRELA). */
   legalEntity: 'KkooApp Innovation Limited',
   brela: '209048183',
+  brelaNumber: '209048183',
+  officeAddress: '4th Floor, Togo Tower, Dar es Salaam, Tanzania',
   jurisdiction: 'United Republic of Tanzania',
   supportEmail: 'info@kkooapp.co.tz',
-  supportPhone: '+255788419991',
-  supportPhoneDisplay: '+255 788 419 991',
   safetyEmail: 'safety@kkooapp.co.tz',
+  privacyEmail: 'privacy@kkooapp.co.tz',
   pressEmail: 'press@kkooapp.co.tz',
   investorsEmail: 'investors@kkooapp.co.tz',
+  supportPhone: '+255 788 419 991',
+  supportPhoneHref: 'tel:+255788419991',
+  supportPhoneDisplay: '+255 788 419 991',
+  whatsappUrl: 'https://wa.me/255788419991',
+  supportHours: 'Mon–Sun, 07:00–22:00 EAT',
 } as const
 
 export const companySocialLinks = [
@@ -56,24 +62,68 @@ export const companySocialLinks = [
   },
 ] as const
 
-/** Live and expanding service coverage — keep honest about what is live. */
-export const coverageCities = [
+export type CoverageCityStatus = 'live' | 'expanding' | 'planned'
+
+export interface CoverageCity {
+  name: string
+  status: CoverageCityStatus
+  phaseLabel?: string
+  services: readonly string[]
+}
+
+export interface CoverageCountryGroup {
+  countryKey: 'tanzania' | 'eastAfricaNext'
+  cities: readonly CoverageCity[]
+}
+
+/** Live and planned service coverage — Dar es Salaam live first, honest expansion roadmap. */
+export const coverageCities: readonly CoverageCountryGroup[] = [
   {
     countryKey: 'tanzania',
     cities: [
-      { name: 'Dar es Salaam', status: 'live' as const, services: ['Shop', 'Food', 'Grocery', 'Send', 'Ride'] },
-      { name: 'Arusha', status: 'live' as const, services: ['Shop', 'Food', 'Send'] },
-      { name: 'Mwanza', status: 'expanding' as const, services: ['Shop', 'Send'] },
-      { name: 'Dodoma', status: 'expanding' as const, services: ['Shop'] },
+      {
+        name: 'Dar es Salaam',
+        status: 'live',
+        phaseLabel: 'Live Now',
+        services: ['Shop', 'Food', 'Groceries', 'EV Express', 'EV Waves', 'Rides'],
+      },
+      {
+        name: 'Arusha',
+        status: 'planned',
+        phaseLabel: 'Coming Next',
+        services: ['Shop', 'Food', 'Point of Sale', 'Parcels'],
+      },
+      {
+        name: 'Mwanza',
+        status: 'planned',
+        phaseLabel: 'Coming Next',
+        services: ['Shop', 'Groceries', 'Storefronts'],
+      },
+      {
+        name: 'Dodoma',
+        status: 'planned',
+        phaseLabel: 'Coming Next',
+        services: ['Shop', 'Food', 'Rides'],
+      },
     ],
   },
   {
     countryKey: 'eastAfricaNext',
     cities: [
-      { name: 'Nairobi', status: 'planned' as const, services: ['Shop', 'Food'] },
-      { name: 'Kampala', status: 'planned' as const, services: ['Shop'] },
+      {
+        name: 'Nairobi',
+        status: 'planned',
+        phaseLabel: 'East Africa Roadmap',
+        services: ['Shop', 'Food', 'Delivery'],
+      },
+      {
+        name: 'Kampala',
+        status: 'planned',
+        phaseLabel: 'East Africa Roadmap',
+        services: ['Shop', 'Delivery'],
+      },
     ],
   },
-] as const
+]
 
 export const COOKIE_CONSENT_KEY = 'kkoo_cookie_consent_v1'

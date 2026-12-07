@@ -89,11 +89,13 @@
       </b-container>
     </section>
 
+    <FloatingSupportWidget />
 </template>
 
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
 import { RouterLink } from 'vue-router'
+import FloatingSupportWidget from '@/components/support/FloatingSupportWidget.vue'
 
 const cards = [
   {

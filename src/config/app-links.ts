@@ -1,26 +1,33 @@
 /**
- * Store links for KKOO apps (mobile + subdomains).
- * Mobile app store links + subdomain web app URLs.
+ * Store links for KkooApp mobile apps (verified Android applicationIds) + subdomain web apps.
  */
 
 import { subdomainConfig } from './subdomains';
 
 const env = import.meta.env;
 
+const BUYERS_PLAY_URL =
+  (env.VITE_KKOO_BUYERS_GOOGLE_PLAY_URL as string | undefined) ??
+  'https://play.google.com/store/apps/details?id=kkoo.co.tz.kkoo';
+
+const BUSINESS_PLAY_URL =
+  (env.VITE_KKOO_BUSINESS_GOOGLE_PLAY_URL as string | undefined) ??
+  'https://play.google.com/store/apps/details?id=co.tz.kkooapp.kkooBusiness';
+
+const RIDES_PLAY_URL =
+  (env.VITE_KKOO_RIDES_GOOGLE_PLAY_URL as string | undefined) ??
+  'https://play.google.com/store/apps/details?id=co.tz.kkoooapp.kkoo.riders';
+
 export const appLinks = {
-  /** KKOO Marketplace (buyers) - mobile apps */
+  /** KkooApp Buyers (Marketplace, Eats, Groceries, Rides) - mobile apps */
   marketplace: {
-    googlePlay:
-      (env.VITE_KKOO_BUYERS_GOOGLE_PLAY_URL as string | undefined) ??
-      'https://play.google.com/store/apps/details?id=co.tz.kkooapp.buyers',
+    googlePlay: BUYERS_PLAY_URL,
     appStore:
       (env.VITE_KKOO_BUYERS_APP_STORE_URL as string | undefined) ?? '',
   },
-  /** Kkoo Business (sellers) - mobile + desktop */
+  /** KkooApp Business (sellers & Point of Sale) - mobile + desktop */
   business: {
-    googlePlay:
-      (env.VITE_KKOO_BUSINESS_GOOGLE_PLAY_URL as string | undefined) ??
-      'https://play.google.com/store/apps/details?id=co.tz.kkooapp.kkooBusiness',
+    googlePlay: BUSINESS_PLAY_URL,
     appStore:
       (env.VITE_KKOO_BUSINESS_APP_STORE_URL as string | undefined) ?? '',
     windows:
@@ -30,19 +37,19 @@ export const appLinks = {
       (env.VITE_KKOO_BUSINESS_MAC_URL as string | undefined) ??
       'https://kkooapp.co.tz/downloads/kkoo-business/Kkoo-Business.dmg',
   },
-  /** KKOO Eats (food & groceries) - mobile apps */
+  /** KkooApp Eats (part of KkooApp Buyers super-app) */
   eats: {
-    googlePlay: 'https://play.google.com/store/apps/details?id=com.kkoo.eats',
+    googlePlay: BUYERS_PLAY_URL,
     appStore: (env.VITE_KKOO_EATS_APP_STORE_URL as string | undefined) ?? '',
   },
-  /** KKOO Rides (drivers / earn) - mobile apps */
+  /** KkooApp Riders (drivers & delivery couriers) - mobile apps */
   rides: {
-    googlePlay: 'https://play.google.com/store/apps/details?id=com.kkoo.rides',
+    googlePlay: RIDES_PLAY_URL,
     appStore: (env.VITE_KKOO_RIDES_APP_STORE_URL as string | undefined) ?? '',
   },
-  /** KKOO Stay (accommodation) - mobile apps */
+  /** KkooApp Stays (part of KkooApp Buyers super-app) */
   stay: {
-    googlePlay: 'https://play.google.com/store/apps/details?id=com.kkoo.stay',
+    googlePlay: BUYERS_PLAY_URL,
     appStore: (env.VITE_KKOO_STAY_APP_STORE_URL as string | undefined) ?? '',
   },
 

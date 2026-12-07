@@ -1,5 +1,10 @@
 export interface Conversation {
   id: number
+  uuid?: string
+  context_type?: string
+  context_id?: number
+  title?: string
+  participant_roles?: string[]
   user_id: number
   other_user_id: number
   other_user_display_name: string
@@ -16,7 +21,11 @@ export interface Message {
   id: number
   conversation_id: number
   sender_id: number
+  sender_user_id?: number
   text: string
+  body?: string
+  message_type?: string
+  client_message_id?: string
   is_read: boolean
   read_at?: string
   created_at: string
