@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div ref="widgetRoot" class="kkoo-fsw" :class="{ 'kkoo-fsw--open': open }">
+    <div v-if="!hideOnMessages" ref="widgetRoot" class="kkoo-fsw" :class="{ 'kkoo-fsw--open': open }">
       <Transition name="kkoo-fsw-pop">
         <div
           v-if="open"
@@ -203,8 +203,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, reactive, ref } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { Icon } from '@iconify/vue'
 import { useAuthStore } from '@/stores/auth'
@@ -217,7 +217,9 @@ import {
 } from '@/api/support'
 import { formatApiError } from '@/utils/formatApiError'
 
+const route = useRoute()
 const router = useRouter()
+const hideOnMessages = computed(() => String(route.path || '').startsWith('/messages'))
 const auth = useAuthStore()
 const { isAuthenticated, user } = storeToRefs(auth)
 
