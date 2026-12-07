@@ -328,7 +328,7 @@ const pillars: readonly SafetyPillar[] = [
 
 .safety-pillars {
   display: grid;
-  gap: 1.15rem;
+  gap: 1.35rem;
 }
 
 @media (min-width: 760px) {
@@ -346,7 +346,7 @@ const pillars: readonly SafetyPillar[] = [
 .safety-pillar {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .safety-pillar__top {
@@ -358,10 +358,10 @@ const pillars: readonly SafetyPillar[] = [
 
 .safety-pillar__num {
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--lh-accent, #f7a829);
+  letter-spacing: 0.07em;
+  color: var(--kkoo-accent-text, #945200);
 }
 
 .safety-pillar__icon {
@@ -371,23 +371,24 @@ const pillars: readonly SafetyPillar[] = [
   height: 2.5rem;
   border-radius: 0.8rem;
   background: color-mix(in srgb, var(--lh-primary, #5c308f) 12%, transparent);
-  color: var(--lh-primary, #5c308f);
+  color: var(--kkoo-primary-text, #5C308F);
 }
 
 .safety-pillar h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.28;
   letter-spacing: -0.02em;
-  color: var(--lh-text, #1a1a1a);
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .safety-pillar > p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--lh-text-muted, #4a4a4a);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
 .safety-pillar__bullets {
@@ -395,23 +396,24 @@ const pillars: readonly SafetyPillar[] = [
   margin: 0.25rem 0 0;
   padding: 0;
   display: grid;
-  gap: 0.45rem;
+  gap: 0.55rem;
   flex: 1;
 }
 
 .safety-pillar__bullets li {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.5rem;
+  gap: 0.55rem;
   align-items: start;
-  font-size: 0.84rem;
-  line-height: 1.45;
-  color: var(--lh-text, #1a1a1a);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .safety-pillar__bullets svg {
   color: #10b981;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
 }
 
 .safety-pillar__link {
@@ -419,9 +421,9 @@ const pillars: readonly SafetyPillar[] = [
   align-items: center;
   gap: 0.35rem;
   margin-top: 0.45rem;
-  font-size: 0.86rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--lh-primary, #5c308f);
+  color: var(--kkoo-primary-text, #5C308F);
   text-decoration: none;
 }
 
@@ -512,28 +514,30 @@ const pillars: readonly SafetyPillar[] = [
 }
 
 .safety-contact-card small {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.07em;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .safety-contact-card strong {
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #ffffff;
 }
 
 .safety-contact-card span {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .safety-escalation__office {
-  margin: 0.35rem 0 0;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.72);
+  margin: 0.45rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 :global([data-bs-theme='dark']) .safety-pillar__icon {

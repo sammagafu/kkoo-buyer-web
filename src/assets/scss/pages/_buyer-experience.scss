@@ -39,33 +39,37 @@
 
 .buyer-home-hero__overline {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--buyer-muted);
+  color: var(--kkoo-primary-dark, #3B1A5A);
 }
 
 .buyer-home-hero__greeting {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
   color: var(--buyer-muted);
 }
 
 .buyer-home-hero__name {
   margin: 0.15rem 0 0;
-  font-size: clamp(1.5rem, 4vw, 1.75rem);
+  font-size: clamp(1.55rem, 4vw, 1.85rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: var(--buyer-ink);
-  line-height: 1.1;
+  line-height: 1.18;
 }
 
 .buyer-home-hero__tagline {
-  margin: 0.35rem 0 0;
-  font-size: 0.88rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.55;
   color: var(--buyer-muted);
-  max-width: 28ch;
+  max-width: 34ch;
 }
 
 .buyer-search-bar {
@@ -142,24 +146,26 @@ button.buyer-search-bar {
 
 .buyer-section-head__overline {
   margin: 0 0 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--buyer-muted);
 }
 
 .buyer-section-head__title {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 800;
+  line-height: 1.28;
   letter-spacing: -0.02em;
   color: var(--buyer-ink);
 }
 
 .buyer-section-head__sub {
   margin: 0.45rem 0 0;
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
   line-height: 1.55;
   color: var(--buyer-muted);
 }
@@ -167,10 +173,10 @@ button.buyer-search-bar {
 .buyer-section-head__action {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  font-size: 0.78rem;
+  gap: 0.3rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  color: var(--kkoo-primary);
+  color: var(--kkoo-primary-text, #5C308F);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -219,14 +225,16 @@ button.buyer-search-bar {
 }
 
 .buyer-pillar__label {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 800;
+  line-height: 1.25;
   color: var(--buyer-ink);
 }
 
 .buyer-pillar__sub {
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--buyer-muted);
 }
 
@@ -286,20 +294,21 @@ button.buyer-search-bar {
 
 .buyer-shortcut {
   flex: 0 0 auto;
-  min-width: 5.25rem;
-  height: 5.25rem;
+  min-width: 5.75rem;
+  min-height: 5.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.5rem;
+  gap: 0.4rem;
+  padding: 0.65rem 0.75rem;
   border-radius: 1rem;
   background: var(--buyer-card-bg, var(--buyer-surface));
   border: 1px solid var(--buyer-card-border, var(--buyer-border));
   text-decoration: none;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--buyer-ink);
 }
 
@@ -451,12 +460,12 @@ button.buyer-search-bar {
 }
 
 .buyer-order-receipt-ticket {
-  margin: 0 0 1rem;
-  padding: 1.25rem 1.25rem 1.75rem;
+  margin: 0 0 1.15rem;
+  padding: 1.35rem 1.35rem 1.75rem;
   border-radius: 1.25rem;
-  background: #fff;
+  background: var(--kkoo-surface, #FFFFFF);
   box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
-  border: 1px solid rgba(17, 24, 39, 0.06);
+  border: 1px solid var(--kkoo-border, rgba(17, 24, 39, 0.08));
   text-align: center;
 }
 
@@ -464,40 +473,44 @@ button.buyer-search-bar {
   margin: 0;
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: 800;
-  color: var(--kkoo-primary, var(--bs-primary));
+  line-height: 1.2;
+  color: var(--kkoo-primary-text, #5C308F);
 }
 
 .buyer-order-receipt-ticket__meta {
-  margin: 0.35rem 0 0;
-  font-size: 0.875rem;
-  color: #6b7280;
+  margin: 0.4rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--kkoo-text-muted, #4E455C);
 }
 
 .buyer-order-receipt-ticket__rows {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.75rem;
   text-align: left;
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 .buyer-order-receipt-ticket__row {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
 .buyer-order-receipt-ticket__row-label {
-  color: #9ca3af;
-  font-weight: 600;
+  color: var(--kkoo-text-muted, #4E455C);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  font-size: 0.8125rem;
 }
 
 .buyer-order-receipt-ticket__row-value {
-  font-weight: 600;
-  color: #111827;
+  font-weight: 700;
+  color: var(--kkoo-ink, #1A1423);
   text-align: right;
 }
 
@@ -610,9 +623,9 @@ button.buyer-search-bar {
 }
 
 .buyer-venue__name {
-  font-size: var(--buyer-type-title, 1rem);
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: var(--buyer-type-title, 1.025rem);
+  font-weight: 700;
+  line-height: 1.28;
   color: var(--buyer-ink);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -622,8 +635,9 @@ button.buyer-search-bar {
 
 .buyer-venue__addr,
 .buyer-venue__meta {
-  font-size: var(--buyer-type-meta, 0.875rem);
-  line-height: 1.4;
+  font-size: var(--buyer-type-meta, 0.9375rem);
+  font-weight: 500;
+  line-height: 1.5;
   color: var(--buyer-muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -674,16 +688,17 @@ button.buyer-search-bar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
   width: fit-content;
   max-width: 100%;
-  padding: 0.42rem 0.8rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--buyer-border-strong);
   background: var(--buyer-input-bg);
-  font-size: var(--buyer-type-chip, 0.75rem);
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--kkoo-primary);
+  color: var(--kkoo-primary-text, #5C308F);
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -707,7 +722,7 @@ button.buyer-search-bar {
 
 .buyer-venue__chip--primary {
   background: rgba(92, 48, 143, 0.1);
-  color: var(--kkoo-primary);
+  color: var(--kkoo-primary-text, #5C308F);
 }
 
 .buyer-page-head {
@@ -975,18 +990,18 @@ button.buyer-search-bar {
 .buyer-ride-panel {
   position: relative;
   z-index: 2;
-  width: min(100% - 1.5rem, 24rem);
+  width: min(100% - 1.5rem, 25rem);
   margin: 0.85rem auto 0;
-  padding: 1rem 1.1rem 1.15rem;
-  border-radius: 0.75rem;
-  background: var(--buyer-surface, #fff);
-  border: 1px solid var(--buyer-border-strong);
+  padding: 1.35rem;
+  border-radius: 1rem;
+  background: var(--kkoo-surface, var(--buyer-surface, #fff));
+  border: 1px solid var(--kkoo-border-strong, var(--buyer-border-strong));
   box-shadow: 0 8px 28px var(--buyer-shadow-color, rgba(16, 12, 20, 0.14));
-  color: var(--buyer-ink);
+  color: var(--kkoo-ink, var(--buyer-ink));
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  max-height: min(78dvh, 40rem);
+  gap: 1rem;
+  max-height: min(80dvh, 42rem);
   overflow: auto;
 }
 
@@ -996,7 +1011,7 @@ button.buyer-search-bar {
     top: 1.25rem;
     left: 1.25rem;
     margin: 0;
-    width: min(22.5rem, calc(100% - 2.5rem));
+    width: min(25rem, calc(100% - 2.5rem));
     max-height: calc(100% - 2.5rem);
   }
 }
@@ -1024,7 +1039,7 @@ button.buyer-search-bar {
 }
 
 .buyer-ride-panel__mode {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--buyer-muted);
   text-transform: uppercase;
@@ -1134,7 +1149,7 @@ button.buyer-search-bar {
   align-items: center;
   gap: 0.45rem;
   margin-bottom: 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--buyer-muted);
   text-transform: uppercase;
@@ -1176,14 +1191,16 @@ button.buyer-search-bar {
 }
 
 .buyer-ride-field__hint {
-  margin: 0.35rem 0 0;
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--buyer-muted);
+  margin: 0.4rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--kkoo-text-muted, var(--buyer-muted));
 }
 
 .buyer-ride-field__hint--warn {
-  color: var(--kkoo-accent, #b45309);
+  color: var(--kkoo-accent-text, #945200);
+  font-weight: 600;
 }
 
 .ride-place-field__list {
@@ -1218,7 +1235,7 @@ button.buyer-search-bar {
 
 .ride-place-field__list small {
   color: var(--buyer-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .buyer-ride-notes-wrap {
@@ -1229,7 +1246,7 @@ button.buyer-search-bar {
 
 .buyer-ride-notes-label {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--buyer-muted);
   text-transform: uppercase;
@@ -1310,12 +1327,12 @@ button.buyer-search-bar {
 .buyer-ride-chip__badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.14rem 0.48rem;
+  padding: 0.16rem 0.55rem;
   margin-left: 0.15rem;
   border-radius: 999px;
   background: var(--kkoo-secondary, #f7a829);
-  color: #1a1200;
-  font-size: 0.68rem;
+  color: #1A1423;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1.25;
@@ -1335,15 +1352,21 @@ button.buyer-search-bar {
   gap: 0.45rem;
   width: 100%;
   min-height: 3.15rem;
-  padding: 0.85rem 1.1rem;
+  padding: 0.85rem 1.15rem;
   border: none;
-  border-radius: 0.5rem;
-  background: var(--kkoo-ink, #1a1224);
-  color: var(--kkoo-primary-fg, #fff);
+  border-radius: 0.65rem;
+  background: var(--kkoo-primary, #5C308F);
+  color: #FFFFFF;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+html[data-bs-theme='dark'] .buyer-ride-cta,
+html.theme-dark .buyer-ride-cta {
+  background: var(--kkoo-accent, #F7A829);
+  color: #1A1423;
 }
 
 .buyer-ride-cta:hover:not(:disabled) {
@@ -1384,14 +1407,16 @@ button.buyer-search-bar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.75rem 0.35rem;
-  border-radius: 0.75rem;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.85rem;
+  padding: 0.85rem 0.65rem;
+  border-radius: 0.8rem;
   border: 2px solid transparent;
   background: var(--buyer-chip-bg, #f3f3f3);
   box-shadow: none;
   cursor: pointer;
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--buyer-muted);
 }
@@ -1422,7 +1447,7 @@ button.buyer-search-bar {
 }
 
 .buyer-ride-tier-head__meta {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--kkoo-primary);
   background: color-mix(in srgb, var(--kkoo-primary) 10%, var(--buyer-surface));
@@ -1433,16 +1458,16 @@ button.buyer-search-bar {
 .buyer-ride-tiers {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .buyer-ride-tier {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
   width: 100%;
-  padding: 0.72rem 0.85rem;
-  border-radius: 0.9rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 0.95rem;
   border: 2px solid var(--buyer-border);
   background: var(--buyer-surface);
   text-align: left;
@@ -1496,19 +1521,22 @@ button.buyer-search-bar {
 }
 
 .buyer-ride-tier__name {
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.28;
   color: var(--buyer-ink);
 }
 
 .buyer-ride-tier__badge {
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   color: var(--buyer-muted);
 }
 
 .buyer-ride-tier__desc {
-  font-size: 0.74rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--buyer-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -1528,7 +1556,7 @@ button.buyer-search-bar {
 }
 
 .buyer-ride-tier__price-strike {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--buyer-muted);
   text-decoration: line-through;
@@ -1536,15 +1564,15 @@ button.buyer-search-bar {
 }
 
 .buyer-ride-tier__price-discounted {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   font-weight: 800;
-  color: var(--kkoo-primary, #5c308f);
-  line-height: 1.15;
+  color: var(--kkoo-primary-text, #5C308F);
+  line-height: 1.2;
 }
 
 .buyer-ride-tier__loading,
 .buyer-ride-tier__placeholder {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--buyer-muted);
 }
@@ -1707,7 +1735,7 @@ button.buyer-search-bar {
 
 .buyer-ride-route-summary__label {
   margin: 0 0 0.2rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1816,12 +1844,12 @@ button.buyer-search-bar {
   display: inline-flex;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   background: color-mix(in srgb, var(--kkoo-primary) 10%, var(--buyer-surface));
-  color: var(--kkoo-primary);
+  color: var(--kkoo-primary-text, #5C308F);
 }
 
 .buyer-ride-trip-card__foot {
@@ -1841,7 +1869,7 @@ button.buyer-search-bar {
 }
 
 .buyer-ride-trip-card__fare-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2014,7 +2042,8 @@ button.buyer-search-bar {
 
 .buyer-order-card-v2__total-label {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--buyer-muted, #9ca3af);
   margin-bottom: 0.1rem;
 }
@@ -2039,10 +2068,10 @@ button.buyer-search-bar {
   min-height: 2rem;
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
-  max-width: 7.5rem;
+  max-width: 8.5rem;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -2180,7 +2209,7 @@ button.buyer-search-bar {
 }
 
 .buyer-order-card__total-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2217,7 +2246,7 @@ button.buyer-search-bar {
 
 .buyer-order-detail-hero__label {
   margin: 0 0 0.25rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2363,9 +2392,9 @@ button.buyer-search-bar {
 }
 
 .buyer-order-progress__label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .buyer-order-progress__step--done .buyer-order-progress__label,
@@ -2391,7 +2420,7 @@ button.buyer-search-bar {
 }
 
 .buyer-order-detail-stat__label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2434,7 +2463,7 @@ button.buyer-search-bar {
 
 .buyer-ride-detail-hero__label {
   margin: 0 0 0.25rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2494,7 +2523,7 @@ button.buyer-search-bar {
 }
 
 .buyer-ride-detail-stat__label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2557,7 +2586,7 @@ button.buyer-search-bar {
 
 .buyer-ride-review__label {
   margin: 0 0 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2592,7 +2621,7 @@ button.buyer-search-bar {
 
 .buyer-ride-review__row dt {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -2656,7 +2685,7 @@ html.theme-dark .buyer-ride-msg--err {
 
 html[data-bs-theme='dark'] .buyer-ride-field__hint--warn,
 html.theme-dark .buyer-ride-field__hint--warn {
-  color: var(--kkoo-accent, #f7a829);
+  color: var(--kkoo-accent-text, #F9B84A);
 }
 
 .buyer-ride-msg--hint {
@@ -2914,7 +2943,7 @@ html.theme-dark .buyer-ride-field__hint--warn {
   display: inline-flex;
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: capitalize;
   background: var(--buyer-chip-bg);
@@ -3059,7 +3088,7 @@ html.theme-dark .buyer-ride-field__hint--warn {
   margin: 0;
   padding: 0.28rem 0.7rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3326,7 +3355,7 @@ html.theme-dark .buyer-ride-field__hint--warn {
   gap: 0.3rem;
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   background: rgba(247, 168, 41, 0.18);
   color: #b45309;
@@ -3398,8 +3427,9 @@ html.theme-dark .buyer-ride-field__hint--warn {
 .buyer-stat-card__label {
   display: block;
   margin-top: 0.35rem;
-  font-size: 0.78rem;
-  line-height: 1.38;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.42;
   color: var(--buyer-muted);
   text-transform: none;
   letter-spacing: 0.01em;
@@ -3463,11 +3493,11 @@ html.theme-dark .buyer-ride-field__hint--warn {
 
 .booking-stays-hero__overline {
   margin: 0;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .booking-stays-hero__title {
@@ -3758,11 +3788,11 @@ html.theme-dark .buyer-ride-field__hint--warn {
 
 .booking-stays-tag {
   display: inline-flex;
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #fff;
 }
@@ -3860,7 +3890,7 @@ html.theme-dark .buyer-ride-field__hint--warn {
   margin: 0 0 0.2rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: var(--buyer-muted);
 }
@@ -4040,11 +4070,11 @@ html.theme-dark .buyer-ride-field__hint--warn {
 
 .buyer-services-hero__overline {
   margin: 0;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .buyer-services-hero__title {
@@ -4155,7 +4185,7 @@ html.theme-dark .buyer-ride-field__hint--warn {
 }
 
 .buyer-service-tile__sub {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--buyer-muted);
 }
@@ -4285,9 +4315,9 @@ html.theme-dark .buyer-ride-field__hint--warn {
 }
 
 .buyer-services-account__label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--buyer-ink);
 }
 
@@ -4400,7 +4430,7 @@ html.theme-dark .buyer-ride-field__hint--warn {
   border-radius: 999px;
   background: color-mix(in srgb, var(--kkoo-primary) 8%, var(--buyer-surface));
   color: var(--buyer-ink);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -4428,17 +4458,17 @@ html.theme-dark .buyer-ride-field__hint--warn {
 
 .buyer-mhome-header__badge {
   position: absolute;
-  top: 0.15rem;
-  right: 0.15rem;
-  min-width: 1rem;
-  height: 1rem;
-  padding: 0 0.2rem;
+  top: 0.1rem;
+  right: 0.1rem;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.25rem;
   border-radius: 999px;
   background: #ef4444;
   color: #fff;
-  font-size: 0.58rem;
-  font-weight: 800;
-  line-height: 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.15rem;
   text-align: center;
 }
 
@@ -4736,9 +4766,9 @@ html.theme-dark .buyer-mhome-header__badge {
 
 .buyer-discovery__kind {
   margin: 0;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--buyer-muted, var(--bs-secondary-color));
 }
@@ -4844,14 +4874,14 @@ html.theme-dark .buyer-mhome-header__badge {
   position: absolute;
   top: -0.2rem;
   right: -0.15rem;
-  min-width: 1.1rem;
-  height: 1.1rem;
-  padding: 0 0.25rem;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.3rem;
   border-radius: 999px;
   background: var(--kkoo-primary);
   color: #fff;
-  font-size: 0.62rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;

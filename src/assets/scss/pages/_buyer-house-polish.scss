@@ -54,44 +54,50 @@
 }
 
 .buyer-section-head__overline {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
   color: var(--kkoo-text-muted, var(--buyer-muted));
 }
 
 .buyer-section-head__title {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
   color: var(--kkoo-ink, var(--buyer-ink));
 }
 
 .buyer-section-head__sub {
-  font-size: 0.875rem;
-  max-width: 42ch;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.55;
+  max-width: 44ch;
 }
 
 .buyer-section-head__action {
-  min-height: 2.25rem;
-  padding: 0.35rem 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.95rem;
   border-radius: 999px;
   background: rgba(92, 48, 143, 0.08);
+  color: var(--kkoo-primary-text, #5C308F);
   gap: 0.35rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  font-weight: 700;
   transition: background 180ms ease;
 
   &:hover {
     background: rgba(92, 48, 143, 0.14);
-    color: var(--kkoo-primary);
+    color: var(--kkoo-primary-text, #5C308F);
   }
 }
 
 /* —— Page toolbar / titles —— */
 .buyer-page-head__title {
-  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
 .buyer-page-head__back,
@@ -152,11 +158,11 @@
 }
 
 .buyer-stat-card__value {
-  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.25;
-  color: var(--kkoo-primary);
+  color: var(--kkoo-primary-text, #5C308F);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -164,8 +170,8 @@
 
 .buyer-stat-card__label {
   margin-top: 0.4rem;
-  font-size: 0.8rem;
-  line-height: 1.38;
+  font-size: 0.875rem;
+  line-height: 1.45;
   font-weight: 600;
   letter-spacing: 0.01em;
   text-transform: none;
@@ -187,7 +193,7 @@
 
 .buyer-status-pill--warn {
   background: rgba(247, 168, 41, 0.18);
-  color: #92400e;
+  color: var(--kkoo-accent-text, #945200);
 }
 
 /* —— Mobile header / greeting —— */
@@ -203,7 +209,7 @@
 .buyer-side-nav__badge,
 .buyer-side-nav__counter {
   background: var(--kkoo-accent) !important;
-  color: var(--kkoo-ink, #1f1b24) !important;
+  color: #1A1423 !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -277,15 +283,17 @@
 }
 
 .buyer-action-tile__label {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.28;
   letter-spacing: -0.02em;
   text-transform: none;
 }
 
 .buyer-action-tile__sub {
-  font-size: 0.8rem;
-  line-height: 1.35;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 .buyer-action-tile--buy .buyer-action-tile__icon,
@@ -349,14 +357,16 @@
 }
 
 .buyer-home-hero__overline {
-  color: var(--kkoo-accent);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  color: var(--kkoo-primary-dark, #3B1A5A);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
 }
 
 .buyer-home-hero__name {
   color: var(--kkoo-ink, var(--buyer-ink));
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
 }
 
 /* —— Soft onboard tip —— */
@@ -392,16 +402,18 @@
 
 .buyer-onboard-tip__title {
   margin: 0;
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.3;
   color: var(--kkoo-ink, var(--buyer-ink));
 }
 
 .buyer-onboard-tip__text {
-  margin: 0.25rem 0 0;
-  font-size: 0.8rem;
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--kkoo-text-muted, var(--buyer-muted));
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .buyer-onboard-tip__dismiss {
@@ -456,8 +468,9 @@
 
 .buyer-shopping-shell .store-product-card__price {
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  color: var(--kkoo-primary);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--kkoo-primary-text, #5C308F);
 }
 
 .buyer-shopping-shell .store-product-card__image-wrap {
@@ -476,9 +489,9 @@
 
 .buyer-xp thead th,
 .buyer-shopping-shell .table thead th {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--kkoo-text-muted, var(--buyer-muted));
   border-bottom-color: var(--kkoo-border-strong, var(--buyer-border-strong));
@@ -523,6 +536,10 @@ html[data-bs-theme='dark'],
 html.theme-dark {
   .buyer-shopping-shell,
   .buyer-xp {
+    .buyer-home-hero__overline {
+      color: var(--kkoo-accent-text, #F9B84A);
+    }
+
     .buyer-section-head__action,
     .buyer-page-head__action,
     .buyer-page-head__back,
@@ -662,14 +679,15 @@ html.theme-dark {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.28rem;
+    gap: 0.35rem;
     justify-self: stretch;
     width: 100%;
     max-width: none;
     min-width: 0;
-    min-height: 2.45rem;
-    padding: 0.5rem 0.45rem;
-    font-size: 0.72rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
     box-sizing: border-box;
     white-space: nowrap;
     overflow: hidden;

@@ -63,17 +63,18 @@ const rootRef = ref<HTMLElement | null>(null)
 
 <style scoped>
 .lh-hero {
-  padding-block: clamp(1rem, 2.8vw, 2.25rem);
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .lh-hero.lh-page {
-  width: min(100% - clamp(1.25rem, 4.5vw, 4rem), var(--lh-content-max, 72rem));
+  width: min(100% - (var(--lh-page-pad, clamp(1rem, 3vw, 1.75rem)) * 2), var(--lh-content-max, 75rem));
+  padding-inline: 0;
 }
 
 .lh-hero__copy {
   container-type: inline-size;
-  gap: clamp(0.85rem, 2vw, 1.35rem);
-  padding: clamp(1.25rem, 2.6vw, 2.15rem) clamp(1.25rem, 2.6vw, 2.25rem);
+  gap: clamp(0.95rem, 2vw, 1.45rem);
+  padding: clamp(1.35rem, 2.8vw, 2.25rem) clamp(1.35rem, 2.8vw, 2.35rem);
 }
 
 .lh-hero__billboard {
@@ -82,7 +83,7 @@ const rootRef = ref<HTMLElement | null>(null)
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(0.45rem, 1.2vw, 0.85rem);
+  gap: clamp(0.5rem, 1.2vw, 0.9rem);
   font-size: var(--lh-hero-module);
 }
 
@@ -90,19 +91,19 @@ const rootRef = ref<HTMLElement | null>(null)
   margin: 0;
   font-size: calc(1em / var(--lh-phi));
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  color: var(--lh-primary, #5c308f);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--kkoo-primary-text, var(--lh-primary, #5C308F));
 }
 
 .lh-hero h1 {
   display: block;
   margin: 0;
-  max-width: 18ch;
+  max-width: 19ch;
   font-size: 1em;
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -110,24 +111,27 @@ const rootRef = ref<HTMLElement | null>(null)
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.55rem;
+  gap: 0.75rem;
 }
 
 .lh-hero__lead {
   margin: 0;
   max-width: 44ch;
-  font-size: clamp(0.92rem, 1.3vw, 1.04rem);
-  line-height: 1.48;
+  font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.58;
 }
 
 .lh-hero__cta {
-  gap: 0.5rem;
-  margin-top: 0.1rem;
+  gap: 0.65rem;
+  margin-top: 0.15rem;
 }
 
 .lh-hero__assurance {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 @media (min-width: 900px) {

@@ -7,9 +7,9 @@
 //
 
 // scss-docs-start sass-dark-mode-vars
-// Gold for primary emphasis in dark — purple washes out on deep surfaces
-$primary-text-emphasis-dark:                 $kkoo-secondary;
-$secondary-text-emphasis-dark:               tint-color($secondary, 20%);
+// Crisp lavender & warm gold emphasis in dark — high legibility on deep plum surfaces
+$primary-text-emphasis-dark:                 #D4B4F7;
+$secondary-text-emphasis-dark:               #F9B84A;
 $success-text-emphasis-dark:                 tint-color($success, 40%);
 $info-text-emphasis-dark:                    tint-color($info, 40%);
 $warning-text-emphasis-dark:                 tint-color($warning, 40%);
@@ -40,24 +40,24 @@ $light-border-subtle-dark:          $gray-700;
 $dark-border-subtle-dark:           $gray-500;
 // scss-docs-end theme-border-subtle-dark-variables
 
-// Kkoo dark theme (from lib/theme/theme.dart – deep purple-black)
-$body-color-dark:                   #EDE9F5;  // darkOnSurface
-$body-bg-dark:                      #0F0817;  // darkSurface
+// Kkoo dark theme (unified dark plum elevation: #0E0A14 / #171220 / #201A2C / #292238)
+$body-color-dark:                   #F5F2FA;  // darkOnSurface
+$body-bg-dark:                      #0E0A14;  // darkCanvas
 
-$body-secondary-color-dark:         #CAC4D6;  // darkOnSurfaceVariant
-$body-secondary-bg-dark:            #1A1230;  // darkSurfaceVariant
+$body-secondary-color-dark:         #C2B8D1;  // darkOnSurfaceVariant
+$body-secondary-bg-dark:            #171220;  // darkSurface
 
-$body-tertiary-color-dark:          #f1f1f1;
-$body-tertiary-bg-dark:             #1A1230;
+$body-tertiary-color-dark:          #F5F2FA;
+$body-tertiary-bg-dark:             #201A2C;  // darkSurfaceRaised
 
-$body-emphasis-color-dark:          #EDE9F5;
+$body-emphasis-color-dark:          #F5F2FA;
 
-$border-color-dark:                 #2D2440;
-$border-color-translucent-dark:     #CAC4D6;
+$border-color-dark:                 #292238;
+$border-color-translucent-dark:     rgba(235, 224, 255, 0.18);
 
 $headings-color-dark:               $body-color-dark;
-$link-color-dark:                   $kkoo-secondary;
-$link-hover-color-dark:             tint-color($kkoo-secondary, 12%);
+$link-color-dark:                   #D4B4F7;
+$link-hover-color-dark:             #F9B84A;
 $code-color-dark:                   tint-color($code-color, 40%);
 $mark-color-dark:                   $body-color-dark;
 $mark-bg-dark:                      $yellow-800;

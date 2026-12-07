@@ -5,41 +5,42 @@ html.theme-dark {
   color-scheme: dark;
 
   .buyer-shopping-shell {
-    --buyer-canvas: #100c14;
-    --buyer-ink: #ede9f5;
-    --buyer-muted: rgba(237, 233, 245, 0.68);
-    --buyer-surface: #1c1822;
+    --buyer-canvas: var(--kkoo-canvas, #0E0A14);
+    --buyer-ink: var(--kkoo-ink, #F5F2FA);
+    --buyer-muted: var(--kkoo-text-muted, #C2B8D1);
+    --buyer-surface: var(--kkoo-surface, #171220);
+    --buyer-surface-raised: var(--kkoo-surface-raised, #201A2C);
     --buyer-card-bg: linear-gradient(
       180deg,
-      rgba(27, 20, 32, 0.98) 0%,
-      rgba(16, 12, 20, 0.96) 100%
+      rgba(32, 26, 44, 0.98) 0%,
+      rgba(23, 18, 32, 0.98) 100%
     );
-    --buyer-card-border: rgba(255, 255, 255, 0.08);
-    --buyer-input-bg: #252030;
-    --buyer-chip-bg: rgba(255, 255, 255, 0.06);
-    --buyer-border: rgba(92, 48, 143, 0.28);
-    --buyer-border-strong: rgba(255, 255, 255, 0.12);
-    --buyer-search-placeholder: rgba(237, 233, 245, 0.45);
-    --buyer-shadow-color: rgba(0, 0, 0, 0.35);
+    --buyer-card-border: var(--kkoo-border, rgba(235, 224, 255, 0.10));
+    --buyer-input-bg: var(--kkoo-surface-muted, #292238);
+    --buyer-chip-bg: var(--kkoo-surface-muted, #292238);
+    --buyer-border: var(--kkoo-border, rgba(235, 224, 255, 0.10));
+    --buyer-border-strong: var(--kkoo-border-strong, rgba(235, 224, 255, 0.18));
+    --buyer-search-placeholder: var(--kkoo-placeholder, #968BA8);
+    --buyer-shadow-color: rgba(0, 0, 0, 0.42);
     --buyer-gradient-hero: linear-gradient(
       180deg,
-      rgba(27, 20, 32, 0.98) 0%,
-      rgba(16, 12, 20, 0.96) 100%
+      rgba(32, 26, 44, 0.98) 0%,
+      rgba(23, 18, 32, 0.98) 100%
     );
     --buyer-gradient-flash: linear-gradient(
       180deg,
-      rgba(27, 20, 32, 0.98) 0%,
-      rgba(16, 12, 20, 0.96) 100%
+      rgba(32, 26, 44, 0.98) 0%,
+      rgba(23, 18, 32, 0.98) 100%
     );
-    --bs-body-bg: #100c14;
-    --bs-body-color: #ede9f5;
-    --bs-secondary-color: rgba(237, 233, 245, 0.68);
+    --bs-body-bg: #0E0A14;
+    --bs-body-color: #F5F2FA;
+    --bs-secondary-color: #C2B8D1;
   }
 
   // Shell — keep canvas on shell + main (never transparent)
   body,
   #app {
-    background-color: var(--buyer-canvas, #100c14);
+    background-color: var(--buyer-canvas, #0E0A14);
     color: var(--buyer-ink);
   }
 
@@ -49,7 +50,7 @@ html.theme-dark {
   .buyer-shopping-shell__main .buyer-search-page,
   .buyer-shopping-shell__main .buyer-ride,
   .buyer-shopping-shell__main .shop-main {
-    background-color: var(--buyer-canvas, #100c14);
+    background-color: var(--buyer-canvas, #0E0A14);
     color: var(--buyer-ink);
   }
 
@@ -209,12 +210,12 @@ html.theme-dark {
   .buyer-empty__eyebrow,
   .buyer-empty__hints li {
     background: color-mix(in srgb, var(--buyer-empty-accent, var(--kkoo-primary, #5c308f)) 16%, var(--buyer-surface));
-    color: #ede9f5;
+    color: var(--kkoo-ink, #F5F2FA);
   }
 
   .buyer-empty__cta--secondary {
     background: color-mix(in srgb, var(--buyer-surface) 70%, var(--buyer-empty-accent, var(--kkoo-primary, #5c308f)));
-    color: #ede9f5;
+    color: var(--kkoo-ink, #F5F2FA);
     border-color: color-mix(in srgb, var(--buyer-empty-accent, var(--kkoo-primary, #5c308f)) 40%, transparent);
   }
 
@@ -418,10 +419,10 @@ html.theme-dark {
     color: #fff;
   }
 
-  // Nav & overlays
+  // Nav & overlays (single authoritative definitions — no duplicates)
   .buyer-bottom-nav__bar {
-    background: var(--buyer-surface);
-    border-color: var(--buyer-border);
+    background: var(--kkoo-surface-raised, #201A2C);
+    border-color: var(--kkoo-border-strong, rgba(235, 224, 255, 0.18));
     box-shadow: 0 0.5rem 1.5rem var(--buyer-shadow-color);
   }
 
@@ -429,24 +430,24 @@ html.theme-dark {
   .buyer-notify-overlay__panel,
   .buyer-cart-drawer,
   .buyer-notify-drawer {
-    background: var(--buyer-surface);
+    background: var(--kkoo-surface-raised, #201A2C);
     color: var(--buyer-ink);
-    border-color: var(--buyer-border);
+    border-color: var(--kkoo-border-strong, rgba(235, 224, 255, 0.18));
   }
 
   .buyer-float-action {
-    background: var(--buyer-surface);
+    background: var(--kkoo-surface-raised, #201A2C);
     border-color: var(--buyer-border-strong);
     color: var(--buyer-ink);
   }
 
   .buyer-float-action__badge {
-    border-color: var(--buyer-surface);
+    border-color: var(--kkoo-surface-raised, #201A2C);
   }
 
   // Checkout & shop legacy
   .webcheckout-section-kicker {
-    color: var(--kkoo-accent);
+    color: var(--kkoo-accent-text, #F9B84A);
   }
 
   .webcheckout-section-title {
@@ -455,11 +456,6 @@ html.theme-dark {
 
   .shop-section__title {
     color: var(--buyer-ink);
-  }
-
-  .shop-product-card {
-    background: var(--buyer-surface);
-    border-color: var(--buyer-border);
   }
 
   .shop-product-card__media {
@@ -480,12 +476,12 @@ html.theme-dark {
   .fulfillment-bar__mode--active {
     background: rgba(247, 168, 41, 0.18);
     border-color: rgba(247, 168, 41, 0.45);
-    color: var(--kkoo-accent, #f7a829);
+    color: var(--kkoo-accent-text, #F9B84A);
   }
 
   .buyer-shopping-shell .text-primary,
   .buyer-shopping-shell .link-primary {
-    color: var(--kkoo-accent, #f7a829) !important;
+    color: var(--kkoo-primary-text, #D4B4F7) !important;
   }
 
   // Compare hero
@@ -500,35 +496,14 @@ html.theme-dark {
     color: var(--buyer-muted);
   }
 
-  .shop-product-card {
-    background: var(--buyer-card-bg, var(--buyer-surface));
-    border-color: var(--buyer-card-border, var(--buyer-border));
-  }
-
-  .shop-product-card__media {
-    background: var(--buyer-input-bg);
-  }
-
   .shop-top__search {
     background: var(--buyer-card-bg, var(--buyer-surface));
     border-color: var(--buyer-card-border, var(--buyer-border-strong));
     color: var(--buyer-ink);
   }
 
-  .buyer-cart-overlay__panel,
-  .buyer-notify-overlay__panel {
-    background: var(--kkoo-dark-surface-raised, var(--buyer-surface));
-    border-color: var(--buyer-card-border, var(--buyer-border));
-    color: var(--buyer-ink);
-  }
-
-  .buyer-bottom-nav__bar {
-    background: var(--kkoo-dark-surface-raised, var(--buyer-surface));
-    border-color: var(--buyer-card-border, var(--buyer-border-strong));
-  }
-
   .buyer-float-action:not(.buyer-float-action--cart) {
-    background: var(--kkoo-dark-surface-raised, var(--buyer-surface));
+    background: var(--kkoo-surface-raised, #201A2C);
     color: var(--buyer-ink);
   }
 
@@ -692,8 +667,14 @@ html.theme-dark {
   }
 
   .buyer-ride-cta {
-    background: var(--kkoo-ink, #1a1224);
-    color: var(--kkoo-primary-fg, #fff);
+    background: var(--kkoo-accent, #F7A829);
+    color: #1A1423;
+    font-weight: 800;
+
+    &:hover:not(:disabled) {
+      background: var(--kkoo-gold-light, #F9B84A);
+      color: #1A1423;
+    }
   }
 
   .buyer-ride-swap {
@@ -740,11 +721,14 @@ html.theme-dark {
     color: var(--buyer-ink);
   }
 
-  .webapp-kicker,
+  .webapp-kicker {
+    color: var(--kkoo-accent-text, #F9B84A);
+  }
+
   .webapp-hero-card-head,
   .webapp-hero-list .iconify,
   .webapp-card-icon {
-    color: var(--kkoo-primary);
+    color: var(--kkoo-primary-text, #D4B4F7);
   }
 
   // Analytics & admin-style panels in buyer web
@@ -756,15 +740,7 @@ html.theme-dark {
   .invite-challenges-panel,
   .premium-config-panel,
   .location-picker__panel,
-  .location-picker__search {
-    background: var(--kkoo-panel-bg);
-    border-color: var(--kkoo-panel-border);
-    color: var(--kkoo-panel-ink);
-  }
-
-  .metric-card,
-  .chart-container,
-  .insight-card,
+  .location-picker__search,
   .performance-card,
   .health-card,
   .toggle-card {
@@ -773,19 +749,7 @@ html.theme-dark {
     color: var(--kkoo-panel-ink);
   }
 
-  // Marketing pages (careers, discover, partner)
-  .careers-hero-card,
-  .discover-hero-card,
-  .partner-reg-card,
-  .discover-card,
-  .discover-ticket-card,
-  .careers-card,
-  .careers-apply {
-    background: var(--buyer-surface);
-    border-color: var(--buyer-border);
-    color: var(--buyer-ink);
-  }
-
+  // Marketing page secondary copy (cards already styled in unified surface block above)
   .careers-lead,
   .discover-lead,
   .partner-reg-lead,

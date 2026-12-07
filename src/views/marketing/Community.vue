@@ -951,8 +951,8 @@ function formatRelativeTime(value: string) {
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
 }
 
-.cm-hero {
-  padding-block: clamp(3rem, 7vw, 5rem) clamp(1.75rem, 4vw, 2.75rem) !important;
+.cm-page .lp-section.cm-hero {
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(1.75rem, 4vw, 2.75rem);
 }
 
 .cm-hero__inner {
@@ -966,35 +966,36 @@ function formatRelativeTime(value: string) {
 .cm-kicker {
   margin: 0 0 0.85rem;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--lh-eyebrow, #3b1a5a);
+  color: var(--kkoo-primary-text, var(--lh-eyebrow, #5C308F));
 }
 
 .cm-title {
   margin: 0;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: var(--lh-text, #1a1a1a);
-  max-width: 16ch;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
+  max-width: 18ch;
 }
 
 .cm-title span {
   display: block;
-  color: var(--lh-eyebrow, #3b1a5a);
+  color: var(--kkoo-primary-text, var(--lh-eyebrow, #5C308F));
 }
 
 .cm-lead {
   margin: 1.15rem 0 0;
-  max-width: 42ch;
+  max-width: 44ch;
   font-size: clamp(1rem, 1.6vw, 1.125rem);
-  line-height: 1.6;
-  color: var(--lh-text-muted, rgba(26, 26, 26, 0.68));
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
 .cm-actions {
@@ -1038,35 +1039,37 @@ function formatRelativeTime(value: string) {
 
 .cm-guidelines__copy strong {
   display: block;
-  font-size: 0.94rem;
+  font-size: 1rem;
   font-weight: 800;
-  color: var(--lh-text, #1a1a1a);
-  margin-bottom: 0.2rem;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
+  margin-bottom: 0.25rem;
 }
 
 .cm-guidelines__copy p {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--lh-text-muted, #4a4a4a);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
 .cm-guidelines__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .cm-guidelines__link {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 0.8rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
-  background: var(--lh-surface, #fff);
-  border: 1px solid var(--lh-border-strong, rgba(26, 26, 26, 0.14));
-  font-size: 0.8rem;
+  background: var(--kkoo-surface, var(--lh-surface, #fff));
+  border: 1px solid var(--kkoo-border-strong, var(--lh-border-strong, rgba(26, 26, 26, 0.14)));
+  font-size: 0.875rem;
   font-weight: 700;
-  color: var(--lh-primary, #5c308f);
+  color: var(--kkoo-primary-text, #5C308F);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -1086,12 +1089,12 @@ function formatRelativeTime(value: string) {
   color: #dc2626;
 }
 
-.cm-band {
-  padding-block: clamp(2rem, 4.5vw, 3.5rem) !important;
+.cm-page .lp-section.cm-band {
+  padding-block: clamp(2rem, 4.5vw, 3.5rem);
 }
 
-.cm-band + .cm-band {
-  padding-top: clamp(1.25rem, 2.5vw, 2.25rem) !important;
+.cm-page .lp-section.cm-band + .lp-section.cm-band {
+  padding-top: clamp(1.25rem, 2.5vw, 2.25rem);
 }
 
 .cm-pulse {
@@ -1126,17 +1129,17 @@ function formatRelativeTime(value: string) {
 }
 
 .cm-pulse__item span {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  line-height: 1.35;
-  color: var(--lh-text-muted, rgba(26, 26, 26, 0.62));
+  line-height: 1.4;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
 /* Clean Posting Tips */
 .cm-tips {
   display: grid;
-  gap: 0.85rem;
-  margin-top: 1.25rem;
+  gap: 1rem;
+  margin-top: 1.35rem;
 }
 
 @media (min-width: 768px) {
@@ -1148,34 +1151,36 @@ function formatRelativeTime(value: string) {
 .cm-tip {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.75rem;
+  gap: 0.85rem;
   align-items: start;
-  padding: 1rem 1.1rem;
+  padding: 1.15rem 1.25rem;
   border-radius: 1rem;
-  background: var(--lh-surface, #fff);
-  border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
+  background: var(--kkoo-surface, var(--lh-surface, #fff));
+  border: 1px solid var(--kkoo-border, var(--lh-border, rgba(26, 26, 26, 0.08)));
 }
 
 .cm-tip__num {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  color: var(--lh-accent, #f7a829);
+  color: var(--kkoo-accent-text, #945200);
   padding-top: 0.1rem;
 }
 
 .cm-tip strong {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--lh-text, #1a1a1a);
-  margin-bottom: 0.2rem;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
+  margin-bottom: 0.25rem;
 }
 
 .cm-tip p {
   margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--lh-text-muted, #555);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
 .cm-composers,
@@ -1277,22 +1282,23 @@ function formatRelativeTime(value: string) {
 .cm-consent {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.6rem;
+  gap: 0.65rem;
   align-items: start;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--lh-text-muted, #4a4a4a);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
   cursor: pointer;
 }
 
 .cm-consent input {
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
   accent-color: var(--lh-primary, #5c308f);
 }
 
 .cm-consent a {
   font-weight: 700;
-  color: var(--lh-primary, #5c308f);
+  color: var(--kkoo-primary-text, #5C308F);
   text-decoration: underline;
 }
 
@@ -1373,13 +1379,13 @@ function formatRelativeTime(value: string) {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.28rem 0.62rem;
+  padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  border: 1px solid var(--lh-border-strong, rgba(26, 26, 26, 0.14));
+  border: 1px solid var(--kkoo-border-strong, var(--lh-border-strong, rgba(26, 26, 26, 0.14)));
   background: transparent;
-  color: var(--lh-text-muted, #555);
-  font-size: 0.74rem;
-  font-weight: 600;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  font-size: 0.8125rem;
+  font-weight: 700;
   cursor: pointer;
   transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
 }
@@ -1394,37 +1400,40 @@ function formatRelativeTime(value: string) {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.25rem 0.65rem;
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
   background: color-mix(in srgb, #10b981 16%, transparent);
   color: #047857;
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
 .cm-thread__title {
-  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-  margin-bottom: 0.45rem;
-  line-height: 1.25;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  line-height: 1.28;
 }
 
 .cm-thread__body {
   margin: 0;
-  color: var(--lh-text-muted, rgba(26, 26, 26, 0.68));
-  line-height: 1.55;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  line-height: 1.6;
 }
 
 .cm-tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.28rem 0.6rem;
+  padding: 0.28rem 0.65rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   background: color-mix(in srgb, var(--lh-text, #1a1a1a) 8%, transparent);
-  color: var(--lh-text, #1a1a1a);
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .cm-tag--listening {
@@ -1492,9 +1501,11 @@ function formatRelativeTime(value: string) {
 }
 
 .cm-reply p {
-  margin: 0.35rem 0 0;
-  color: var(--lh-text-muted, rgba(26, 26, 26, 0.72));
-  line-height: 1.5;
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  line-height: 1.6;
 }
 
 .cm-form--reply {

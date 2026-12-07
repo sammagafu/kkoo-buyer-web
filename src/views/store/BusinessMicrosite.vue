@@ -1063,12 +1063,12 @@ onMounted(load)
   }
 }
 .microsite-header__kicker {
-  margin: 0 0 0.35rem;
-  font-size: 0.68rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--microsite-accent, #F7A829) 85%, #fff);
+  color: color-mix(in srgb, var(--microsite-accent, #F7A829) 88%, #fff);
 }
 .microsite-header__title-row {
   display: flex;
@@ -1153,9 +1153,9 @@ onMounted(load)
   gap: 0.75rem;
 }
 .microsite-loyalty-banner__eyebrow {
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #f7a829;
 }
@@ -1283,12 +1283,12 @@ onMounted(load)
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.22rem 0.55rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 999px;
   background: linear-gradient(135deg, var(--microsite-accent, #F7A829) 0%, #e09520 100%);
-  color: #fff;
-  font-size: 0.68rem;
-  font-weight: 700;
+  color: #1A1423;
+  font-size: 0.75rem;
+  font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   box-shadow: 0 4px 14px color-mix(in srgb, var(--microsite-accent, #F7A829) 35%, transparent);
@@ -1421,35 +1421,38 @@ onMounted(load)
   margin: 0;
 }
 .menu-filter-label {
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--microsite-text-muted, #6B7280);
 }
 .menu-filter-select {
-  min-width: 9.5rem;
-  padding: 0.45rem 0.65rem;
+  min-width: 10rem;
+  min-height: 2.875rem;
+  padding: 0.6rem 0.85rem;
   border-radius: 10px;
   border: 1px solid var(--microsite-border);
   background: var(--microsite-surface, #fff);
   color: var(--microsite-text, #1F1B24);
-  font-size: 0.88rem;
+  font-size: 1rem;
+  font-weight: 500;
 }
 .menu-filter-clear {
   border: none;
   background: transparent;
-  color: var(--microsite-primary, #5C308F);
-  font-size: 0.85rem;
-  font-weight: 600;
+  color: var(--kkoo-primary-text, #5C308F);
+  font-size: 0.875rem;
+  font-weight: 700;
   cursor: pointer;
-  padding: 0.45rem 0.25rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.35rem;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 .menu-search-icon {
   position: absolute;
-  left: 0.75rem;
+  left: 0.85rem;
   top: 50%;
   transform: translateY(-50%);
   width: 1.2rem;
@@ -1459,10 +1462,12 @@ onMounted(load)
 }
 .menu-search-input {
   width: 100%;
-  padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+  min-height: 2.875rem;
+  padding: 0.6rem 2.5rem 0.6rem 2.6rem;
   border: 1px solid var(--microsite-border);
   border-radius: 10px;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 500;
   background: var(--microsite-surface, #fff);
   color: var(--microsite-text, #1F1B24);
 }
@@ -1519,13 +1524,16 @@ onMounted(load)
 }
 
 .menu-card-qty-btn {
-  width: 2rem;
-  height: 2rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 999px;
   border: none;
-  background: #1a1a1a;
-  color: #fff;
-  font-size: 1.1rem;
+  background: var(--kkoo-primary, #5C308F);
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  font-weight: 700;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -1534,7 +1542,7 @@ onMounted(load)
 }
 
 .menu-card-qty-btn:hover {
-  background: #333;
+  filter: brightness(1.08);
 }
 
 .menu-card-qty-value {
@@ -1660,11 +1668,12 @@ onMounted(load)
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-height: 2.5rem;
   border: none;
   background: transparent;
-  color: var(--microsite-primary, #5C308F);
-  font-size: 0.85rem;
-  font-weight: 600;
+  color: var(--kkoo-primary-text, #5C308F);
+  font-size: 0.875rem;
+  font-weight: 800;
   cursor: pointer;
 }
 .menu-filters-toggle .iconify {
@@ -1699,12 +1708,12 @@ onMounted(load)
   white-space: nowrap;
 }
 .menu-filter-count {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.12rem 0.45rem;
+  padding: 0.14rem 0.5rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--microsite-primary, #5C308F) 14%, var(--microsite-surface, #fff));
-  color: var(--microsite-primary-soft, var(--microsite-primary, #5C308F));
+  color: var(--kkoo-primary-text, #5C308F);
   border: 1px solid color-mix(in srgb, var(--microsite-primary, #5C308F) 18%, transparent);
 }
 .menu-filter-pill.active .menu-filter-count {
@@ -1791,12 +1800,12 @@ onMounted(load)
 }
 .menu-category-option-count {
   flex-shrink: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.1rem 0.4rem;
+  padding: 0.12rem 0.45rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--microsite-primary, #5C308F) 12%, var(--microsite-surface, #fff));
-  color: var(--microsite-primary-soft, var(--microsite-primary, #5C308F));
+  color: var(--kkoo-primary-text, #5C308F);
   border: 1px solid color-mix(in srgb, var(--microsite-primary, #5C308F) 16%, transparent);
 }
 .menu-category-option.active .menu-category-option-count {
@@ -1893,14 +1902,14 @@ onMounted(load)
   left: 0.75rem;
   z-index: 2;
   max-width: calc(100% - 1.5rem);
-  padding: 0.28rem 0.65rem;
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #fff;
-  background: color-mix(in srgb, var(--microsite-primary, #5C308F) 72%, #000 28%);
+  background: color-mix(in srgb, var(--microsite-primary, #5C308F) 78%, #000 22%);
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
@@ -1989,10 +1998,10 @@ onMounted(load)
 .menu-card-price-inline {
   flex-shrink: 0;
   font-family: var(--kkoo-font-primary, 'Poppins', sans-serif);
-  font-size: 1rem;
+  font-size: 1.025rem;
   font-weight: 800;
-  color: var(--microsite-primary, #5C308F);
-  line-height: 1.2;
+  color: var(--kkoo-primary-text, #5C308F);
+  line-height: 1.25;
   text-align: right;
 }
 .menu-card-row-actions {
@@ -2051,7 +2060,8 @@ onMounted(load)
   color: var(--microsite-text, #1F1B24);
 }
 .menu-card-desc {
-  font-size: 0.82rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
   margin: 0;
   line-height: 1.55;
   color: var(--microsite-text-muted, #6B7280);
@@ -2172,10 +2182,10 @@ onMounted(load)
 }
 .microsite-detail-title {
   font-size: 1.35rem;
-  font-weight: 700;
-  margin: 0 0 0.25rem 0;
+  font-weight: 800;
+  margin: 0 0 0.35rem 0;
   color: var(--microsite-text, #1F1B24);
-  line-height: 1.3;
+  line-height: 1.25;
 }
 .microsite-detail-category {
   margin: 0 0 0.5rem 0;
@@ -2194,14 +2204,15 @@ onMounted(load)
 }
 .microsite-detail-desc {
   font-size: 0.95rem;
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: 1.6;
   margin: 0 0 1rem 0;
   flex: 1;
 }
 .microsite-detail-price {
   font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--microsite-primary, #5C308F);
+  font-weight: 800;
+  color: var(--kkoo-primary-text, #5C308F);
   margin-bottom: 1rem;
 }
 .microsite-detail-actions {
@@ -2252,17 +2263,17 @@ onMounted(load)
 }
 
 .checkout-explainer__eyebrow {
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--microsite-primary-soft, var(--microsite-primary, #5C308F));
+  color: var(--kkoo-primary-text, #5C308F);
 }
 
 .checkout-explainer__title {
   font-size: clamp(1.45rem, 2vw, 2rem);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.18;
   color: var(--microsite-text, #1F1B24);
 }
 
@@ -2353,21 +2364,21 @@ onMounted(load)
   display: block;
   width: 100%;
   margin-bottom: 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--microsite-text-muted, #6B7280);
 }
 .microsite-footer-version {
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.5rem;
+  padding: 0.18rem 0.55rem;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  color: var(--microsite-primary, #5C308F);
+  color: var(--kkoo-primary-text, #5C308F);
   background: color-mix(in srgb, var(--microsite-primary, #5C308F) 10%, var(--microsite-surface, #fff));
   border: 1px solid color-mix(in srgb, var(--microsite-primary, #5C308F) 18%, transparent);
 }

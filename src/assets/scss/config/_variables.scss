@@ -41,10 +41,10 @@ $kkoo-primary-light: #7B46B3;
 $kkoo-secondary:  #F7A829;  // Vibrant energy orange
 $kkoo-success:   #10B981;
 $kkoo-error:      #EF4444;
-$kkoo-light-surface:        #F8F2EC;
-$kkoo-light-surface-variant:#F1E7DE;
-$kkoo-light-on-surface:     #1F1B24;
-$kkoo-light-on-surface-variant: #6B7280;
+$kkoo-light-surface:        #F7F3EE;
+$kkoo-light-surface-variant:#EFE9E1;
+$kkoo-light-on-surface:     #1A1423;
+$kkoo-light-on-surface-variant: #4E455C;
 
 // scss-docs-start color-variables
 $blue:    $kkoo-primary-light;
@@ -121,10 +121,10 @@ $colors: (
 
 // The contrast ratio to reach against white, to determine if color changes from "light" to "dark". Acceptable values for WCAG 2.0 are 3, 4.5 and 7.
 // See https://www.w3.org/TR/WCAG20/#visual-audio-contrast-contrast
-$min-contrast-ratio:   1.5;
+$min-contrast-ratio:   4.5;
 
 // Customize the light and dark text colors for use in our color contrast function.
-$color-contrast-dark:      $gray-900;
+$color-contrast-dark:      #1A1423;
 $color-contrast-light:     $white;
 
 // fusv-disable
@@ -462,8 +462,8 @@ $body-color:                $kkoo-light-on-surface;
 $body-text-align:           null;
 
 // Dark Mode (Kkoo dark theme)
-$body-dark-bg:              #0F0817;
-$body-dark-color:           #EDE9F5;
+$body-dark-bg:              #0E0A14;
+$body-dark-color:           #F5F2FA;
 
 $body-secondary-color:      $kkoo-light-on-surface-variant;
 $body-secondary-bg:         $white;
@@ -644,7 +644,7 @@ $font-family-code:            var(--#{$prefix}font-monospace);
 $font-size-root:              null;
 $font-size-base:              1rem; // Base body font (readability-first)
 $font-size-sm:                $font-size-base * 0.9;
-$font-size-lg:                1rem;
+$font-size-lg:                1.125rem;
 
 $font-weight-lighter:         lighter;
 $font-weight-light:           300;
@@ -656,18 +656,17 @@ $font-weight-bolder:          bolder;
 
 $font-weight-base:            $font-weight-normal;
 
-$line-height-base:            1.5;
-$line-height-sm:              1.25;
-$line-height-lg:              2;
+$line-height-base:            1.6;
+$line-height-sm:              1.35;
+$line-height-lg:              1.85;
 
-// Golden-ratio modular scale (readability-first)
-// Using steps roughly based on √φ (≈1.272) so text stays in comfortable ranges.
+// Bold & readable modular type scale
 $h1-font-size:                2.0625rem; // 33px
 $h2-font-size:                1.625rem;  // 26px
 $h3-font-size:                1.25rem;   // 20px
-$h4-font-size:                1rem;      // 16px
-$h5-font-size:                0.7875rem; // 12.6px
-$h6-font-size:                0.625rem;  // 10px
+$h4-font-size:                1.125rem;  // 18px
+$h5-font-size:                1rem;      // 16px
+$h6-font-size:                0.875rem;  // 14px
 // scss-docs-end font-variables
 
 // scss-docs-start font-sizes
@@ -685,8 +684,8 @@ $font-sizes: (
 $headings-margin-bottom:      10px; // $spacer
 $headings-font-family:        $font-family-secondary;
 $headings-font-style:         null;
-$headings-font-weight:        500;
-$headings-line-height:        1.1;
+$headings-font-weight:        700;
+$headings-line-height:        1.2;
 $headings-color:              var(--#{$prefix}headings-color);
 // scss-docs-end headings-variables
 
@@ -702,15 +701,15 @@ $display-font-sizes: (
 
 $display-font-family: $font-family-display;
 $display-font-style:  null;
-$display-font-weight: 300;
+$display-font-weight: 800;
 $display-line-height: $headings-line-height;
 // scss-docs-end display-headings
 
 // scss-docs-start type-variables
 $lead-font-size:              $font-size-base * 1.25;
-$lead-font-weight:            300;
+$lead-font-weight:            500;
 
-$small-font-size:             0.75rem;
+$small-font-size:             0.875rem;
 
 $sub-sup-font-size:           .75em;
 

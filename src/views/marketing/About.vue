@@ -235,35 +235,35 @@ const featuredCities = computed<CoverageCity[]>(() => {
 
 <style scoped>
 .about {
-  --about-gutter: clamp(1.25rem, 4.5vw, 3.25rem);
-  --about-max: 74rem;
+  --about-gutter: var(--lh-page-pad, clamp(1.25rem, 4.5vw, 3.25rem));
+  --about-max: var(--lh-content-max, 75rem);
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  color: var(--lh-text, #1a1a1a);
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
   background:
     radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--lh-accent, #f7a829) 14%, transparent), transparent 55%),
     radial-gradient(90% 60% at 100% 8%, color-mix(in srgb, var(--lh-primary, #5c308f) 16%, transparent), transparent 50%),
-    var(--lh-bg, #f2f2f2);
+    var(--kkoo-canvas, var(--lh-bg, #F7F3EE));
   overflow-x: clip;
 }
 
 .about-eyebrow {
   margin: 0 0 0.85rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--lh-eyebrow, #3b1a5a);
+  color: var(--kkoo-primary-text, var(--lh-eyebrow, #5C308F));
 }
 
 .about-text-link {
   display: inline-flex;
   margin-top: 1.25rem;
   font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--lh-primary, #5c308f);
+  font-size: 0.96rem;
+  color: var(--kkoo-primary-text, #5C308F);
   text-decoration: none;
   border-bottom: 2px solid color-mix(in srgb, var(--lh-accent, #f7a829) 80%, transparent);
-  padding-bottom: 0.1rem;
+  padding-bottom: 0.15rem;
   transition: color 180ms ease, border-color 180ms ease;
 }
 
@@ -338,11 +338,11 @@ const featuredCities = computed<CoverageCity[]>(() => {
 
 .about-open__place {
   margin: 0 0 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--lh-eyebrow, #3b1a5a);
+  color: var(--kkoo-primary-text, var(--lh-eyebrow, #5C308F));
   text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 70%, transparent);
   animation: about-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -352,9 +352,9 @@ const featuredCities = computed<CoverageCity[]>(() => {
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
   font-size: clamp(2.85rem, 10vw, 6.2rem);
   font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.9;
-  color: var(--lh-primary, #5c308f);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--kkoo-primary-text, #5C308F);
   text-shadow:
     0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 85%, transparent),
     0 10px 28px color-mix(in srgb, var(--lh-bg, #f2f2f2) 55%, transparent);
@@ -362,24 +362,25 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-open__title {
-  margin: 0.45rem 0 0;
-  max-width: 18ch;
+  margin: 0.5rem 0 0;
+  max-width: 20ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(1.55rem, 4vw, 2.65rem);
+  font-size: clamp(1.6rem, 4vw, 2.65rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
-  color: var(--lh-text, #1a1a1a);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
   text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 75%, transparent);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
 
 .about-open__lead {
-  margin: 0.75rem 0 0;
-  max-width: 38rem;
-  font-size: clamp(0.98rem, 1.55vw, 1.1rem);
-  line-height: 1.5;
-  color: var(--lh-text, #1a1a1a);
+  margin: 0.85rem 0 0;
+  max-width: 40rem;
+  font-size: clamp(1rem, 1.55vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.58;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
   text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 70%, transparent);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
 }
@@ -402,21 +403,22 @@ const featuredCities = computed<CoverageCity[]>(() => {
 
 .about-manifesto__title {
   margin: 0;
-  max-width: 22ch;
+  max-width: 24ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
   font-size: clamp(1.85rem, 4.8vw, 3.2rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.06;
-  color: var(--lh-text, #1a1a1a);
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .about-manifesto__body {
   margin: 1.35rem 0 0;
   max-width: 48rem;
   font-size: clamp(1rem, 1.8vw, 1.16rem);
-  line-height: 1.62;
-  color: var(--lh-text-muted, #3d3d3d);
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
 .about-facts {
@@ -439,25 +441,26 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-facts__item dt {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--lh-eyebrow, #3b1a5a);
-  margin-bottom: 0.4rem;
+  color: var(--kkoo-primary-text, var(--lh-eyebrow, #5C308F));
+  margin-bottom: 0.45rem;
 }
 
 .about-facts__item dd {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--lh-text, #1a1a1a);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .about-facts__item code {
-  font-size: 0.86em;
+  font-size: 0.88em;
   font-weight: 700;
-  color: var(--lh-primary, #5c308f);
+  color: var(--kkoo-primary-text, #5C308F);
 }
 
 /* —— INDEX RAIL —— */
@@ -484,21 +487,23 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-rail__head h2 {
-  margin: 0 0 0.75rem;
-  max-width: 18ch;
+  margin: 0 0 0.85rem;
+  max-width: 20ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
   font-size: clamp(1.8rem, 4vw, 2.75rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
   color: #fff;
 }
 
 .about-rail__head p {
   margin: 0;
   max-width: 38rem;
-  color: rgba(243, 238, 248, 0.88);
-  line-height: 1.55;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(245, 242, 250, 0.9);
+  line-height: 1.6;
 }
 
 .about-rail__list {
@@ -531,15 +536,16 @@ const featuredCities = computed<CoverageCity[]>(() => {
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
   font-size: clamp(2.2rem, 5.5vw, 3.6rem);
   font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.9;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   color: var(--lh-accent, #f7a829);
 }
 
 .about-rail__copy h3 {
-  margin: 0.2rem 0 0.45rem;
-  font-size: clamp(1.12rem, 2vw, 1.35rem);
-  font-weight: 700;
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.15rem, 2vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   color: #fff;
 }
@@ -547,8 +553,10 @@ const featuredCities = computed<CoverageCity[]>(() => {
 .about-rail__copy p {
   margin: 0;
   max-width: 34rem;
-  color: rgba(243, 238, 248, 0.86);
-  line-height: 1.55;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: rgba(245, 242, 250, 0.9);
+  line-height: 1.6;
 }
 
 @media (min-width: 900px) {
@@ -587,21 +595,23 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-trust__intro h2 {
-  margin: 0 0 0.75rem;
-  max-width: 14ch;
+  margin: 0 0 0.85rem;
+  max-width: 16ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
   font-size: clamp(1.8rem, 4vw, 2.7rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.06;
-  color: var(--lh-text, #1a1a1a);
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .about-trust__intro p {
   margin: 0;
-  color: var(--lh-text-muted, #3d3d3d);
-  line-height: 1.55;
-  max-width: 32rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  line-height: 1.62;
+  max-width: 34rem;
 }
 
 .about-trust__stack {
@@ -622,17 +632,20 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-trust__stack h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1.12rem;
-  font-weight: 700;
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.28;
   letter-spacing: -0.02em;
-  color: var(--lh-text, #1a1a1a);
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .about-trust__stack p {
   margin: 0;
-  color: var(--lh-text-muted, #3d3d3d);
-  line-height: 1.55;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  line-height: 1.6;
 }
 
 /* —— CITIES PULSE —— */
@@ -656,20 +669,22 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-pulse__copy h2 {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.75rem;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
   font-size: clamp(1.7rem, 3.5vw, 2.35rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
-  color: var(--lh-text, #1a1a1a);
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .about-pulse__copy p {
   margin: 0;
-  color: var(--lh-text-muted, #3d3d3d);
-  line-height: 1.55;
-  max-width: 32rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  line-height: 1.62;
+  max-width: 34rem;
 }
 
 .about-pulse__board {
@@ -699,8 +714,9 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-pulse__city small {
-  font-size: 0.78rem;
-  color: var(--lh-text-muted, #555);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
 .about-pulse__dot {
@@ -722,14 +738,14 @@ const featuredCities = computed<CoverageCity[]>(() => {
 
 .about-pulse__board em {
   font-style: normal;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 0.25rem 0.6rem;
+  padding: 0.28rem 0.65rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--lh-accent, #f7a829) 18%, transparent);
-  color: var(--lh-text, #1a1a1a);
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
   white-space: nowrap;
 }
 
@@ -746,20 +762,22 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-press__head h2 {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.75rem;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
   font-size: clamp(1.7rem, 3.6vw, 2.4rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
-  color: var(--lh-text, #1a1a1a);
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .about-press__head p {
   margin: 0;
-  max-width: 40rem;
-  color: var(--lh-text-muted, #3d3d3d);
-  line-height: 1.55;
+  max-width: 42rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  line-height: 1.62;
 }
 
 .about-press__grid {
@@ -795,17 +813,19 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-press__card h3 {
-  margin: 0.2rem 0 0;
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--lh-text, #1a1a1a);
+  margin: 0.25rem 0 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .about-press__card p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--lh-text-muted, #3d3d3d);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
   flex: 1;
 }
 
@@ -813,10 +833,10 @@ const featuredCities = computed<CoverageCity[]>(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 0.35rem;
-  font-size: 0.9rem;
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--lh-primary, #5c308f);
+  color: var(--kkoo-primary-text, #5C308F);
   text-decoration: none;
   word-break: break-word;
 }
@@ -841,33 +861,35 @@ const featuredCities = computed<CoverageCity[]>(() => {
 }
 
 .about-join h2 {
-  margin: 0 0 0.75rem;
-  max-width: 18ch;
+  margin: 0 0 0.85rem;
+  max-width: 20ch;
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
   font-size: clamp(1.85rem, 4.6vw, 3rem);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-  color: var(--lh-text, #1a1a1a);
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .about-join > p {
   margin: 0;
-  max-width: 38rem;
-  color: var(--lh-text-muted, #3d3d3d);
-  line-height: 1.55;
+  max-width: 40rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  line-height: 1.62;
 }
 
 .about-join__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: 0.85rem;
+  margin-top: 1.6rem;
 }
 
-.about-join__legal {
-  margin-top: 1.75rem !important;
-  font-size: 0.85rem;
+.about-join > p.about-join__legal {
+  margin-top: 1.75rem;
+  font-size: 0.875rem;
 }
 
 .about-join :deep(.about-join__ghost.lh-btn--ghost) {

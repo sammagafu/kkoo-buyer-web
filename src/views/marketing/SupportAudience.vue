@@ -328,59 +328,61 @@ const activeConfig = computed(() => audienceConfigs[audience.value])
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
 .sa-faq-card {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 1rem;
+  gap: 1.15rem;
   align-items: start;
 }
 
 .sa-faq-card__num {
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: var(--lh-accent, #f7a829);
+  color: var(--kkoo-accent-text, #945200);
   padding-top: 0.15rem;
 }
 
 .sa-faq-card__body {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .sa-faq-card__body h2 {
   margin: 0;
-  font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+  font-size: clamp(1.08rem, 1.8vw, 1.22rem);
   font-weight: 800;
   line-height: 1.3;
-  color: var(--lh-text, #1a1a1a);
+  letter-spacing: -0.015em;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .sa-faq-card__body p {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--lh-text-muted, #4a4a4a);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
 .sa-faq-card__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.1rem;
-  margin-top: 0.25rem;
+  gap: 0.55rem 1.2rem;
+  margin-top: 0.3rem;
 }
 
 .sa-policy-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.85rem;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--lh-primary, #5c308f);
+  color: var(--kkoo-primary-text, #5C308F);
   text-decoration: none;
 }
 

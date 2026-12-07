@@ -12,54 +12,33 @@
 // ============================================================================
 
 .lp-section {
-  padding: $kkoo-spacing-3xl $kkoo-spacing-md;
-
-  @media (min-width: $kkoo-breakpoint-md) {
-    padding: $kkoo-spacing-4xl $kkoo-spacing-2xl;
-  }
-
-  @media (min-width: $kkoo-breakpoint-lg) {
-    padding: $kkoo-spacing-4xl $kkoo-spacing-xl;
-  }
+  padding: clamp(3rem, 5.5vw, 5rem) clamp(1.25rem, 3.2vw, 2.5rem);
 }
 
 // Section with custom spacing
 .lp-section--compact {
-  padding: $kkoo-spacing-2xl $kkoo-spacing-md;
-
-  @media (min-width: $kkoo-breakpoint-md) {
-    padding: $kkoo-spacing-3xl $kkoo-spacing-2xl;
-  }
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3.2vw, 2.5rem);
 }
 
 .lp-section--spacious {
-  padding: $kkoo-spacing-4xl $kkoo-spacing-md;
-
-  @media (min-width: $kkoo-breakpoint-md) {
-    padding: $kkoo-spacing-5xl $kkoo-spacing-2xl;
-  }
+  padding: clamp(3.5rem, 6vw, 5rem) clamp(1.25rem, 3.2vw, 2.5rem);
 }
 
 // Hero section specific spacing
 .lp-hero-section {
-  padding: $kkoo-spacing-3xl $kkoo-spacing-md;
-  min-height: clamp(60vh, 80vw, 80vh);
+  padding: clamp(3rem, 5.5vw, 5rem) clamp(1.25rem, 3.2vw, 2.5rem);
+  min-height: clamp(55vh, 72vw, 76vh);
   display: flex;
   align-items: center;
 
   @media (min-width: $kkoo-breakpoint-md) {
-    padding: $kkoo-spacing-4xl $kkoo-spacing-2xl;
     min-height: auto;
   }
 }
 
 // Container for section content
 .section-heading {
-  margin-bottom: $kkoo-spacing-3xl;
-
-  @media (min-width: $kkoo-breakpoint-md) {
-    margin-bottom: $kkoo-spacing-4xl;
-  }
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
 }
 
 // Grid gaps
@@ -89,15 +68,7 @@
 
 // Card internal spacing
 .lp-card {
-  padding: $kkoo-spacing-lg;
-
-  @media (min-width: $kkoo-breakpoint-md) {
-    padding: $kkoo-spacing-2xl;
-  }
-
-  @media (min-width: $kkoo-breakpoint-lg) {
-    padding: $kkoo-spacing-2xl $kkoo-spacing-3xl;
-  }
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
 }
 
 // Content spacing utilities
@@ -116,63 +87,63 @@
 .lp-display-1 {
   font-size: clamp(2rem, 6vw, 3rem);
   font-weight: $kkoo-font-extrabold;
-  line-height: $kkoo-line-height-tight;
-  letter-spacing: $kkoo-letter-spacing-tight;
-  color: $kkoo-text-dark;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--kkoo-ink, #1A1423);
   text-wrap: balance;
 }
 
 .lp-display-2 {
   font-size: clamp(1.75rem, 5vw, 2.5rem);
-  font-weight: $kkoo-font-bold;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: $kkoo-text-dark;
+  font-weight: $kkoo-font-extrabold;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--kkoo-ink, #1A1423);
   text-wrap: balance;
 }
 
 .lp-h1 {
-  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
-  font-weight: $kkoo-font-bold;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: $kkoo-text-dark;
+  font-size: clamp(1.85rem, 3vw + 1rem, 2.65rem);
+  font-weight: $kkoo-font-extrabold;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--kkoo-ink, #1A1423);
   text-wrap: balance;
   margin-bottom: $kkoo-spacing-lg;
 }
 
 .lp-h2 {
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
   font-weight: $kkoo-font-bold;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: $kkoo-text-dark;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--kkoo-ink, #1A1423);
   text-wrap: balance;
   margin-bottom: $kkoo-spacing-md;
 }
 
 .lp-h3 {
   font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-  font-weight: $kkoo-font-semibold;
-  line-height: 1.4;
-  letter-spacing: 0;
-  color: $kkoo-text-dark;
+  font-weight: $kkoo-font-bold;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--kkoo-ink, #1A1423);
   margin-bottom: $kkoo-spacing-md;
 }
 
 .lp-h4 {
   font-size: $kkoo-font-size-lg;
-  font-weight: $kkoo-font-semibold;
-  line-height: 1.4;
-  color: $kkoo-text-dark;
+  font-weight: $kkoo-font-bold;
+  line-height: 1.3;
+  color: var(--kkoo-ink, #1A1423);
   margin-bottom: $kkoo-spacing-sm;
 }
 
 .lp-subtitle {
   font-size: clamp(1rem, 0.55vw + 0.9rem, 1.125rem);
-  font-weight: $kkoo-font-regular;
-  line-height: $kkoo-line-height-relaxed;
-  color: #666;
+  font-weight: $kkoo-font-medium;
+  line-height: 1.6;
+  color: var(--kkoo-text-muted, #4E455C);
   max-width: 65ch;
   margin-bottom: 0;
 }
@@ -180,23 +151,23 @@
 .lp-body {
   font-size: $kkoo-font-size-base;
   font-weight: $kkoo-font-regular;
-  line-height: $kkoo-line-height-relaxed;
-  color: #666;
+  line-height: 1.6;
+  color: var(--kkoo-text-muted, #4E455C);
 }
 
 .lp-body-sm {
   font-size: $kkoo-font-size-sm;
-  font-weight: $kkoo-font-regular;
-  line-height: 1.6;
-  color: #888;
+  font-weight: $kkoo-font-medium;
+  line-height: 1.55;
+  color: var(--kkoo-text-muted, #4E455C);
 }
 
 .lp-kicker {
-  font-size: $kkoo-font-size-xs;
-  font-weight: $kkoo-font-bold;
+  font-size: 0.8125rem;
+  font-weight: $kkoo-font-extrabold;
   text-transform: uppercase;
-  letter-spacing: $kkoo-letter-spacing-wider;
-  color: $kkoo-primary;
+  letter-spacing: 0.07em;
+  color: var(--kkoo-primary-text, #5C308F);
   margin-bottom: $kkoo-spacing-sm;
 }
 
@@ -291,15 +262,17 @@
   }
 }
 
-// Accent Button - Alternative primary (gold)
+// Accent Button - Alternative primary (gold with WCAG AAA dark ink: 10.1:1)
 .lp-btn--accent {
   background: $kkoo-gradient-accent;
-  color: white;
+  color: #1A1423;
+  font-weight: $kkoo-font-bold;
   font-size: $kkoo-font-size-base;
   padding: $kkoo-spacing-md $kkoo-spacing-2xl;
   min-height: 44px;
 
   &:hover:not(:disabled) {
+    color: #1A1423;
     box-shadow: $kkoo-shadow-accent;
     transform: translateY(-2px);
   }
@@ -351,10 +324,10 @@
 // ============================================================================
 
 .lp-card {
-  background: white;
-  border-radius: $kkoo-radius-lg;
-  padding: $kkoo-spacing-2xl;
-  border: 1px solid rgba($kkoo-primary, 0.08);
+  background: var(--kkoo-surface, #FFFFFF);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--kkoo-border, rgba(31, 20, 46, 0.11));
 
   // Subtle shadow - premium, not overdone
   box-shadow: $kkoo-shadow-xs;
@@ -365,10 +338,6 @@
   &:hover {
     box-shadow: $kkoo-shadow-md;
     transform: translateY(-2px);
-  }
-
-  @media (max-width: $kkoo-breakpoint-md) {
-    padding: $kkoo-spacing-lg;
   }
 }
 
@@ -382,10 +351,10 @@
 
 // Service Card Premium Styling
 .lp-service-card {
-  background: white;
-  border-radius: $kkoo-radius-lg;
-  padding: $kkoo-spacing-2xl;
-  border: 1px solid rgba($kkoo-primary, 0.08);
+  background: var(--kkoo-surface, #FFFFFF);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--kkoo-border, rgba(31, 20, 46, 0.11));
   box-shadow: $kkoo-shadow-xs;
   transition: all $kkoo-transition-slow;
   text-decoration: none;
@@ -416,22 +385,23 @@
 .lp-service-card__title {
   font-size: $kkoo-font-size-lg;
   font-weight: $kkoo-font-bold;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-ink, #1A1423);
   margin-bottom: $kkoo-spacing-sm;
-  line-height: $kkoo-line-height-tight;
+  line-height: 1.28;
 }
 
 .lp-service-card__desc {
-  font-size: $kkoo-font-size-sm;
-  color: #666;
-  line-height: $kkoo-line-height-relaxed;
+  font-size: 0.9375rem;
+  font-weight: $kkoo-font-medium;
+  color: var(--kkoo-text-muted, #4E455C);
+  line-height: 1.55;
   margin-bottom: $kkoo-spacing-lg;
   flex-grow: 1;
 }
 
 .lp-service-card__cta {
-  color: $kkoo-primary;
-  font-weight: $kkoo-font-semibold;
+  color: var(--kkoo-primary-text, #5C308F);
+  font-weight: $kkoo-font-bold;
   display: inline-flex;
   align-items: center;
   gap: $kkoo-spacing-xs;
@@ -444,19 +414,15 @@
 
 // Feature/Summary Card styling
 .summary-card {
-  padding: $kkoo-spacing-2xl;
-  border-radius: $kkoo-radius-lg;
-  border: 1px solid rgba($kkoo-primary, 0.12);
-  background: linear-gradient(180deg, rgba($kkoo-primary, 0.04), rgba($kkoo-primary, 0.02));
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border-radius: 1.25rem;
+  border: 1px solid var(--kkoo-border, rgba(31, 20, 46, 0.11));
+  background: var(--kkoo-surface, #FFFFFF);
   transition: all $kkoo-transition-slow;
 
   &:hover {
     box-shadow: $kkoo-shadow-sm;
     transform: translateY(-2px);
-  }
-
-  @media (max-width: $kkoo-breakpoint-md) {
-    padding: $kkoo-spacing-lg;
   }
 }
 
@@ -468,7 +434,7 @@
   height: 2.25rem;
   border-radius: 9999px;
   background: rgba($kkoo-primary, 0.12);
-  color: $kkoo-primary;
+  color: var(--kkoo-primary-text, #5C308F);
   font-weight: $kkoo-font-bold;
   font-size: $kkoo-font-size-sm;
   margin-bottom: $kkoo-spacing-md;
@@ -477,15 +443,17 @@
 .summary-card h3 {
   font-size: $kkoo-font-size-lg;
   font-weight: $kkoo-font-bold;
+  line-height: 1.28;
   margin-bottom: $kkoo-spacing-sm;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-ink, #1A1423);
 }
 
 .summary-card p {
   margin: 0;
-  color: #666;
-  line-height: $kkoo-line-height-relaxed;
-  font-size: $kkoo-font-size-sm;
+  color: var(--kkoo-text-muted, #4E455C);
+  line-height: 1.55;
+  font-size: 0.9375rem;
+  font-weight: $kkoo-font-medium;
 }
 
 // ============================================================================
@@ -574,27 +542,29 @@
 // Section copy max width for readability
 .section-copy {
   font-size: $kkoo-font-size-base;
-  line-height: $kkoo-line-height-relaxed;
-  color: #666;
+  font-weight: $kkoo-font-medium;
+  line-height: 1.6;
+  color: var(--kkoo-text-muted, #4E455C);
   max-width: 64ch;
   margin-bottom: 0;
 }
 
 .section-kicker {
   text-transform: uppercase;
-  letter-spacing: $kkoo-letter-spacing-wider;
-  font-size: $kkoo-font-size-xs;
-  font-weight: $kkoo-font-bold;
-  color: $kkoo-primary;
+  letter-spacing: 0.07em;
+  font-size: 0.8125rem;
+  font-weight: $kkoo-font-extrabold;
+  color: var(--kkoo-primary-text, #5C308F);
   margin-bottom: $kkoo-spacing-sm;
 }
 
 .section-title {
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
-  font-weight: $kkoo-font-bold;
-  line-height: 1.1;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: $kkoo-font-extrabold;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
   margin-bottom: $kkoo-spacing-md;
-  color: $kkoo-text-dark;
+  color: var(--kkoo-ink, #1A1423);
   text-wrap: balance;
 }
 
@@ -603,7 +573,7 @@
 // ============================================================================
 
 .lp-accent {
-  color: $kkoo-primary;
+  color: var(--kkoo-primary-text, #5C308F);
   display: block;
 
   @media (min-width: $kkoo-breakpoint-lg) {
@@ -612,7 +582,7 @@
 }
 
 .lp-accent--gold {
-  color: $kkoo-accent;
+  color: var(--kkoo-accent-text, #945200);
 }
 
 // ============================================================================
@@ -642,48 +612,46 @@
 }
 
 // ============================================================================
-// DARK MODE SUPPORT
+// DARK MODE SUPPORT (unified dark plum tokens)
 // ============================================================================
 
 html[data-bs-theme='dark'] {
   .lp-card,
   .lp-service-card,
   .summary-card {
-    background: #1e293b;
-    border-color: rgba(255, 255, 255, 0.1);
+    background: var(--kkoo-surface, #171220);
+    border-color: var(--kkoo-border, rgba(235, 224, 255, 0.10));
   }
 
+  .lp-display-1, .lp-display-2,
   .lp-h1, .lp-h2, .lp-h3, .lp-h4,
   .section-title,
   .summary-card h3 {
-    color: #f1f5f9;
+    color: var(--kkoo-ink, #F5F2FA);
   }
 
   .lp-subtitle, .lp-body, .lp-body-sm,
   .section-copy,
-  .summary-card p {
-    color: #cbd5e1;
+  .summary-card p,
+  .lp-service-card__desc {
+    color: var(--kkoo-text-muted, #C2B8D1);
   }
 
   .lp-kicker,
   .section-kicker {
-    color: $kkoo-accent-light;
-  }
-
-  .lp-service-card__desc {
-    color: #cbd5e1;
+    color: var(--kkoo-accent-text, #F9B84A);
   }
 
   .lp-service-card__cta {
-    color: $kkoo-accent-light;
+    color: var(--kkoo-primary-text, #D4B4F7);
   }
 
   .lp-section--primary-gradient {
-    background: linear-gradient(135deg, rgba($kkoo-primary, 0.15), rgba($kkoo-primary, 0.08));
+    background: linear-gradient(135deg, rgba($kkoo-primary, 0.16), rgba($kkoo-primary, 0.08));
   }
 
   .summary-index {
-    background: rgba($kkoo-primary, 0.2);
-    color: $kkoo-accent-light;
+    background: rgba(212, 180, 247, 0.16);
+    color: var(--kkoo-primary-text, #D4B4F7);
   }
 }
