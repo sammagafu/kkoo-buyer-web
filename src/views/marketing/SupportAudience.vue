@@ -1,50 +1,45 @@
 <template>
   <MarketingLayout>
-    <!-- Hero + Role Switcher -->
+    <!-- 1. Open Editorial Hero + Text-Underline Role Switcher -->
     <section class="lh-ed-section lh-ed-section--hero">
       <div class="lh-ed-page">
-        <div class="sa-head">
-          <p class="lh-ed-kicker">
-            <Icon :icon="activeConfig.icon" width="16" height="16" aria-hidden="true" />
-            <span>Help Center · {{ activeConfig.badge }}</span>
-          </p>
-          <h1 class="lh-ed-h1">{{ activeConfig.title }}</h1>
-          <p class="lh-ed-lead">{{ activeConfig.lead }}</p>
-
-          <nav class="lh-ed-chips sa-switcher" aria-label="Switch help audience">
-            <RouterLink
-              v-for="tab in audienceTabs"
-              :key="tab.key"
-              :to="{ name: tab.routeName }"
-              class="lh-ed-chip sa-switcher__link"
-              :class="{ 'is-active': audience === tab.key }"
-            >
-              {{ tab.label }}
-            </RouterLink>
-          </nav>
+        <div class="lh-ed-hero lh-ed-hero--typo">
+          <div class="lh-ed-hero__copy">
+            <p class="lh-kicker">Help Center · {{ activeConfig.badge }}</p>
+            <h1 class="lh-ed-h1">{{ activeConfig.title }}</h1>
+            <p class="lh-ed-lead">{{ activeConfig.lead }}</p>
+          </div>
         </div>
+
+        <nav class="lh-ed-underline-tabs sa-switcher" aria-label="Switch help audience">
+          <RouterLink
+            v-for="tab in audienceTabs"
+            :key="tab.key"
+            :to="{ name: tab.routeName }"
+            class="lh-ed-underline-tab"
+            :class="{ 'is-active': audience === tab.key }"
+          >
+            {{ tab.label }}
+          </RouterLink>
+        </nav>
       </div>
     </section>
 
-    <!-- Expanded Dar-Specific FAQs -->
-    <section class="lh-ed-section">
+    <!-- 2. Borderless Hairline FAQ Rows -->
+    <section class="lh-ed-section sa-faq-section">
       <div class="lh-ed-page">
         <ol class="sa-faq-list">
-          <li
-            v-for="(item, index) in activeConfig.faqs"
-            :key="item.q"
-            class="lh-ed-surface-card sa-faq-card"
-          >
-            <span class="sa-faq-card__num" aria-hidden="true">0{{ index + 1 }}</span>
-            <div class="sa-faq-card__body">
+          <li v-for="(item, index) in activeConfig.faqs" :key="item.q" class="sa-faq-row">
+            <span class="sa-faq-row__num" aria-hidden="true">0{{ index + 1 }}</span>
+            <div class="sa-faq-row__body">
               <h2>{{ item.q }}</h2>
               <p>{{ item.a }}</p>
-              <div v-if="item.links && item.links.length > 0" class="sa-faq-card__links">
+              <div v-if="item.links && item.links.length > 0" class="sa-faq-row__links">
                 <RouterLink
                   v-for="link in item.links"
                   :key="link.to"
                   :to="link.to"
-                  class="sa-policy-link"
+                  class="lh-ed-text-link"
                 >
                   {{ link.label }}
                   <Icon icon="solar:arrow-right-linear" width="14" height="14" aria-hidden="true" />
@@ -53,26 +48,33 @@
             </div>
           </li>
         </ol>
+      </div>
+    </section>
 
-        <!-- Action Bar -->
-        <div class="lh-dark-band sa-cta-band">
-          <div class="sa-cta-band__copy">
-            <p class="lh-ed-kicker lh-ed-kicker--on-dark">Still need help?</p>
-            <h2 class="lh-ed-h2">{{ activeConfig.ctaHeading }}</h2>
-            <p class="lh-ed-sub">
+    <!-- 3. ONE Closing CTA Panel -->
+    <section class="lh-ed-section">
+      <div class="lh-ed-page">
+        <div class="lh-cta__panel">
+          <div class="lh-cta__copy">
+            <p class="lh-cta__kicker">Still need help?</p>
+            <h2 class="lh-cta__title">{{ activeConfig.ctaHeading }}</h2>
+            <p class="lh-cta__lead">
               Our Dar es Salaam desk is available {{ companyLegal.supportHours }} on WhatsApp
               ({{ companyLegal.supportPhoneDisplay }}) or via tracked Help Center tickets.
             </p>
           </div>
-          <div class="sa-cta-band__actions">
-            <LhButton as="router-link" :to="activeConfig.ctaTo" variant="on-dark" size="lg" with-well>
+          <div class="lh-cta__actions">
+            <LhButton as="router-link" :to="activeConfig.ctaTo" variant="on-dark" size="lg" with-arrow>
               {{ activeConfig.ctaLabel }}
             </LhButton>
-            <LhButton as="router-link" :to="{ name: 'pages.support' }" variant="secondary" size="lg">
+            <LhButton
+              as="router-link"
+              :to="{ name: 'pages.support' }"
+              variant="ghost"
+              size="lg"
+              class="lh-cta__ghost"
+            >
               All Support &amp; Tickets
-            </LhButton>
-            <LhButton as="router-link" :to="{ name: 'pages.community' }" variant="ghost" size="lg" class="sa-ghost-on-dark">
-              Community Board
             </LhButton>
           </div>
         </div>
@@ -100,7 +102,6 @@ interface FaqItem {
 
 interface AudienceConfig {
   badge: string
-  icon: string
   title: string
   lead: string
   ctaHeading: string
@@ -129,9 +130,8 @@ const audience = computed<AudienceKey>(() => {
 const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
   buyers: {
     badge: 'Buyers · Dar es Salaam',
-    icon: 'solar:bag-smile-bold',
     title: 'Buyer Help & FAQs',
-    lead: 'Answers on Selcom escrow, 24-hour refunds, EV bike & tricycle waves, 10% off online rides, and account deletion in Dar es Salaam.',
+    lead: 'Answers on Selcom escrow, 24-hour refunds, EV bike and tricycle waves, 10% off online rides, and account deletion in Dar es Salaam.',
     ctaHeading: 'Ready to shop Dar with zero scam risk?',
     ctaLabel: 'Browse Marketplace',
     ctaTo: buyerRoutes.marketplace,
@@ -141,7 +141,7 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
         a: 'When you pay online via M-Pesa, Airtel Money, Mixx by Yas, or card through Selcom, your TZS payment is protected until delivery is confirmed. If an item arrives wrong, damaged, or missing, report it in Order History within 24 hours of delivery so our team can verify and refund you.',
         links: [
           { to: '/refund-policy', label: 'Read Refund Policy' },
-          { to: '/safety', label: 'See Safety Pillars' },
+          { to: '/safety', label: 'See Safety Standards' },
         ],
       },
       {
@@ -179,7 +179,6 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
   },
   sellers: {
     badge: 'Sellers & Shops · Dar es Salaam',
-    icon: 'solar:shop-2-bold',
     title: 'Seller Help & FAQs',
     lead: 'Launch your free yourshop.kkooapp.co.tz storefront with 0% microsite commission for 90 days, synced counter Point of Sale, and Selcom TZS payouts.',
     ctaHeading: 'Launch your free Dar es Salaam storefront today.',
@@ -217,7 +216,7 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
         q: 'What happens if a buyer opens a 24-hour delivery dispute?',
         a: 'Our dispute desk checks your packing confirmation, rider pickup record, delivery PIN/OTP, and photo proof before issuing any decision under our Terms of Use and Refund Policy.',
         links: [
-          { to: '/safety', label: 'See Seller Safety & Governance' },
+          { to: '/safety', label: 'See Safety Standards' },
           { to: '/support#support-ticket', label: 'Open a Seller Ticket' },
         ],
       },
@@ -225,9 +224,8 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
   },
   riders: {
     badge: 'Riders & Drivers · Dar es Salaam',
-    icon: 'solar:scooter-bold',
     title: 'Rider & Driver Help',
-    lead: 'Drive your own Bodaboda, Bajaj, or Car — or join our owned electric bike & tricycle fleet across Dar es Salaam with clear TZS payouts.',
+    lead: 'Drive your own Bodaboda, Bajaj, or Car — or join our owned electric bike and tricycle fleet across Dar es Salaam with clear TZS payouts.',
     ctaHeading: 'Ready to ride and earn across Dar es Salaam?',
     ctaLabel: 'Apply as a Rider',
     ctaTo: buyerRoutes.courier,
@@ -258,7 +256,7 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
         q: 'What safety tools protect me on the road?',
         a: 'Every trip includes live GPS, verified pickup/drop-off PINs, in-app 112 Emergency SOS, and the right to cancel an unsafe stop and alert our Dar es Salaam safety desk immediately.',
         links: [
-          { to: '/safety', label: 'Read Rider Safety Standards' },
+          { to: '/safety', label: 'Read Safety Standards' },
           { to: '/child-safety', label: 'Child Safety Standards' },
         ],
       },
@@ -266,7 +264,6 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
   },
   restaurants: {
     badge: 'Restaurants & Kitchens · Dar es Salaam',
-    icon: 'solar:chef-hat-bold',
     title: 'Restaurant Partner Help',
     lead: 'Bring your Dar es Salaam kitchen online with a free menu microsite, 0% microsite commission for 90 days, synced Point of Sale, and hot EV delivery.',
     ctaHeading: 'List your restaurant or kitchen on KkooApp.',
@@ -311,111 +308,60 @@ const activeConfig = computed(() => audienceConfigs[audience.value])
 </script>
 
 <style scoped>
-.sa-head {
-  max-width: 46rem;
-}
-
 .sa-switcher {
-  margin-top: 1.4rem;
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
-.sa-switcher__link {
-  text-decoration: none;
+.sa-faq-section {
+  padding-top: 0;
 }
 
 .sa-faq-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 1.2rem;
 }
 
-.sa-faq-card {
+.sa-faq-row {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.15rem;
-  align-items: start;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.15rem) 0;
+  border-bottom: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
+  align-items: baseline;
 }
 
-.sa-faq-card__num {
+.sa-faq-row__num {
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--kkoo-accent-text, #945200);
-  padding-top: 0.15rem;
 }
 
-.sa-faq-card__body {
-  display: grid;
-  gap: 0.6rem;
-}
-
-.sa-faq-card__body h2 {
+.sa-faq-row__body h2 {
   margin: 0;
-  font-size: clamp(1.08rem, 1.8vw, 1.22rem);
+  font-family: var(--lh-font-display, 'Poppins', sans-serif);
+  font-size: clamp(1.125rem, 1.9vw, 1.325rem);
   font-weight: 800;
   line-height: 1.3;
-  letter-spacing: -0.015em;
-  color: var(--kkoo-ink, var(--lh-text, #1A1423));
+  color: var(--lh-text, #1A1423);
 }
 
-.sa-faq-card__body p {
-  margin: 0;
-  font-size: 0.98rem;
+.sa-faq-row__body p {
+  margin: 0.65rem 0 0;
+  font-size: 0.975rem;
   font-weight: 500;
   line-height: 1.65;
-  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  color: var(--lh-text-muted, #4E455C);
+  max-width: 66ch;
 }
 
-.sa-faq-card__links {
+.sa-faq-row__links {
+  margin-top: 0.85rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem 1.2rem;
-  margin-top: 0.3rem;
-}
-
-.sa-policy-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--kkoo-primary-text, #5C308F);
-  text-decoration: none;
-}
-
-.sa-policy-link:hover {
-  text-decoration: underline;
-}
-
-.sa-cta-band {
-  margin-top: clamp(2rem, 4vw, 3rem);
-  display: grid;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-@media (min-width: 860px) {
-  .sa-cta-band {
-    grid-template-columns: minmax(0, 1.15fr) auto;
-  }
-}
-
-.sa-cta-band__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-}
-
-.sa-cta-band :deep(.sa-ghost-on-dark.lh-btn--ghost) {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-:global([data-bs-theme='dark']) .sa-policy-link {
-  color: var(--lh-accent, #f7a829);
+  gap: 0.75rem 1.5rem;
+  font-size: 0.9rem;
 }
 </style>

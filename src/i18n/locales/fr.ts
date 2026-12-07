@@ -1371,8 +1371,6 @@ export default {
     footerWhisper4: 'Marketplace · Eats · Rides — même couche de confiance.',
     footerWhisper5: 'Conçu pour l\'Afrique de l\'Est, pas pour une démo californienne.',
     footerEasterEgg: 'Panier secret trouvé. Merci d\'être allé jusqu\'ici.',
-    footerDevelopedBy: 'Développé par',
-    footerAgencyName: 'Neotelabs Creative Limited',
     ifYouShopLabel: 'APP ACHETEURS',
     ifYouShopHeadline: 'Achetez en confiance du paiement à la livraison.',
     ifYouShopHeadline1: 'Achetez en confiance',

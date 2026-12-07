@@ -1,112 +1,65 @@
 <template>
   <MarketingLayout>
-    <!-- Editorial Hero + Live Dar es Salaam Delivery Model Overview -->
+    <!-- 1. Open Typographic Editorial Hero -->
     <section class="lh-ed-section lh-ed-section--hero">
       <div class="lh-ed-page">
-        <div class="lh-ed-hero-shell">
-          <div class="lh-ed-hero-grid">
-            <div class="lh-ed-hero-copy">
-              <p class="lh-ed-kicker">
-                <Icon icon="solar:map-point-bold" width="16" height="16" aria-hidden="true" />
-                <span>Coverage &amp; Expansion · Tanzania &amp; East Africa</span>
-              </p>
-              <h1 class="lh-ed-h1">
-                Built dense in Dar es Salaam first — expanding city by city.
-              </h1>
-              <p class="lh-ed-lead">
-                Fast Express delivery by owned EV e-bikes &amp; local riders, affordable scheduled EV
-                tricycle waves (10:00, 14:00, 17:30 EAT), and Bodaboda/Bajaj/Car rides across Dar es Salaam.
-              </p>
-              <div class="lh-ed-actions">
-                <LhButton as="a" href="#dar-zones" variant="primary" size="lg" with-well>
-                  Check Your Neighborhood
-                </LhButton>
-                <LhButton as="a" href="#city-waitlist" variant="secondary" size="lg">
-                  Request Your City
-                </LhButton>
-              </div>
-              <div class="lh-ed-assurance">
-                <span class="lh-ed-assurance__item">
-                  <Icon icon="solar:bolt-bold" width="16" height="16" aria-hidden="true" />
-                  EV Bike Express (&lt;45 min)
-                </span>
-                <span class="lh-ed-assurance__item">
-                  <Icon icon="solar:clock-circle-bold" width="16" height="16" aria-hidden="true" />
-                  3 Daily EV Tricycle Waves
-                </span>
-              </div>
+        <div class="lh-ed-hero lh-ed-hero--typo">
+          <div class="lh-ed-hero__copy">
+            <p class="lh-kicker">Coverage &amp; Expansion · Tanzania &amp; East Africa</p>
+            <h1 class="lh-ed-h1">
+              Built dense in Dar es Salaam first — expanding city by city.
+            </h1>
+            <p class="lh-ed-lead">
+              Express delivery by owned electric e-bikes and local riders, affordable scheduled EV
+              tricycle waves at 10:00, 14:00, and 17:30 EAT, and Bodaboda, Bajaj, and Car rides
+              across Dar es Salaam.
+            </p>
+            <div class="lh-ed-actions">
+              <LhButton as="a" href="#dar-zones" variant="primary" size="lg" with-well>
+                Check Your Neighborhood
+              </LhButton>
+              <LhButton as="a" href="#city-waitlist" variant="ghost" size="lg">
+                Request Your City
+              </LhButton>
             </div>
-
-            <!-- Live Dar es Salaam Delivery Model Card -->
-            <div class="lh-ed-preview coverage-overview" aria-label="Dar es Salaam delivery and ride model">
-              <div class="coverage-overview__head">
-                <span class="lh-ed-badge lh-ed-badge--gold-on-dark">Dar es Salaam Live Now</span>
-                <span class="coverage-overview__sync">
-                  <span class="coverage-overview__dot" aria-hidden="true" />
-                  {{ apiSynced ? 'Live network synced' : `${zones.length} launch zones active` }}
-                </span>
-              </div>
-
-              <div class="coverage-overview__list">
-                <div class="coverage-overview__row">
-                  <span class="coverage-overview__icon" aria-hidden="true">
-                    <Icon icon="solar:bolt-circle-bold" width="22" height="22" />
-                  </span>
-                  <div>
-                    <strong>EV Bike Express (&lt;45 min)</strong>
-                    <p>Owned electric e-bikes &amp; partner riders for urgent marketplace, food &amp; parcel drops.</p>
-                  </div>
-                </div>
-                <div class="coverage-overview__row">
-                  <span class="coverage-overview__icon" aria-hidden="true">
-                    <Icon icon="solar:box-bold" width="22" height="22" />
-                  </span>
-                  <div>
-                    <strong>EV Tricycle Waves · 10:00 / 14:00 / 17:30 EAT</strong>
-                    <p>Lower-cost scheduled routes ideal for weekly groceries, wholesale boxes &amp; bulky orders.</p>
-                  </div>
-                </div>
-                <div class="coverage-overview__row">
-                  <span class="coverage-overview__icon" aria-hidden="true">
-                    <Icon icon="solar:scooter-bold" width="22" height="22" />
-                  </span>
-                  <div>
-                    <strong>Passenger Rides · Bodaboda, Bajaj &amp; Car</strong>
-                    <p>Everyday point-to-point Dar es Salaam trips with 10% off when paying online via Selcom.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <p class="lh-ed-meta-line">
+              <span>EV Bike Express (&lt;45 min)</span>
+              <span aria-hidden="true">·</span>
+              <span>3 Daily EV Tricycle Waves</span>
+              <span aria-hidden="true">·</span>
+              <span>{{ apiSynced ? 'Live network synced' : `${zones.length} Dar es Salaam zones active` }}</span>
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Dar es Salaam Zone & Wave Explorer -->
-    <section id="dar-zones" class="lh-ed-section">
+    <!-- 2. Open Dar es Salaam Zones Directory (Borderless Hairline Grid) -->
+    <section id="dar-zones" class="lh-ed-section lh-ed-section--ruled">
       <div class="lh-ed-page">
         <header class="lh-ed-head">
-          <p class="lh-ed-kicker">Dar es Salaam Live Zone Explorer</p>
+          <p class="lh-kicker">Dar es Salaam Live Zones</p>
           <h2 class="lh-ed-h2">Check if your neighborhood is covered right now.</h2>
           <p class="lh-ed-sub">
-            Search your ward or filter by delivery speed, scheduled EV tricycle waves, and passenger rides.
+            Search your ward or filter by EV Express speed, scheduled EV tricycle waves, and
+            passenger rides.
           </p>
         </header>
 
-        <div class="coverage-toolbar">
-          <div class="coverage-search">
-            <Icon icon="solar:magnifer-linear" width="18" height="18" class="coverage-search__icon" aria-hidden="true" />
+        <div class="cov-toolbar">
+          <div class="cov-search">
+            <Icon icon="solar:magnifer-linear" width="18" height="18" class="cov-search__icon" aria-hidden="true" />
             <input
               v-model.trim="searchQuery"
               type="search"
-              class="coverage-search__input"
+              class="lh-ed-input cov-search__input"
               placeholder="Search neighborhood (e.g. Sinza, Mikocheni, Kariakoo, Masaki...)"
               aria-label="Search Dar es Salaam neighborhood"
             />
             <button
               v-if="searchQuery"
               type="button"
-              class="coverage-search__clear"
+              class="cov-search__clear"
               aria-label="Clear neighborhood search"
               @click="searchQuery = ''"
             >
@@ -114,13 +67,13 @@
             </button>
           </div>
 
-          <div class="lh-ed-chips" role="tablist" aria-label="Filter Dar es Salaam zones">
+          <div class="lh-ed-underline-tabs" role="tablist" aria-label="Filter Dar es Salaam zones">
             <button
               v-for="pill in filterPills"
               :key="pill.id"
               type="button"
               role="tab"
-              class="lh-ed-chip"
+              class="lh-ed-underline-tab"
               :class="{ 'is-active': activeFilter === pill.id }"
               :aria-selected="activeFilter === pill.id"
               @click="activeFilter = pill.id"
@@ -130,45 +83,31 @@
           </div>
         </div>
 
-        <div v-if="filteredZones.length > 0" class="coverage-zones-grid">
-          <article
-            v-for="zone in filteredZones"
-            :key="zone.name"
-            class="lh-ed-surface-card lh-ed-surface-card--interactive coverage-zone-card"
-          >
-            <div class="coverage-zone-card__head">
-              <div>
+        <ul v-if="filteredZones.length > 0" class="cov-zones-list" role="list">
+          <li v-for="zone in filteredZones" :key="zone.name" class="cov-zone-row">
+            <div class="cov-zone-row__main">
+              <div class="cov-zone-row__title">
                 <h3>{{ zone.name }}</h3>
-                <span class="coverage-zone-card__district">{{ zone.district }}</span>
+                <span class="cov-live-dot" aria-hidden="true" />
+                <span class="cov-zone-row__district">{{ zone.district }}</span>
               </div>
-              <span class="lh-ed-badge lh-ed-badge--live">Live</span>
+              <p class="cov-zone-row__hub">{{ zone.hubNote }}</p>
             </div>
+            <p class="cov-zone-row__services">
+              <span v-if="zone.express">Express {{ zone.expressEta }}</span>
+              <span v-if="zone.express && (zone.waves || zone.rides)" aria-hidden="true"> · </span>
+              <span v-if="zone.waves">Waves 10:00 / 14:00 / 17:30</span>
+              <span v-if="zone.waves && zone.rides" aria-hidden="true"> · </span>
+              <span v-if="zone.rides">Rides</span>
+            </p>
+          </li>
+        </ul>
 
-            <p class="coverage-zone-card__hub">{{ zone.hubNote }}</p>
-
-            <div class="coverage-zone-card__tags">
-              <span v-if="zone.express" class="coverage-zone-tag coverage-zone-tag--express">
-                <Icon icon="solar:bolt-bold" width="13" height="13" aria-hidden="true" />
-                Express {{ zone.expressEta }}
-              </span>
-              <span v-if="zone.waves" class="coverage-zone-tag coverage-zone-tag--waves">
-                <Icon icon="solar:clock-circle-bold" width="13" height="13" aria-hidden="true" />
-                Waves 10:00 · 14:00 · 17:30
-              </span>
-              <span v-if="zone.rides" class="coverage-zone-tag coverage-zone-tag--rides">
-                <Icon icon="solar:scooter-bold" width="13" height="13" aria-hidden="true" />
-                Passenger Rides
-              </span>
-            </div>
-          </article>
-        </div>
-
-        <div v-else class="lh-ed-surface-card coverage-empty">
-          <Icon icon="solar:map-point-search-bold-duotone" width="36" height="36" aria-hidden="true" />
+        <div v-else class="cov-empty">
           <h3>Don't see "{{ searchQuery }}" yet?</h3>
           <p>
             We add new Dar es Salaam micro-zones every week based on real neighborhood demand.
-            Drop your area below and we'll notify you first when EV delivery &amp; rides switch on.
+            Drop your area below and we will notify you first when EV delivery and rides switch on.
           </p>
           <LhButton variant="primary" @click="prefillCity(searchQuery)">
             Request "{{ searchQuery }}" on Waitlist
@@ -177,156 +116,142 @@
       </div>
     </section>
 
-    <!-- Honest Tanzania & East Africa Expansion Roadmap -->
-    <section class="lh-ed-section">
+    <!-- 3. Honest Tanzania & East Africa Expansion Table (Hairline Rows) -->
+    <section class="lh-ed-section lh-ed-section--ruled">
       <div class="lh-ed-page">
         <header class="lh-ed-head">
-          <p class="lh-ed-kicker">Expansion Roadmap</p>
+          <p class="lh-kicker">Expansion Roadmap</p>
           <h2 class="lh-ed-h2">Honest rollout across Tanzania &amp; East Africa.</h2>
           <p class="lh-ed-sub">
             We launch only when local riders, verified shops, and reliable Selcom payouts are ready on the ground.
           </p>
         </header>
 
-        <div class="coverage-roadmap-grid">
-          <article
-            v-for="city in roadmapCities"
-            :key="city.name"
-            class="lh-ed-surface-card lh-ed-surface-card--interactive coverage-city-card"
-          >
-            <div class="coverage-city-card__top">
-              <div>
-                <span class="coverage-city-card__country">{{ city.country }}</span>
-                <h3>{{ city.name }}</h3>
-              </div>
-              <span class="lh-ed-badge" :class="badgeClassForStatus(city.status)">
-                {{ statusLabelFor(city.status) }}
-              </span>
+        <ul class="cov-roadmap-list" role="list">
+          <li v-for="city in roadmapCities" :key="city.name" class="cov-roadmap-row">
+            <div class="cov-roadmap-row__city">
+              <span class="cov-roadmap-row__country">{{ city.country }}</span>
+              <h3>{{ city.name }}</h3>
             </div>
 
-            <p class="coverage-city-card__services">{{ city.services }}</p>
+            <p class="cov-roadmap-row__services">{{ city.services }}</p>
 
-            <div class="coverage-city-card__foot">
+            <div class="cov-roadmap-row__meta">
+              <span class="cov-status" :data-status="city.status">
+                {{ statusLabelFor(city.status) }}
+              </span>
               <RouterLink
                 v-if="city.status === 'live'"
                 :to="{ name: 'buyer.marketplace' }"
-                class="coverage-city-card__action"
+                class="lh-ed-text-link"
               >
-                Shop &amp; order in {{ city.name }}
+                Explore Dar
                 <Icon icon="solar:arrow-right-linear" width="15" height="15" aria-hidden="true" />
               </RouterLink>
               <button
                 v-else
                 type="button"
-                class="coverage-city-card__action coverage-city-card__action--btn"
+                class="cov-waitlist-trigger"
                 @click="prefillCity(city.name)"
               >
-                Join {{ city.name }} waitlist
+                Join waitlist
                 <Icon icon="solar:arrow-right-linear" width="15" height="15" aria-hidden="true" />
               </button>
             </div>
-          </article>
-        </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Working "Bring KkooApp to My Neighborhood / City" Waitlist Form (Dark Purple Band) -->
+    <!-- 4. ONE Dark Purple Closing Band: Request Your Area / City -->
     <section id="city-waitlist" class="lh-ed-section">
       <div class="lh-ed-page">
-        <div class="lh-dark-band coverage-waitlist">
-          <div class="coverage-waitlist__grid">
-            <div class="coverage-waitlist__copy">
+        <div class="lh-dark-band cov-waitlist">
+          <div class="cov-waitlist__grid">
+            <div class="cov-waitlist__copy">
               <p class="lh-ed-kicker lh-ed-kicker--on-dark">Bring KkooApp to Your Area</p>
               <h2 class="lh-ed-h2">Request your neighborhood or city next.</h2>
               <p class="lh-ed-sub">
-                Tell us where you live or run a shop. Every request is logged directly with our
-                operations team and helps prioritize our next EV fleet and merchant launch.
+                Tell us where you live or run a shop. Every request goes straight to our Dar es
+                Salaam operations desk and shapes our next EV fleet and merchant launch.
               </p>
 
-              <div class="coverage-waitlist__quick">
-                <span class="coverage-waitlist__quick-label">Popular requests:</span>
-                <div class="coverage-waitlist__quick-chips">
-                  <button
-                    v-for="quickCity in quickCityOptions"
-                    :key="quickCity"
-                    type="button"
-                    class="coverage-waitlist__quick-chip"
-                    :class="{ 'is-selected': form.city === quickCity }"
-                    @click="form.city = quickCity"
-                  >
-                    {{ quickCity }}
-                  </button>
-                </div>
-              </div>
+              <p class="cov-quick-line">
+                <span>Popular requests:</span>
+                <button
+                  v-for="quickCity in quickCityOptions"
+                  :key="quickCity"
+                  type="button"
+                  class="cov-quick-btn"
+                  :class="{ 'is-selected': form.city === quickCity }"
+                  @click="form.city = quickCity"
+                >
+                  {{ quickCity }}
+                </button>
+              </p>
             </div>
 
-            <div class="coverage-waitlist__card">
-              <div v-if="submittedRef" class="coverage-waitlist__success" role="status">
-                <span class="coverage-waitlist__success-icon" aria-hidden="true">
-                  <Icon icon="solar:check-circle-bold" width="32" height="32" />
-                </span>
-                <h3>You're on the KkooApp launch list!</h3>
+            <div class="cov-waitlist__form-wrap">
+              <div v-if="submittedRef" class="cov-success" role="status">
+                <p class="lh-ed-badge--gold-on-dark">Request Logged · {{ submittedRef }}</p>
+                <h3>You are on the KkooApp launch list.</h3>
                 <p>
                   We logged your request for <strong>{{ submittedCity }}</strong>. Our rollout team
                   will reach out as soon as service opens in your area.
                 </p>
-                <div class="coverage-waitlist__ref">
-                  <span>Confirmation Reference</span>
-                  <strong>{{ submittedRef }}</strong>
-                </div>
                 <LhButton variant="on-dark" @click="resetWaitlistForm">
-                  Request Another Neighborhood
+                  Request Another Area
                 </LhButton>
               </div>
 
-              <form v-else class="coverage-form" novalidate @submit.prevent="submitWaitlist">
-                <div class="coverage-form__row">
-                  <label class="coverage-field">
+              <form v-else class="cov-form" novalidate @submit.prevent="submitWaitlist">
+                <div class="cov-form__row">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>Your Name *</span>
                     <input
                       v-model.trim="form.name"
                       type="text"
                       required
                       placeholder="e.g. Amina Hassan"
-                      class="coverage-input"
+                      class="lh-ed-input lh-ed-input--on-dark"
                     />
                   </label>
-                  <label class="coverage-field">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>City or Neighborhood *</span>
                     <input
                       v-model.trim="form.city"
                       type="text"
                       required
                       placeholder="e.g. Arusha, Mbezi Beach, Mwanza"
-                      class="coverage-input"
+                      class="lh-ed-input lh-ed-input--on-dark"
                     />
                   </label>
                 </div>
 
-                <div class="coverage-form__row">
-                  <label class="coverage-field">
+                <div class="cov-form__row">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>Phone / WhatsApp *</span>
                     <input
                       v-model.trim="form.phone"
                       type="tel"
                       placeholder="+255 7XX XXX XXX"
-                      class="coverage-input"
+                      class="lh-ed-input lh-ed-input--on-dark"
                     />
                   </label>
-                  <label class="coverage-field">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>Email (optional)</span>
                     <input
                       v-model.trim="form.email"
                       type="email"
                       placeholder="you@example.com"
-                      class="coverage-input"
+                      class="lh-ed-input lh-ed-input--on-dark"
                     />
                   </label>
                 </div>
 
-                <label class="coverage-field">
+                <label class="lh-ed-field lh-ed-field--on-dark">
                   <span>What would you like first?</span>
-                  <select v-model="form.interest" class="coverage-input">
+                  <select v-model="form.interest" class="lh-ed-input lh-ed-input--on-dark">
                     <option value="Shop & EV Delivery">Shop &amp; EV Delivery</option>
                     <option value="Restaurants & Groceries">Restaurants &amp; Groceries</option>
                     <option value="Passenger Rides (Bodaboda, Bajaj, Car)">
@@ -339,28 +264,24 @@
                   </select>
                 </label>
 
-                <label class="coverage-field">
+                <label class="lh-ed-field lh-ed-field--on-dark">
                   <span>Area Notes (optional)</span>
                   <textarea
                     v-model.trim="form.notes"
                     rows="2"
-                    placeholder="Landmark, street, or shop name so we map demand accurately"
-                    class="coverage-input coverage-input--textarea"
+                    placeholder="Landmark, street, or shop name"
+                    class="lh-ed-input lh-ed-input--on-dark lh-ed-input--textarea"
                   />
                 </label>
 
-                <p v-if="formError" class="coverage-form__error" role="alert">
-                  <Icon icon="solar:danger-circle-bold" width="16" height="16" aria-hidden="true" />
-                  <span>{{ formError }}</span>
-                </p>
+                <p v-if="formError" class="cov-form__error" role="alert">{{ formError }}</p>
 
                 <LhButton
                   type="submit"
                   variant="on-dark"
                   size="lg"
-                  with-well
+                  with-arrow
                   :disabled="submitting"
-                  class="coverage-form__submit"
                 >
                   {{ submitting ? 'Submitting Request...' : 'Bring KkooApp to My Area' }}
                 </LhButton>
@@ -401,7 +322,7 @@ interface RoadmapCity {
 const curatedDarZones: DarZone[] = [
   {
     name: 'Sinza',
-    district: 'Kinondoni · Dar es Salaam',
+    district: 'Kinondoni',
     hubNote: 'Dense retail shops, late-night grills, and fast EV express pickup.',
     express: true,
     expressEta: '25–35 min',
@@ -410,8 +331,8 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Mikocheni',
-    district: 'Kinondoni · Dar es Salaam',
-    hubNote: 'Supermarkets, home offices, and full 3x daily EV tricycle waves.',
+    district: 'Kinondoni',
+    hubNote: 'Supermarkets, home offices, and full 3× daily EV tricycle waves.',
     express: true,
     expressEta: '25–40 min',
     waves: true,
@@ -419,7 +340,7 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Kariakoo',
-    district: 'Ilala · Dar es Salaam',
+    district: 'Ilala',
     hubNote: 'Wholesale & retail hub — express bike dispatch plus bulk EV tricycle runs.',
     express: true,
     expressEta: '20–35 min',
@@ -428,7 +349,7 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Masaki',
-    district: 'Kinondoni · Dar es Salaam',
+    district: 'Kinondoni',
     hubNote: 'Peninsula dining, groceries, boutique retail, and cashless rides.',
     express: true,
     expressEta: '25–40 min',
@@ -437,7 +358,7 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Kinondoni',
-    district: 'Kinondoni · Dar es Salaam',
+    district: 'Kinondoni',
     hubNote: 'Central dispatch corridor connecting shops, food spots, and commuter rides.',
     express: true,
     expressEta: '20–35 min',
@@ -446,7 +367,7 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Ilala',
-    district: 'Ilala · Dar es Salaam',
+    district: 'Ilala',
     hubNote: 'CBD, Posta, and Upanga quick-commerce, parcels, and office lunch runs.',
     express: true,
     expressEta: '25–35 min',
@@ -455,7 +376,7 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Mwenge',
-    district: 'Kinondoni · Dar es Salaam',
+    district: 'Kinondoni',
     hubNote: 'Marketplace pickup points, electronics shops, and university deliveries.',
     express: true,
     expressEta: '30–40 min',
@@ -464,7 +385,7 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Ubungo',
-    district: 'Ubungo · Dar es Salaam',
+    district: 'Ubungo',
     hubNote: 'Major transit gateway with express drops, parcel forwarding, and rides.',
     express: true,
     expressEta: '30–45 min',
@@ -473,8 +394,8 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Temeke',
-    district: 'Temeke · Dar es Salaam',
-    hubNote: 'Scheduled 10:00, 14:00, and 17:30 EV tricycle waves + passenger rides.',
+    district: 'Temeke',
+    hubNote: 'Scheduled 10:00, 14:00, and 17:30 EV tricycle waves plus passenger rides.',
     express: true,
     expressEta: '35–45 min',
     waves: true,
@@ -482,7 +403,7 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Kijitonyama',
-    district: 'Kinondoni · Dar es Salaam',
+    district: 'Kinondoni',
     hubNote: 'Fast residential groceries, restaurants, and tech-hub parcel runs.',
     express: true,
     expressEta: '25–35 min',
@@ -491,7 +412,7 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Oysterbay',
-    district: 'Kinondoni · Dar es Salaam',
+    district: 'Kinondoni',
     hubNote: 'Quick EV bike deliveries, specialty grocers, and cashless rides.',
     express: true,
     expressEta: '25–40 min',
@@ -500,7 +421,7 @@ const curatedDarZones: DarZone[] = [
   },
   {
     name: 'Tegeta',
-    district: 'Kinondoni North · Dar es Salaam',
+    district: 'Kinondoni North',
     hubNote: 'Scheduled EV tricycle waves (10:00, 14:00, 17:30 EAT) and passenger rides.',
     express: false,
     expressEta: 'Wave route',
@@ -514,7 +435,7 @@ const defaultRoadmap: RoadmapCity[] = [
     name: 'Dar es Salaam',
     country: 'Tanzania',
     status: 'live',
-    services: 'Shop · Food · Groceries · Express EV · Scheduled Waves · Rides',
+    services: 'Shop · Food · Groceries · EV Express · Scheduled Waves · Rides',
   },
   {
     name: 'Arusha',
@@ -555,7 +476,7 @@ const apiSynced = ref(false)
 const filterPills = [
   { id: 'all', label: 'All Zones' },
   { id: 'express', label: 'EV Express (<45 min)' },
-  { id: 'waves', label: 'EV Tricycle Waves (10:00 / 14:00 / 17:30)' },
+  { id: 'waves', label: 'EV Waves (10:00 · 14:00 · 17:30)' },
   { id: 'rides', label: 'Passenger Rides' },
 ] as const
 
@@ -578,16 +499,10 @@ const filteredZones = computed(() => {
   })
 })
 
-function badgeClassForStatus(status: RoadmapCity['status']) {
-  if (status === 'live') return 'lh-ed-badge--live'
-  if (status === 'soon') return 'lh-ed-badge--soon'
-  return 'lh-ed-badge--roadmap'
-}
-
 function statusLabelFor(status: RoadmapCity['status']) {
   if (status === 'live') return 'Live Now'
-  if (status === 'soon') return 'Coming Next · Join Waitlist'
-  return 'East Africa Roadmap'
+  if (status === 'soon') return 'Coming Next'
+  return 'Roadmap'
 }
 
 function extractAreaList(payload: unknown): Array<Record<string, unknown>> {
@@ -620,8 +535,8 @@ onMounted(async () => {
         existingZoneNames.add(clean.toLowerCase())
         zones.value.push({
           name: clean,
-          district: `${String(area.name || 'Dar es Salaam')} · Active Zone`,
-          hubNote: 'Covered by KkooApp Dar es Salaam express & scheduled delivery dispatch.',
+          district: `${String(area.name || 'Dar es Salaam')}`,
+          hubNote: 'Covered by KkooApp Dar es Salaam express and scheduled delivery dispatch.',
           express: true,
           expressEta: '30–45 min',
           waves: true,
@@ -666,7 +581,6 @@ onMounted(async () => {
   apiSynced.value = syncedAny
 })
 
-// Waitlist form
 const quickCityOptions = ['Arusha', 'Mwanza', 'Dodoma', 'Mbezi Beach', 'Kigamboni', 'Nairobi', 'Kampala']
 
 const form = reactive({
@@ -687,8 +601,7 @@ function prefillCity(cityName: string) {
   form.city = cityName
   submittedRef.value = ''
   formError.value = ''
-  const target = document.getElementById('city-waitlist')
-  target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  document.getElementById('city-waitlist')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 function resetWaitlistForm() {
@@ -756,551 +669,315 @@ async function submitWaitlist() {
 </script>
 
 <style scoped>
-/* Hero overview card */
-.coverage-overview {
-  display: flex;
-  flex-direction: column;
-  gap: 1.05rem;
-}
-
-.coverage-overview__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.coverage-overview__sync {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #6ee7b7;
-}
-
-.coverage-overview__dot {
-  width: 0.48rem;
-  height: 0.48rem;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.24);
-}
-
-.coverage-overview__list {
+.cov-toolbar {
   display: grid;
-  gap: 0.75rem;
-}
-
-.coverage-overview__row {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.8rem;
-  align-items: start;
-  padding: 0.85rem;
-  border-radius: 0.95rem;
-  background: rgba(16, 10, 24, 0.52);
-  border: 1px solid rgba(255, 250, 246, 0.12);
-}
-
-.coverage-overview__icon {
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 0.75rem;
-  background: rgba(247, 168, 41, 0.16);
-  color: #ffd166;
-  flex-shrink: 0;
-}
-
-.coverage-overview__row strong {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #fffaf6;
-  margin-bottom: 0.2rem;
-}
-
-.coverage-overview__row p {
-  margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.48;
-  color: rgba(255, 250, 246, 0.76);
-}
-
-/* Zone search & filter toolbar */
-.coverage-toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-bottom: 1.5rem;
 }
 
-.coverage-search {
+.cov-search {
   position: relative;
-  display: flex;
-  align-items: center;
-  max-width: 36rem;
+  max-width: 32rem;
 }
 
-.coverage-search__icon {
+.cov-search__icon {
   position: absolute;
-  left: 0.95rem;
-  color: var(--lh-text-muted, #3d3d3d);
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--lh-text-muted, #4E455C);
   pointer-events: none;
 }
 
-.coverage-search__input {
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.65rem 2.6rem 0.65rem 2.7rem;
-  border-radius: 0.9rem;
-  border: 1px solid var(--lh-border-strong, rgba(26, 26, 26, 0.14));
-  background: var(--lh-surface, #ffffff);
-  color: var(--lh-text, #1a1a1a);
-  font-size: 0.94rem;
+.cov-search__input {
+  padding-left: 2.55rem;
+  padding-right: 2.55rem;
 }
 
-.coverage-search__input::placeholder {
-  color: var(--lh-text-muted, #3d3d3d);
-  opacity: 0.8;
-}
-
-.coverage-search__input:focus {
-  outline: 2px solid var(--lh-primary, #5c308f);
-  outline-offset: 2px;
-}
-
-.coverage-search__clear {
+.cov-search__clear {
   position: absolute;
-  right: 0.75rem;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
   border: 0;
   background: transparent;
-  color: var(--lh-text-muted, #3d3d3d);
+  color: var(--lh-text-muted, #4E455C);
   cursor: pointer;
-  display: grid;
-  place-items: center;
-  padding: 0.2rem;
-}
-
-/* Zones Grid */
-.coverage-zones-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 680px) {
-  .coverage-zones-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1020px) {
-  .coverage-zones-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.coverage-zone-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem;
-}
-
-.coverage-zone-card__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.coverage-zone-card__head h3 {
-  margin: 0;
-  font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: var(--lh-text, #1a1a1a);
-}
-
-.coverage-zone-card__district {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--lh-text-muted, #3d3d3d);
-}
-
-.coverage-zone-card__hub {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.52;
-  color: var(--lh-text-muted, #3d3d3d);
-  flex: 1;
-}
-
-.coverage-zone-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
-}
-
-.coverage-zone-tag {
+  padding: 0.25rem;
   display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.24rem 0.58rem;
-  border-radius: 999px;
-  font-size: 0.73rem;
-  font-weight: 700;
 }
 
-.coverage-zone-tag--express {
-  background: rgba(92, 48, 143, 0.1);
-  color: #4b237a;
-}
-
-.coverage-zone-tag--waves {
-  background: rgba(247, 168, 41, 0.18);
-  color: #92400e;
-}
-
-.coverage-zone-tag--rides {
-  background: rgba(16, 185, 129, 0.14);
-  color: #067647;
-}
-
-html[data-bs-theme='dark'] .coverage-zone-tag--express {
-  background: rgba(201, 160, 232, 0.16);
-  color: #e2c8f7;
-}
-
-html[data-bs-theme='dark'] .coverage-zone-tag--waves {
-  background: rgba(247, 168, 41, 0.2);
-  color: #fcd34d;
-}
-
-html[data-bs-theme='dark'] .coverage-zone-tag--rides {
-  background: rgba(16, 185, 129, 0.18);
-  color: #6ee7b7;
-}
-
-.coverage-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  padding: 2.25rem 1.5rem;
-}
-
-.coverage-empty svg {
-  color: var(--lh-primary, #5c308f);
-}
-
-html[data-bs-theme='dark'] .coverage-empty svg {
-  color: #f8b44b;
-}
-
-.coverage-empty h3 {
+.cov-zones-list {
+  list-style: none;
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 800;
-}
-
-.coverage-empty p {
-  margin: 0 0 0.5rem;
-  max-width: 44ch;
-  color: var(--lh-text-muted, #3d3d3d);
-}
-
-/* Roadmap grid */
-.coverage-roadmap-grid {
+  padding: 0;
   display: grid;
-  gap: 1.1rem;
+  border-top: 1px solid var(--lh-border-strong, rgba(31, 20, 46, 0.2));
 }
 
-@media (min-width: 720px) {
-  .coverage-roadmap-grid {
+@media (min-width: 860px) {
+  .cov-zones-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1020px) {
-  .coverage-roadmap-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.cov-zone-row {
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+@media (min-width: 860px) {
+  .cov-zone-row:nth-child(odd) {
+    padding-right: clamp(1.5rem, 3.5vw, 2.75rem);
+    border-right: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
+  }
+
+  .cov-zone-row:nth-child(even) {
+    padding-left: clamp(1.5rem, 3.5vw, 2.75rem);
   }
 }
 
-.coverage-city-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.coverage-city-card__top {
+.cov-zone-row__title {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.65rem;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.coverage-city-card__country {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--lh-eyebrow, #3b1a5a);
+.cov-zone-row__title h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--lh-text, #1A1423);
 }
 
-.coverage-city-card__top h3 {
+.cov-live-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #16a34a;
+  flex-shrink: 0;
+}
+
+.cov-zone-row__district {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lh-text-muted, #4E455C);
+}
+
+.cov-zone-row__hub {
+  margin: 0.2rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--lh-text-muted, #4E455C);
+}
+
+.cov-zone-row__services {
   margin: 0.15rem 0 0;
-  font-family: var(--lh-font-display, 'Poppins', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--kkoo-primary-text, #5C308F);
+}
+
+.cov-empty {
+  padding-block: 2rem;
+  border-top: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
+  max-width: 42rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.cov-empty h3 {
+  margin: 0;
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--lh-text, #1a1a1a);
+  color: var(--lh-text, #1A1423);
 }
 
-.coverage-city-card__services {
+.cov-empty p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--lh-text-muted, #3d3d3d);
-  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--lh-text-muted, #4E455C);
 }
 
-.coverage-city-card__foot {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
-}
-
-.coverage-city-card__action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--lh-primary, #5c308f);
-  text-decoration: none;
-}
-
-.coverage-city-card__action--btn {
-  border: 0;
-  background: transparent;
+.cov-roadmap-list {
+  list-style: none;
+  margin: 0;
   padding: 0;
-  cursor: pointer;
+  border-top: 1px solid var(--lh-border-strong, rgba(31, 20, 46, 0.2));
 }
 
-.coverage-city-card__action:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-html[data-bs-theme='dark'] .coverage-city-card__action {
-  color: #f8b44b;
-}
-
-/* Waitlist form inside dark purple band */
-.coverage-waitlist__grid {
+.cov-roadmap-row {
   display: grid;
-  gap: 2rem;
-  align-items: start;
+  gap: 0.65rem 1.5rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
+  align-items: baseline;
 }
 
-@media (min-width: 920px) {
-  .coverage-waitlist__grid {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 2.75rem;
+@media (min-width: 860px) {
+  .cov-roadmap-row {
+    grid-template-columns: minmax(11rem, 0.8fr) minmax(0, 1.5fr) auto;
   }
 }
 
-.coverage-waitlist__quick {
-  margin-top: 1.5rem;
-  display: grid;
-  gap: 0.6rem;
-}
-
-.coverage-waitlist__quick-label {
+.cov-roadmap-row__country {
+  display: block;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 250, 246, 0.74);
+  color: var(--lh-text-muted, #4E455C);
 }
 
-.coverage-waitlist__quick-chips {
+.cov-roadmap-row__city h3 {
+  margin: 0.15rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--lh-text, #1A1423);
+}
+
+.cov-roadmap-row__services {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--lh-text-muted, #4E455C);
+}
+
+.cov-roadmap-row__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
 }
 
-.coverage-waitlist__quick-chip {
-  padding: 0.36rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 250, 246, 0.24);
-  background: rgba(255, 250, 246, 0.08);
-  color: #fffaf6;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+.cov-status {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lh-text-muted, #4E455C);
 }
 
-.coverage-waitlist__quick-chip:hover {
-  border-color: #f7a829;
+.cov-status[data-status='live'] {
+  color: #15803d;
 }
 
-.coverage-waitlist__quick-chip.is-selected {
-  background: #f7a829;
-  border-color: #f7a829;
-  color: #1f1b24;
+.cov-status[data-status='soon'] {
+  color: var(--kkoo-accent-text, #945200);
+}
+
+.cov-waitlist-trigger {
+  border: 0;
+  background: transparent;
+  padding: 0 0 0.08rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
   font-weight: 700;
+  color: var(--kkoo-primary-text, #5C308F);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--lh-accent, #F7A829) 75%, transparent);
+  cursor: pointer;
 }
 
-.coverage-waitlist__card {
-  padding: clamp(1.25rem, 2.8vw, 1.85rem);
-  border-radius: 1.25rem;
-  background: rgba(16, 10, 24, 0.56);
-  border: 1px solid rgba(255, 250, 246, 0.16);
+.cov-waitlist__grid {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
 }
 
-.coverage-form {
+@media (min-width: 920px) {
+  .cov-waitlist__grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+}
+
+.cov-quick-line {
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+  color: rgba(255, 250, 246, 0.72);
+}
+
+.cov-quick-btn {
+  border: 0;
+  border-bottom: 1px solid rgba(255, 250, 246, 0.3);
+  background: transparent;
+  padding: 0.1rem 0;
+  color: #fffaf6;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.cov-quick-btn:hover,
+.cov-quick-btn.is-selected {
+  color: #F9B84A;
+  border-bottom-color: #F9B84A;
+}
+
+.cov-form {
   display: grid;
   gap: 1rem;
 }
 
-.coverage-form__row {
+.cov-form__row {
   display: grid;
   gap: 1rem;
 }
 
-@media (min-width: 580px) {
-  .coverage-form__row {
+@media (min-width: 600px) {
+  .cov-form__row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.coverage-field {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.coverage-field > span {
-  font-size: 0.82rem;
+.cov-form__error {
+  margin: 0;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: rgba(255, 250, 246, 0.9);
+  color: #fca5a5;
 }
 
-.coverage-input {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.62rem 0.85rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 250, 246, 0.22);
-  background: rgba(255, 250, 246, 0.08);
-  color: #fffaf6;
-  font-size: 0.92rem;
-}
-
-.coverage-input option {
-  background: #221333;
-  color: #fffaf6;
-}
-
-.coverage-input::placeholder {
-  color: rgba(255, 250, 246, 0.52);
-}
-
-.coverage-input:focus {
-  outline: 2px solid #f7a829;
-  outline-offset: 2px;
-  border-color: #f7a829;
-}
-
-.coverage-input--textarea {
-  min-height: 4.5rem;
-  resize: vertical;
-}
-
-.coverage-form__error {
-  margin: 0;
-  padding: 0.65rem 0.85rem;
-  border-radius: 0.75rem;
-  background: rgba(239, 68, 68, 0.18);
-  border: 1px solid rgba(252, 165, 165, 0.35);
-  color: #fecaca;
-  font-size: 0.84rem;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.coverage-form__submit {
-  width: 100%;
-  justify-content: space-between;
-}
-
-.coverage-waitlist__success {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.9rem;
-}
-
-.coverage-waitlist__success-icon {
+.cov-success {
   display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 1rem;
-  background: rgba(16, 185, 129, 0.22);
-  color: #6ee7b7;
+  gap: 0.75rem;
+  justify-items: start;
+  padding-top: 0.5rem;
 }
 
-.coverage-waitlist__success h3 {
+.cov-success h3 {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   font-weight: 800;
   color: #fffaf6;
 }
 
-.coverage-waitlist__success p {
+.cov-success p {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 0.975rem;
   line-height: 1.6;
-  color: rgba(255, 250, 246, 0.82);
-}
-
-.coverage-waitlist__ref {
-  width: 100%;
-  padding: 0.85rem 1rem;
-  border-radius: 0.9rem;
-  background: rgba(247, 168, 41, 0.16);
-  border: 1px solid rgba(247, 168, 41, 0.35);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.coverage-waitlist__ref span {
-  font-size: 0.78rem;
-  font-weight: 600;
   color: rgba(255, 250, 246, 0.85);
 }
 
-.coverage-waitlist__ref strong {
-  font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: #ffd166;
-  letter-spacing: 0.03em;
+:global(html[data-bs-theme='dark']) .cov-status[data-status='live'] {
+  color: #4ade80;
+}
+
+:global(html[data-bs-theme='dark']) .cov-waitlist-trigger {
+  color: #F9B84A;
 }
 </style>

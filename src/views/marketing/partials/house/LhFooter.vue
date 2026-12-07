@@ -77,14 +77,6 @@
         <span>{{ t('trust.copyrightLine', { year, entity: companyLegal.legalEntity, brela: companyLegal.brelaNumber }) }}</span>
         <span class="lh-footer__entity">{{ companyLegal.officeAddress }}</span>
       </div>
-      <div class="lh-footer__meta-tools">
-        <small class="lh-footer__credit">
-          {{ t('landing.footerDevelopedBy') }}
-          <a href="https://neotelabs.co.tz/" target="_blank" rel="noopener noreferrer">{{
-            t('landing.footerAgencyName')
-          }}</a>
-        </small>
-      </div>
     </div>
   </footer>
 </template>

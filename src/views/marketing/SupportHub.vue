@@ -1,212 +1,188 @@
 <template>
   <MarketingLayout>
-    <!-- 1. Help Center Hero + Direct Contact Channels -->
+    <!-- 1. Open Editorial Hero -->
     <section class="lh-ed-section lh-ed-section--hero">
       <div class="lh-ed-page">
-        <div class="lh-ed-hero-shell">
-          <div class="lh-ed-hero-grid">
-            <div class="lh-ed-hero-copy">
-              <p class="lh-ed-kicker">
-                <Icon icon="solar:headphones-round-sound-bold" width="16" height="16" aria-hidden="true" />
-                <span>Help Center · Dar es Salaam</span>
-              </p>
-              <h1 class="lh-ed-h1">How can our Dar es Salaam support desk help?</h1>
-              <p class="lh-ed-lead">
-                Reach a real person on WhatsApp, open Live Support Chat, call our desk, or submit a tracked support ticket —
-                backed by {{ companyLegal.legalEntity }} at {{ companyLegal.officeAddress }}.
-              </p>
-              <div class="lh-ed-actions">
-                <LhButton as="a" href="#support-ticket" variant="primary" size="lg" with-well>
-                  Submit a Support Ticket
-                </LhButton>
-                <LhButton
-                  type="button"
-                  variant="secondary"
-                  size="lg"
-                  :disabled="openingChat"
-                  @click="handleOpenLiveChat"
-                >
-                  {{ openingChat ? 'Opening Live Chat…' : 'Open Live Support Chat' }}
-                </LhButton>
-              </div>
-              <p v-if="chatError" class="sh-inline-error" role="alert">{{ chatError }}</p>
-              <div class="lh-ed-assurance">
-                <span class="lh-ed-assurance__item">
-                  <Icon icon="solar:clock-circle-bold" width="16" height="16" aria-hidden="true" />
-                  {{ companyLegal.supportHours }}
-                </span>
-                <span class="lh-ed-assurance__item">
-                  <Icon icon="solar:buildings-bold" width="16" height="16" aria-hidden="true" />
-                  {{ companyLegal.officeAddress }}
-                </span>
-              </div>
+        <div class="lh-ed-hero lh-ed-hero--typo">
+          <div class="lh-ed-hero__copy">
+            <p class="lh-kicker">Help Center · Dar es Salaam</p>
+            <h1 class="lh-ed-h1">How can our Dar es Salaam support desk help?</h1>
+            <p class="lh-ed-lead">
+              Reach a real person on WhatsApp, open Live Support Chat, call our desk, or submit a
+              tracked support ticket — backed by {{ companyLegal.legalEntity }} at
+              {{ companyLegal.officeAddress }}.
+            </p>
+            <div class="lh-ed-actions">
+              <LhButton as="a" href="#support-ticket" variant="primary" size="lg" with-well>
+                Submit a Support Ticket
+              </LhButton>
+              <LhButton
+                type="button"
+                variant="ghost"
+                size="lg"
+                :disabled="openingChat"
+                @click="handleOpenLiveChat"
+              >
+                {{ openingChat ? 'Opening Live Chat…' : 'Open Live Support Chat' }}
+              </LhButton>
             </div>
-
-            <!-- Direct Contact Grid Card -->
-            <div class="lh-ed-preview sh-channels" aria-label="Direct support contact channels">
-              <div class="sh-channels__head">
-                <span class="lh-ed-badge lh-ed-badge--gold-on-dark">Direct Channels</span>
-                <span class="sh-channels__hours">{{ companyLegal.supportHours }}</span>
-              </div>
-
-              <div class="sh-channels__grid">
-                <a
-                  :href="companyLegal.whatsappUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="sh-channel-card"
-                >
-                  <span class="sh-channel-card__icon" aria-hidden="true">
-                    <Icon icon="mdi:whatsapp" width="22" height="22" />
-                  </span>
-                  <div>
-                    <strong>WhatsApp Support</strong>
-                    <span>{{ companyLegal.supportPhoneDisplay }}</span>
-                  </div>
-                </a>
-
-                <button
-                  type="button"
-                  class="sh-channel-card sh-channel-card--btn"
-                  :disabled="openingChat"
-                  @click="handleOpenLiveChat"
-                >
-                  <span class="sh-channel-card__icon" aria-hidden="true">
-                    <Icon icon="solar:chat-round-dots-bold" width="22" height="22" />
-                  </span>
-                  <div>
-                    <strong>{{ openingChat ? 'Starting Chat…' : 'Live Support Chat' }}</strong>
-                    <span>{{ isAuthenticated ? 'Resume in-app thread' : 'Sign in to chat live' }}</span>
-                  </div>
-                </button>
-
-                <a :href="companyLegal.supportPhoneHref" class="sh-channel-card">
-                  <span class="sh-channel-card__icon" aria-hidden="true">
-                    <Icon icon="solar:phone-calling-bold" width="22" height="22" />
-                  </span>
-                  <div>
-                    <strong>Call Support</strong>
-                    <span>{{ companyLegal.supportPhoneDisplay }}</span>
-                  </div>
-                </a>
-
-                <a :href="`mailto:${companyLegal.supportEmail}`" class="sh-channel-card">
-                  <span class="sh-channel-card__icon" aria-hidden="true">
-                    <Icon icon="solar:letter-bold" width="22" height="22" />
-                  </span>
-                  <div>
-                    <strong>Email Desk</strong>
-                    <span>{{ companyLegal.supportEmail }}</span>
-                  </div>
-                </a>
-              </div>
-            </div>
+            <p v-if="chatError" class="sh-inline-error" role="alert">{{ chatError }}</p>
+            <p class="lh-ed-meta-line">
+              <span>{{ companyLegal.supportHours }}</span>
+              <span aria-hidden="true">·</span>
+              <span>{{ companyLegal.officeAddress }}</span>
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Quick Policy Links Bar -->
-    <section class="sh-policy-strip" aria-label="Quick policy links">
-      <div class="lh-ed-page">
-        <div class="sh-policy-bar">
-          <span class="sh-policy-bar__label">Quick Policy &amp; Safety Links</span>
-          <div class="sh-policy-bar__links">
-            <RouterLink
-              v-for="item in quickPolicyLinks"
-              :key="item.to"
-              :to="item.to"
-              class="sh-policy-pill"
-            >
-              <Icon :icon="item.icon" width="15" height="15" aria-hidden="true" />
-              <span>{{ item.label }}</span>
-            </RouterLink>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Role-Based Help Guides -->
-    <section class="lh-ed-section">
+    <!-- 2. Direct Support Channels (Borderless Hairline Grid) -->
+    <section class="lh-ed-section lh-ed-section--ruled">
       <div class="lh-ed-page">
         <header class="lh-ed-head">
-          <p class="lh-ed-kicker">Guides by Role</p>
+          <p class="lh-kicker">Direct Channels</p>
+          <h2 class="lh-ed-h2">Reach us the way that works fastest for you.</h2>
+        </header>
+
+        <ul class="sh-channel-list" role="list">
+          <li class="sh-channel-row">
+            <span class="sh-channel-row__label">WhatsApp Support</span>
+            <a
+              :href="companyLegal.whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sh-channel-row__value"
+            >
+              {{ companyLegal.supportPhoneDisplay }}
+              <Icon icon="solar:arrow-right-linear" width="16" height="16" aria-hidden="true" />
+            </a>
+            <span class="sh-channel-row__meta">Fastest reply · {{ companyLegal.supportHours }}</span>
+          </li>
+
+          <li class="sh-channel-row">
+            <span class="sh-channel-row__label">Live Support Chat</span>
+            <button
+              type="button"
+              class="sh-channel-row__value sh-channel-row__btn"
+              :disabled="openingChat"
+              @click="handleOpenLiveChat"
+            >
+              {{ openingChat ? 'Starting thread…' : isAuthenticated ? 'Open live support thread' : 'Sign in to chat live' }}
+              <Icon icon="solar:arrow-right-linear" width="16" height="16" aria-hidden="true" />
+            </button>
+            <span class="sh-channel-row__meta">Real-time chat inside your KkooApp account</span>
+          </li>
+
+          <li class="sh-channel-row">
+            <span class="sh-channel-row__label">Phone Desk</span>
+            <a :href="companyLegal.supportPhoneHref" class="sh-channel-row__value">
+              {{ companyLegal.supportPhoneDisplay }}
+              <Icon icon="solar:arrow-right-linear" width="16" height="16" aria-hidden="true" />
+            </a>
+            <span class="sh-channel-row__meta">Call our Dar es Salaam team directly</span>
+          </li>
+
+          <li class="sh-channel-row">
+            <span class="sh-channel-row__label">Email Support</span>
+            <a :href="`mailto:${companyLegal.supportEmail}`" class="sh-channel-row__value">
+              {{ companyLegal.supportEmail }}
+              <Icon icon="solar:arrow-right-linear" width="16" height="16" aria-hidden="true" />
+            </a>
+            <span class="sh-channel-row__meta">Safety &amp; abuse: {{ companyLegal.safetyEmail }}</span>
+          </li>
+        </ul>
+
+        <nav class="sh-policy-nav" aria-label="Quick policy links">
+          <span class="sh-policy-nav__label">Policies:</span>
+          <RouterLink v-for="item in quickPolicyLinks" :key="item.to" :to="item.to">
+            {{ item.label }}
+          </RouterLink>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 3. Guides by Role (Borderless Numbered Index Rail — matches LhFeatures / About) -->
+    <section class="lh-ed-section lh-ed-section--ruled">
+      <div class="lh-ed-page">
+        <header class="lh-ed-head">
+          <p class="lh-kicker">Guides by Role</p>
           <h2 class="lh-ed-h2">Pick your role for Dar es Salaam answers.</h2>
           <p class="lh-ed-sub">
-            Step-by-step answers covering Selcom escrow, free merchant storefronts, EV fleet &amp; rider payouts, and restaurant kitchens.
+            Clear answers covering Selcom escrow, free merchant storefronts, EV fleet and rider
+            payouts, and restaurant kitchens.
           </p>
         </header>
 
-        <div class="sh-guides-grid">
-          <RouterLink
-            v-for="card in audienceCards"
-            :key="card.name"
-            :to="{ name: card.name }"
-            class="lh-ed-surface-card lh-ed-surface-card--interactive sh-guide-card"
-          >
-            <span class="sh-guide-card__icon" aria-hidden="true">
+        <ul class="lh-features__rail sh-role-rail" role="list">
+          <li v-for="(card, index) in audienceCards" :key="card.name" class="lh-feature-row is-in">
+            <span class="lh-feature-row__index" aria-hidden="true">0{{ index + 1 }}</span>
+            <span class="lh-feature-row__icon" aria-hidden="true">
               <Icon :icon="card.icon" width="22" height="22" />
             </span>
-            <h3>{{ t(card.titleKey) }}</h3>
-            <p>{{ t(card.bodyKey) }}</p>
-            <span class="sh-guide-card__cta">
-              {{ t('trust.supportOpen') }}
-              <Icon icon="solar:arrow-right-linear" width="15" height="15" aria-hidden="true" />
-            </span>
-          </RouterLink>
-        </div>
+            <div class="lh-feature-row__copy">
+              <h3>{{ t(card.titleKey) }}</h3>
+              <p>{{ t(card.bodyKey) }}</p>
+              <RouterLink :to="{ name: card.name }" class="lh-ed-text-link sh-role-rail__link">
+                {{ t('trust.supportOpen') }}
+                <Icon icon="solar:arrow-right-linear" width="15" height="15" aria-hidden="true" />
+              </RouterLink>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- 4. My Recent Tickets (signed-in users) -->
-    <section v-if="isAuthenticated" class="lh-ed-section sh-tickets-section" aria-labelledby="my-tickets-heading">
+    <!-- 4. My Recent Tickets (signed-in users, hairline list) -->
+    <section
+      v-if="isAuthenticated"
+      class="lh-ed-section lh-ed-section--ruled"
+      aria-labelledby="my-tickets-heading"
+    >
       <div class="lh-ed-page">
         <div class="sh-tickets-head">
           <div>
-            <p class="lh-ed-kicker">Your Account</p>
+            <p class="lh-kicker">Your Account</p>
             <h2 id="my-tickets-heading" class="lh-ed-h2">My Recent Tickets</h2>
           </div>
-          <button type="button" class="sh-refresh-btn" :disabled="loadingCases" @click="loadMyCases">
-            <Icon icon="solar:refresh-linear" width="16" height="16" aria-hidden="true" />
-            <span>{{ loadingCases ? 'Refreshing…' : 'Refresh' }}</span>
+          <button type="button" class="lh-ed-text-link sh-refresh-btn" :disabled="loadingCases" @click="loadMyCases">
+            {{ loadingCases ? 'Refreshing…' : 'Refresh' }}
           </button>
         </div>
 
-        <div v-if="loadingCases && myCases.length === 0" class="lh-ed-surface-card sh-empty">
-          Loading your support tickets…
-        </div>
-        <div v-else-if="casesError" class="lh-ed-surface-card sh-empty sh-empty--error">
-          {{ casesError }}
-        </div>
-        <div v-else-if="myCases.length === 0" class="lh-ed-surface-card sh-empty">
+        <p v-if="loadingCases && myCases.length === 0" class="sh-empty">Loading your support tickets…</p>
+        <p v-else-if="casesError" class="sh-empty sh-empty--error">{{ casesError }}</p>
+        <p v-else-if="myCases.length === 0" class="sh-empty">
           You have not submitted any support tickets yet. Use the form below whenever you need help.
-        </div>
-        <div v-else class="sh-cases-grid">
-          <article v-for="item in myCases" :key="item.id" class="lh-ed-surface-card sh-case-card">
-            <div class="sh-case-card__top">
-              <span class="sh-case-num">{{ item.case_number }}</span>
-              <span class="sh-case-status" :data-status="item.status.toLowerCase()">
+        </p>
+        <ul v-else class="sh-cases-list" role="list">
+          <li v-for="item in myCases" :key="item.id" class="sh-case-row">
+            <div class="sh-case-row__meta">
+              <strong>{{ item.case_number }}</strong>
+              <span class="sh-case-row__status" :data-status="item.status.toLowerCase()">
                 {{ formatStatus(item.status) }}
               </span>
             </div>
-            <h3>{{ item.subject }}</h3>
-            <p class="sh-case-card__meta">
-              <span>{{ formatCategory(item.category) }}</span>
-              <span v-if="item.order_number">· Order {{ item.order_number }}</span>
-              <span>· {{ formatDate(item.created_at) }}</span>
-            </p>
-            <p v-if="item.resolution_note" class="sh-case-card__note">
-              <strong>Resolution:</strong> {{ item.resolution_note }}
-            </p>
-            <p v-else-if="item.notes && item.notes.length > 0" class="sh-case-card__note">
-              <strong>Latest update:</strong> {{ item.notes[item.notes.length - 1].body }}
-            </p>
-          </article>
-        </div>
+            <div class="sh-case-row__body">
+              <h3>{{ item.subject }}</h3>
+              <p class="sh-case-row__sub">
+                {{ formatCategory(item.category) }}
+                <template v-if="item.order_number"> · Order {{ item.order_number }}</template>
+                · {{ formatDate(item.created_at) }}
+              </p>
+              <p v-if="item.resolution_note" class="sh-case-row__note">
+                <strong>Resolution:</strong> {{ item.resolution_note }}
+              </p>
+              <p v-else-if="item.notes && item.notes.length > 0" class="sh-case-row__note">
+                <strong>Latest update:</strong> {{ item.notes[item.notes.length - 1].body }}
+              </p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- 5. Inline Submit a Support Ticket Form (Dark Purple Band) -->
+    <!-- 5. ONE Dark Purple Closing Band: Tracked Support Ticket Form -->
     <section id="support-ticket" class="lh-ed-section">
       <div class="lh-ed-page">
         <div class="lh-dark-band sh-ticket-band">
@@ -215,37 +191,22 @@
               <p class="lh-ed-kicker lh-ed-kicker--on-dark">Tracked Support Ticket</p>
               <h2 class="lh-ed-h2">Submit a case directly to our team.</h2>
               <p class="lh-ed-sub">
-                Every submission generates an immediate <code>CS-</code> tracking number routed to our
-                Dar es Salaam operations desk at {{ companyLegal.officeAddress }}.
+                Every submission generates an immediate <strong>CS-</strong> tracking number routed
+                directly to our Dar es Salaam operations desk at {{ companyLegal.officeAddress }}.
               </p>
-
-              <ul class="sh-ticket-points" role="list">
-                <li>
-                  <Icon icon="solar:check-circle-bold" width="17" height="17" aria-hidden="true" />
-                  <span>Order &amp; escrow disputes reviewed within 24 hours</span>
-                </li>
-                <li>
-                  <Icon icon="solar:check-circle-bold" width="17" height="17" aria-hidden="true" />
-                  <span>Direct escalation to <strong>{{ companyLegal.safetyEmail }}</strong> for urgent safety reports</span>
-                </li>
-                <li>
-                  <Icon icon="solar:check-circle-bold" width="17" height="17" aria-hidden="true" />
-                  <span>Office: {{ companyLegal.officeAddress }} ({{ companyLegal.supportHours }})</span>
-                </li>
-              </ul>
+              <p class="sh-ticket-note">
+                Order &amp; escrow disputes reviewed within 24 hours · Safety reports escalated to
+                {{ companyLegal.safetyEmail }} · {{ companyLegal.supportHours }}
+              </p>
             </div>
 
-            <div class="sh-ticket-card">
+            <div class="sh-ticket-form-wrap">
               <div v-if="createdCase" class="sh-ticket-success" role="status" aria-live="polite">
-                <span class="sh-ticket-success__icon" aria-hidden="true">
-                  <Icon icon="solar:check-circle-bold" width="32" height="32" />
-                </span>
+                <p class="lh-ed-badge--gold-on-dark">Case Logged · {{ createdCase.case_number }}</p>
                 <h3>Support Ticket Received</h3>
-                <p>{{ createdCase.message || 'Our Dar es Salaam support desk has logged your case and will respond shortly.' }}</p>
-                <div class="sh-ticket-success__ref">
-                  <span>Case Number</span>
-                  <strong>{{ createdCase.case_number }}</strong>
-                </div>
+                <p>
+                  {{ createdCase.message || 'Our Dar es Salaam support desk has logged your case and will respond shortly.' }}
+                </p>
                 <LhButton variant="on-dark" @click="resetTicketForm">
                   Submit Another Ticket
                 </LhButton>
@@ -253,19 +214,19 @@
 
               <form v-else class="sh-form" novalidate @submit.prevent="onSubmitTicket">
                 <div class="sh-form__row">
-                  <label class="sh-field">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>Your Name *</span>
                     <input
                       v-model.trim="form.name"
                       type="text"
                       required
                       placeholder="e.g. Amina Hassan"
-                      class="sh-input"
+                      class="lh-ed-input lh-ed-input--on-dark"
                     />
                   </label>
-                  <label class="sh-field">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>Category *</span>
-                    <select v-model="form.category" class="sh-input">
+                    <select v-model="form.category" class="lh-ed-input lh-ed-input--on-dark">
                       <option value="order_issue">Order Issue / Missing Item</option>
                       <option value="payment_refund">Selcom Payment or Refund</option>
                       <option value="ride_issue">Ride or Delivery Issue</option>
@@ -278,71 +239,67 @@
                 </div>
 
                 <div class="sh-form__row">
-                  <label class="sh-field">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>Phone / WhatsApp *</span>
                     <input
                       v-model.trim="form.phone"
                       type="tel"
                       placeholder="+255 7XX XXX XXX"
-                      class="sh-input"
+                      class="lh-ed-input lh-ed-input--on-dark"
                     />
                   </label>
-                  <label class="sh-field">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>Email Address</span>
                     <input
                       v-model.trim="form.email"
                       type="email"
                       placeholder="you@example.com"
-                      class="sh-input"
+                      class="lh-ed-input lh-ed-input--on-dark"
                     />
                   </label>
                 </div>
 
                 <div class="sh-form__row">
-                  <label class="sh-field">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>Subject *</span>
                     <input
                       v-model.trim="form.subject"
                       type="text"
                       required
                       placeholder="Short summary of your issue"
-                      class="sh-input"
+                      class="lh-ed-input lh-ed-input--on-dark"
                     />
                   </label>
-                  <label class="sh-field">
+                  <label class="lh-ed-field lh-ed-field--on-dark">
                     <span>Order / Trip Number (optional)</span>
                     <input
                       v-model.trim="form.order_number"
                       type="text"
                       placeholder="e.g. ORD-10428"
-                      class="sh-input"
+                      class="lh-ed-input lh-ed-input--on-dark"
                     />
                   </label>
                 </div>
 
-                <label class="sh-field">
+                <label class="lh-ed-field lh-ed-field--on-dark">
                   <span>How can we help? *</span>
                   <textarea
                     v-model.trim="form.description"
                     rows="4"
                     required
                     placeholder="Include what happened, your neighborhood or shop name, and any helpful details."
-                    class="sh-input sh-input--textarea"
+                    class="lh-ed-input lh-ed-input--on-dark lh-ed-input--textarea"
                   />
                 </label>
 
-                <p v-if="formError" class="sh-form__error" role="alert">
-                  <Icon icon="solar:danger-circle-bold" width="16" height="16" aria-hidden="true" />
-                  <span>{{ formError }}</span>
-                </p>
+                <p v-if="formError" class="sh-form__error" role="alert">{{ formError }}</p>
 
                 <LhButton
                   type="submit"
                   variant="on-dark"
                   size="lg"
-                  with-well
+                  with-arrow
                   :disabled="submitting"
-                  class="sh-form__submit"
                 >
                   {{ submitting ? 'Submitting Ticket…' : 'Submit Support Ticket' }}
                 </LhButton>
@@ -408,15 +365,14 @@ const audienceCards = [
 ] as const
 
 const quickPolicyLinks = [
-  { to: '/refund-policy', label: 'Refund Policy', icon: 'solar:wallet-money-bold' },
-  { to: '/data-deletion', label: 'Data Deletion', icon: 'solar:trash-bin-minimalistic-bold' },
-  { to: '/safety', label: 'Safety Standards', icon: 'solar:shield-check-bold' },
-  { to: '/child-safety', label: 'Child Safety', icon: 'solar:heart-pulse-bold' },
-  { to: '/privacy-policy', label: 'Privacy Policy', icon: 'solar:lock-keyhole-bold' },
-  { to: '/terms-of-use', label: 'Terms of Use', icon: 'solar:document-text-bold' },
+  { to: '/refund-policy', label: 'Refund Policy' },
+  { to: '/data-deletion', label: 'Data Deletion' },
+  { to: '/safety', label: 'Safety Standards' },
+  { to: '/child-safety', label: 'Child Safety' },
+  { to: '/privacy-policy', label: 'Privacy Policy' },
+  { to: '/terms-of-use', label: 'Terms of Use' },
 ] as const
 
-// Live support chat
 const openingChat = ref(false)
 const chatError = ref('')
 
@@ -451,7 +407,6 @@ async function handleOpenLiveChat() {
   }
 }
 
-// My recent tickets
 const myCases = ref<MySupportCase[]>([])
 const loadingCases = ref(false)
 const casesError = ref('')
@@ -470,7 +425,6 @@ async function loadMyCases() {
   }
 }
 
-// Submit support ticket
 const form = reactive<{
   name: string
   email: string
@@ -593,373 +547,233 @@ onMounted(() => {
 
 <style scoped>
 .sh-inline-error {
-  margin: 0.65rem 0 0;
-  font-size: 0.86rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
   font-weight: 600;
   color: #dc2626;
 }
 
-.sh-channels {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.sh-channels__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.sh-channels__hours {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.sh-channels__grid {
-  display: grid;
-  gap: 0.7rem;
-}
-
-@media (min-width: 520px) {
-  .sh-channels__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.sh-channel-card {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.75rem;
-  align-items: center;
-  padding: 0.85rem 0.95rem;
-  border-radius: 0.9rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  text-decoration: none;
-  text-align: left;
-  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
-}
-
-.sh-channel-card--btn {
-  width: 100%;
-  cursor: pointer;
-  font: inherit;
-}
-
-.sh-channel-card:hover:not(:disabled) {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(247, 168, 41, 0.65);
-  color: #ffffff;
-}
-
-.sh-channel-card__icon {
-  display: grid;
-  place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 0.7rem;
-  background: rgba(247, 168, 41, 0.22);
-  color: #f7a829;
-}
-
-.sh-channel-card div {
-  display: grid;
-  gap: 0.08rem;
-  min-width: 0;
-}
-
-.sh-channel-card strong {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.sh-channel-card span {
-  font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.8);
-  overflow-wrap: anywhere;
-}
-
-/* Quick Policy Strip */
-.sh-policy-strip {
-  padding-block: 0.5rem 0;
-}
-
-.sh-policy-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  padding: 0.9rem 1.15rem;
-  border-radius: 1rem;
-  background: var(--lh-surface, #fff);
-  border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
-}
-
-.sh-policy-bar__label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lh-eyebrow, #3b1a5a);
-}
-
-.sh-policy-bar__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.sh-policy-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.38rem 0.78rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--lh-primary, #5c308f) 8%, transparent);
-  color: var(--lh-text, #1a1a1a);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 180ms ease, color 180ms ease;
-}
-
-.sh-policy-pill:hover {
-  background: var(--lh-primary, #5c308f);
-  color: #ffffff;
-}
-
-/* Role guides */
-.sh-guides-grid {
-  display: grid;
-  gap: 1.1rem;
-}
-
-@media (min-width: 640px) {
-  .sh-guides-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .sh-guides-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.sh-guide-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  text-decoration: none;
-  color: inherit;
-}
-
-.sh-guide-card__icon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.8rem;
-  background: color-mix(in srgb, var(--lh-primary, #5c308f) 12%, transparent);
-  color: var(--lh-primary, #5c308f);
-}
-
-.sh-guide-card h3 {
-  margin: 0.15rem 0 0;
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--lh-text, #1a1a1a);
-}
-
-.sh-guide-card p {
+.sh-channel-list {
+  list-style: none;
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--lh-text-muted, #4a4a4a);
-  flex: 1;
+  padding: 0;
+  display: grid;
+  border-top: 1px solid var(--lh-border-strong, rgba(31, 20, 46, 0.2));
 }
 
-.sh-guide-card__cta {
+@media (min-width: 760px) {
+  .sh-channel-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sh-channel-row {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+@media (min-width: 760px) {
+  .sh-channel-row:nth-child(odd) {
+    padding-right: clamp(1.5rem, 3.5vw, 2.75rem);
+    border-right: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
+  }
+
+  .sh-channel-row:nth-child(even) {
+    padding-left: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+}
+
+.sh-channel-row__label {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lh-eyebrow, #3B1A5A);
+}
+
+.sh-channel-row__value {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.35rem;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--lh-primary, #5c308f);
+  gap: 0.45rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--lh-text, #1A1423);
+  text-decoration: none;
+  transition: color 150ms ease;
 }
 
-/* My Recent Tickets */
+.sh-channel-row__btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sh-channel-row__value:hover {
+  color: var(--kkoo-primary-text, #5C308F);
+}
+
+.sh-channel-row__meta {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--lh-text-muted, #4E455C);
+}
+
+.sh-policy-nav {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.4rem;
+  font-size: 0.9rem;
+}
+
+.sh-policy-nav__label {
+  font-weight: 700;
+  color: var(--lh-text-muted, #4E455C);
+}
+
+.sh-policy-nav a {
+  font-weight: 700;
+  color: var(--kkoo-primary-text, #5C308F);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--lh-accent, #F7A829) 70%, transparent);
+  padding-bottom: 0.05rem;
+}
+
+.sh-role-rail__link {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+}
+
 .sh-tickets-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.5rem;
 }
 
 .sh-refresh-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--lh-border-strong, rgba(26, 26, 26, 0.16));
-  background: var(--lh-surface, #fff);
-  color: var(--lh-text, #1a1a1a);
-  font-size: 0.84rem;
-  font-weight: 600;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  background: transparent;
+  padding-inline: 0;
   cursor: pointer;
-}
-
-.sh-cases-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 768px) {
-  .sh-cases-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.sh-case-card {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.sh-case-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.sh-case-num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--lh-primary, #5c308f);
-}
-
-.sh-case-status {
-  padding: 0.22rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: color-mix(in srgb, var(--lh-accent, #f7a829) 22%, transparent);
-  color: var(--lh-text, #1a1a1a);
-}
-
-.sh-case-status[data-status='resolved'],
-.sh-case-status[data-status='closed'] {
-  background: color-mix(in srgb, #10b981 18%, transparent);
-  color: #047857;
-}
-
-.sh-case-card h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--lh-text, #1a1a1a);
-}
-
-.sh-case-card__meta {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-  color: var(--lh-text-muted, #555);
-}
-
-.sh-case-card__note {
-  margin: 0.2rem 0 0;
-  padding: 0.65rem 0.8rem;
-  border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--lh-primary, #5c308f) 6%, transparent);
-  font-size: 0.84rem;
-  line-height: 1.45;
-  color: var(--lh-text, #1a1a1a);
+  font-size: 0.9rem;
 }
 
 .sh-empty {
-  text-align: center;
-  color: var(--lh-text-muted, #555);
+  margin: 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
+  font-size: 0.95rem;
+  color: var(--lh-text-muted, #4E455C);
 }
 
 .sh-empty--error {
   color: #dc2626;
 }
 
-/* Ticket Dark Band */
+.sh-cases-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--lh-border-strong, rgba(31, 20, 46, 0.2));
+}
+
+.sh-case-row {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--lh-border, rgba(31, 20, 46, 0.11));
+}
+
+@media (min-width: 720px) {
+  .sh-case-row {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+
+.sh-case-row__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sh-case-row__meta strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--lh-text, #1A1423);
+}
+
+.sh-case-row__status {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--kkoo-accent-text, #945200);
+}
+
+.sh-case-row__status[data-status='resolved'],
+.sh-case-row__status[data-status='closed'] {
+  color: #15803d;
+}
+
+.sh-case-row__body h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--lh-text, #1A1423);
+}
+
+.sh-case-row__sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--lh-text-muted, #4E455C);
+}
+
+.sh-case-row__note {
+  margin: 0.45rem 0 0;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--lh-text, #1A1423);
+}
+
 .sh-ticket-band__grid {
   display: grid;
-  gap: 2rem;
+  gap: clamp(1.75rem, 4vw, 3rem);
   align-items: start;
 }
 
 @media (min-width: 920px) {
   .sh-ticket-band__grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   }
 }
 
-.sh-ticket-band__copy code {
-  font-weight: 700;
-  color: #f7a829;
-}
-
-.sh-ticket-points {
-  list-style: none;
+.sh-ticket-note {
   margin: 1.35rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.65rem;
-}
-
-.sh-ticket-points li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.6rem;
-  align-items: start;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.sh-ticket-points svg {
-  color: #f7a829;
-  margin-top: 0.12rem;
-}
-
-.sh-ticket-card {
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  border-radius: 1.2rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(255, 250, 246, 0.72);
 }
 
 .sh-form {
   display: grid;
-  gap: 0.95rem;
+  gap: 1rem;
 }
 
 .sh-form__row {
   display: grid;
-  gap: 0.95rem;
+  gap: 1rem;
 }
 
 @media (min-width: 600px) {
@@ -968,123 +782,39 @@ onMounted(() => {
   }
 }
 
-.sh-field {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.sh-field span {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.sh-input {
-  width: 100%;
-  padding: 0.68rem 0.85rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(18, 8, 30, 0.55);
-  color: #ffffff;
-  font: inherit;
-  font-size: 0.9rem;
-}
-
-.sh-input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.sh-input:focus {
-  outline: 2px solid #f7a829;
-  outline-offset: 1px;
-}
-
-.sh-input--textarea {
-  resize: vertical;
-  min-height: 5.5rem;
-}
-
 .sh-form__error {
   margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: #fca5a5;
 }
 
-.sh-form__submit {
-  width: 100%;
-}
-
 .sh-ticket-success {
   display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 0.85rem;
-  padding: 1rem 0.5rem;
-  color: #ffffff;
-}
-
-.sh-ticket-success__icon {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.22);
-  color: #6ee7b7;
+  gap: 0.75rem;
+  justify-items: start;
 }
 
 .sh-ticket-success h3 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 800;
+  color: #fffaf6;
 }
 
 .sh-ticket-success p {
   margin: 0;
-  max-width: 28rem;
-  color: rgba(255, 255, 255, 0.86);
-  line-height: 1.5;
+  font-size: 0.975rem;
+  line-height: 1.6;
+  color: rgba(255, 250, 246, 0.86);
 }
 
-.sh-ticket-success__ref {
-  display: grid;
-  gap: 0.2rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: 0.85rem;
-  background: rgba(247, 168, 41, 0.16);
-  border: 1px solid rgba(247, 168, 41, 0.45);
+:global(html[data-bs-theme='dark']) .sh-policy-nav a {
+  color: #F9B84A;
 }
 
-.sh-ticket-success__ref span {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.sh-ticket-success__ref strong {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.15rem;
-  color: #f7a829;
-}
-
-/* Dark mode tweaks */
-:global([data-bs-theme='dark']) .sh-guide-card__icon {
-  background: color-mix(in srgb, var(--lh-accent, #f7a829) 16%, transparent);
-  color: var(--lh-accent, #f7a829);
-}
-
-:global([data-bs-theme='dark']) .sh-guide-card__cta,
-:global([data-bs-theme='dark']) .sh-case-num {
-  color: var(--lh-accent, #f7a829);
-}
-
-:global([data-bs-theme='dark']) .sh-case-status[data-status='resolved'],
-:global([data-bs-theme='dark']) .sh-case-status[data-status='closed'] {
-  color: #6ee7b7;
+:global(html[data-bs-theme='dark']) .sh-case-row__status[data-status='resolved'],
+:global(html[data-bs-theme='dark']) .sh-case-row__status[data-status='closed'] {
+  color: #4ade80;
 }
 </style>
