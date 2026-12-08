@@ -327,6 +327,7 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { premiumAdminApi } from '@/api'
 import { formatApiError } from '@/utils/formatApiError'
+import { formatHumanDateTime } from '@/utils/humanDate'
 import FeatureFlags from './FeatureFlags.vue'
 import PremiumMetrics from './PremiumMetrics.vue'
 import {
@@ -415,10 +416,8 @@ function applySettings(target: PremiumAdminSettings, source: PremiumAdminSetting
 }
 
 function formatDate(value?: string | null) {
-  if (!value) return 'just now'
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return value
-  return date.toLocaleString()
+  if (!value) return 'Just now'
+  return formatHumanDateTime(value)
 }
 
 function formatPercent(value: number) {

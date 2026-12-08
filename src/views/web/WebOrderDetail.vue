@@ -373,6 +373,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import { ordersUserApi, logisticsBuyerApi } from '@/api'
+import { formatHumanDateTime } from '@/utils/humanDate'
 import { reviewsApi } from '@/api/reviews'
 import { formatApiError } from '@/utils/formatApiError'
 import { formatOrderStatus, googleMapsNavigateUrl, googleMapsSearchUrl, orderStatusPillClass } from '@/utils/buyerFormat'
@@ -755,9 +756,7 @@ const awaitingPoints = computed(() => {
 })
 
 function formatDate(v: unknown) {
-  if (!v) return '—'
-  const d = new Date(String(v))
-  return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleString()
+  return formatHumanDateTime(v as string | null | undefined)
 }
 
 function formatMoney(v: unknown) {

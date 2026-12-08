@@ -34,6 +34,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import { getFlashSale } from '@/api/flashSales'
+import { formatHumanDateTime } from '@/utils/humanDate'
 import { catalogPublicApi } from '@/api/catalog'
 import type { FlashSale } from '@/types/flashSales'
 import { formatApiError } from '@/utils/formatApiError'
@@ -53,7 +54,7 @@ const loading = ref(false)
 const error = ref('')
 
 function formatDate(v: string) {
-  return new Date(v).toLocaleString()
+  return formatHumanDateTime(v)
 }
 
 async function load() {

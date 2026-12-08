@@ -451,6 +451,7 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import MarketingLayout from '@/views/marketing/MarketingLayout.vue'
+import { formatHumanDate, formatHumanDateTime } from '@/utils/humanDate'
 import KkooAccountButton from '@/components/auth/KkooAccountButton.vue'
 import {
   eventsApi,
@@ -528,19 +529,11 @@ function categoryLabel(cat?: string) {
 }
 
 function formatDate(iso: string) {
-  try {
-    return new Date(iso).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
-  } catch {
-    return iso
-  }
+  return formatHumanDate(iso)
 }
 
 function formatDateTime(iso: string) {
-  try {
-    return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
-  } catch {
-    return iso
-  }
+  return formatHumanDateTime(iso)
 }
 
 function formatPrice(amount: number, currency = 'TZS') {

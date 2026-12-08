@@ -108,6 +108,7 @@
 import { ref } from 'vue'
 import { getGroupOrder } from '@/api'
 import type { GroupOrderDetail } from '@/types/groupOrders'
+import { formatHumanDateTime } from '@/utils/humanDate'
 
 const code = ref('')
 const loading = ref(false)
@@ -115,9 +116,7 @@ const error = ref('')
 const detail = ref<GroupOrderDetail | null>(null)
 
 function formatWhen(iso?: string) {
-  if (!iso) return '—'
-  const d = new Date(iso)
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString()
+  return formatHumanDateTime(iso)
 }
 
 function formatRemaining(seconds?: number) {

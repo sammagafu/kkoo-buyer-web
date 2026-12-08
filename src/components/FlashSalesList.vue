@@ -141,6 +141,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { formatHumanDateTime } from '@/utils/humanDate'
 import {
   adminListFlashSales,
   adminCreateFlashSale,
@@ -219,8 +220,7 @@ function badgeClass(sale: FlashSale): string {
 }
 
 function formatDate(iso: string): string {
-  if (!iso) return '—'
-  return new Date(iso).toLocaleString()
+  return formatHumanDateTime(iso)
 }
 
 function toIso(local: string): string {

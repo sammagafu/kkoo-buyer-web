@@ -68,6 +68,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { PremiumAdminMetrics } from '@/types/premium'
+import { formatHumanDateTime } from '@/utils/humanDate'
 
 const props = defineProps<{
   metrics: PremiumAdminMetrics
@@ -114,9 +115,7 @@ const programCards = computed(() => [
 
 function formatDate(value?: string | null) {
   if (!value) return 'Just now'
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return value
-  return date.toLocaleString()
+  return formatHumanDateTime(value)
 }
 </script>
 
