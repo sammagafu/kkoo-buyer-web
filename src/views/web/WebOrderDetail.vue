@@ -235,6 +235,101 @@
         </div>
       </section>
 
+      <section v-if="canRate" class="buyer-detail-card buyer-rating-card">
+        <BuyerSectionHeader title="Rate this order" subtitle="Share your feedback on the delivery rider and items." />
+
+        <p v-if="ratingFeedback" class="buyer-xp-toast mb-2" :class="ratingFeedbackErr ? 'buyer-xp-toast--err' : 'buyer-xp-toast--ok'">
+          {{ ratingFeedback }}
+        </p>
+
+        <!-- Rider Rating -->
+        <div v-if="riderAssignmentId" class="buyer-rating-block">
+          <div class="buyer-rating-block__head">
+            <strong>Delivery rider<span v-if="riderDisplayName"> · {{ riderDisplayName }}</span></strong>
+            <span v-if="riderAlreadyRated" class="buyer-status-pill buyer-status-pill--success">
+              Rated ★ {{ tracking?.buyer_rating ?? riderRatingDraft }}/5
+            </span>
+          </div>
+          <p v-if="riderAlreadyRated && tracking?.buyer_review" class="buyer-page-head__meta">
+            "{{ tracking.buyer_review }}"
+          </p>
+          <div v-else class="buyer-rating-form">
+            <div class="buyer-rating-stars" role="radiogroup" aria-label="Rate rider">
+              <button
+                v-for="star in 5"
+                :key="'rider-' + star"
+                type="button"
+                class="buyer-star-btn"
+                :class="{ 'buyer-star-btn--on': star <= riderRatingDraft }"
+                :aria-label="`${star} stars`"
+                @click="riderRatingDraft = star"
+              >
+                ★
+              </button>
+            </div>
+            <input
+              v-model="riderCommentDraft"
+              type="text"
+              class="buyer-rating-input"
+              placeholder="Optional note about the delivery (e.g. fast, polite)…"
+            />
+            <button
+              type="button"
+              class="buyer-venue__chip buyer-venue__chip--primary"
+              :disabled="submittingRiderRating || riderRatingDraft < 1"
+              @click="submitRiderRating"
+            >
+              {{ submittingRiderRating ? 'Submitting…' : 'Submit rider rating' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Product / Order Item Ratings -->
+        <div v-for="entry in ratableItems" :key="entry.productId" class="buyer-rating-block">
+          <div class="buyer-rating-block__head">
+            <strong>{{ entry.name }}</strong>
+            <span v-if="submittedProductRatings[entry.productId]" class="buyer-status-pill buyer-status-pill--success">
+              Rated ★ {{ submittedProductRatings[entry.productId].rating }}/5
+            </span>
+          </div>
+          <p
+            v-if="submittedProductRatings[entry.productId]?.comment"
+            class="buyer-page-head__meta"
+          >
+            "{{ submittedProductRatings[entry.productId].comment }}"
+          </p>
+          <div v-else class="buyer-rating-form">
+            <div class="buyer-rating-stars" role="radiogroup" :aria-label="`Rate ${entry.name}`">
+              <button
+                v-for="star in 5"
+                :key="`item-${entry.productId}-${star}`"
+                type="button"
+                class="buyer-star-btn"
+                :class="{ 'buyer-star-btn--on': star <= (itemRatingDrafts[entry.productId] ?? 5) }"
+                :aria-label="`${star} stars`"
+                @click="itemRatingDrafts[entry.productId] = star"
+              >
+                ★
+              </button>
+            </div>
+            <input
+              v-model="itemCommentDrafts[entry.productId]"
+              type="text"
+              class="buyer-rating-input"
+              placeholder="Optional comment about item quality…"
+            />
+            <button
+              type="button"
+              class="buyer-venue__chip buyer-venue__chip--primary"
+              :disabled="submittingProductId === entry.productId"
+              @click="submitItemRating(entry.productId)"
+            >
+              {{ submittingProductId === entry.productId ? 'Submitting…' : 'Submit item rating' }}
+            </button>
+          </div>
+        </div>
+      </section>
+
       <div class="buyer-hub-list">
         <BuyerHubCard
           v-if="canReturn"
@@ -278,6 +373,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import { ordersUserApi, logisticsBuyerApi } from '@/api'
+import { reviewsApi } from '@/api/reviews'
 import { formatApiError } from '@/utils/formatApiError'
 import { formatOrderStatus, googleMapsNavigateUrl, googleMapsSearchUrl, orderStatusPillClass } from '@/utils/buyerFormat'
 import { normalizeStoreStatus, storeProgressStates, type StoreProgressKey } from '@/utils/orderProgress'
@@ -520,6 +616,131 @@ const canReturn = computed(() => {
   return ['delivered', 'completed', 'shipped'].includes(s)
 })
 
+const canRate = computed(() => {
+  const s = String(order.value?.status ?? '').toLowerCase()
+  return ['delivered', 'completed'].includes(s)
+})
+
+const riderAssignmentId = computed(() => {
+  const idNum = Number(tracking.value?.assignment_id ?? 0)
+  return Number.isFinite(idNum) && idNum > 0 ? idNum : 0
+})
+
+const riderDisplayName = computed(() => {
+  const r = tracking.value?.rider as Record<string, unknown> | null | undefined
+  if (!r) return ''
+  return String(r.full_name ?? r.name ?? '').trim()
+})
+
+const riderAlreadyRated = computed(() => Boolean(tracking.value?.review_submitted || tracking.value?.buyer_rating))
+const riderRatingDraft = ref(5)
+const riderCommentDraft = ref('')
+const submittingRiderRating = ref(false)
+const ratingFeedback = ref('')
+const ratingFeedbackErr = ref(false)
+
+const submittedProductRatings = reactive<Record<number, { rating: number; comment?: string }>>({})
+const itemRatingDrafts = reactive<Record<number, number>>({})
+const itemCommentDrafts = reactive<Record<number, string>>({})
+const submittingProductId = ref<number | null>(null)
+
+function resolveItemProductId(item: Record<string, unknown>): number {
+  const direct = Number(item.product_id ?? 0)
+  if (Number.isFinite(direct) && direct > 0) return direct
+  const prod = item.product as Record<string, unknown> | undefined
+  const prodId = Number(prod?.id ?? 0)
+  if (Number.isFinite(prodId) && prodId > 0) return prodId
+  if (typeof item.sku_snapshot === 'string' && item.sku_snapshot.trim()) {
+    try {
+      const parsed = JSON.parse(item.sku_snapshot)
+      const obj = Array.isArray(parsed) ? parsed[0] : parsed
+      const snapId = Number(obj?.product_id ?? obj?.product?.id ?? 0)
+      if (Number.isFinite(snapId) && snapId > 0) return snapId
+    } catch {
+      // ignore
+    }
+  }
+  return 0
+}
+
+const ratableItems = computed(() => {
+  const seen = new Set<number>()
+  const out: Array<{ productId: number; name: string }> = []
+  for (const it of items.value) {
+    const pid = resolveItemProductId(it)
+    if (pid > 0 && !seen.has(pid)) {
+      seen.add(pid)
+      out.push({ productId: pid, name: resolveItemName(it) })
+    }
+  }
+  return out
+})
+
+async function loadMyReviews(orderId: number) {
+  try {
+    const { data } = await reviewsApi.listByOrder(orderId)
+    for (const r of data?.results ?? []) {
+      const pid = Number(r.product_id ?? 0)
+      if (pid > 0) {
+        submittedProductRatings[pid] = { rating: Number(r.rating ?? 5), comment: r.comment }
+      }
+    }
+  } catch {
+    // non-fatal
+  }
+}
+
+async function submitRiderRating() {
+  if (!riderAssignmentId.value || riderRatingDraft.value < 1) return
+  submittingRiderRating.value = true
+  ratingFeedback.value = ''
+  ratingFeedbackErr.value = false
+  try {
+    await logisticsBuyerApi.reviewAssignment(riderAssignmentId.value, {
+      rating: riderRatingDraft.value,
+      comment: riderCommentDraft.value.trim() || undefined,
+    })
+    if (tracking.value) {
+      tracking.value = {
+        ...tracking.value,
+        review_submitted: true,
+        buyer_rating: riderRatingDraft.value,
+        buyer_review: riderCommentDraft.value.trim(),
+      }
+    }
+    ratingFeedback.value = 'Thank you! Your rider rating has been saved.'
+  } catch (e) {
+    ratingFeedback.value = formatApiError(e, 'Could not submit rider rating')
+    ratingFeedbackErr.value = true
+  } finally {
+    submittingRiderRating.value = false
+  }
+}
+
+async function submitItemRating(productId: number) {
+  const orderId = Number(order.value?.id ?? props.id)
+  if (!orderId || !productId) return
+  const rating = itemRatingDrafts[productId] ?? 5
+  const comment = (itemCommentDrafts[productId] ?? '').trim()
+  submittingProductId.value = productId
+  ratingFeedback.value = ''
+  ratingFeedbackErr.value = false
+  try {
+    await reviewsApi.submit(orderId, {
+      product_id: productId,
+      rating,
+      comment: comment || undefined,
+    })
+    submittedProductRatings[productId] = { rating, comment }
+    ratingFeedback.value = 'Thank you! Your item rating has been saved.'
+  } catch (e) {
+    ratingFeedback.value = formatApiError(e, 'Could not submit item rating')
+    ratingFeedbackErr.value = true
+  } finally {
+    submittingProductId.value = null
+  }
+}
+
 const pointsEarned = computed(() => {
   const n = Number(order.value?.loyalty_points_earned ?? order.value?.points_earned ?? 0)
   return Number.isFinite(n) && n > 0 ? Math.round(n) : 0
@@ -665,6 +886,9 @@ async function load(silent = false) {
     } catch {
       if (!silent) tracking.value = null
     }
+    if (['delivered', 'completed'].includes(String(row.status ?? '').toLowerCase())) {
+      await loadMyReviews(orderId)
+    }
   } catch (e) {
     if (!silent) error.value = formatApiError(e, t('buyerXp.orders.couldNotLoad'))
   } finally {
@@ -759,5 +983,49 @@ onUnmounted(stopPolling)
   margin: 0;
   white-space: nowrap;
   align-self: center;
+}
+.buyer-rating-block {
+  padding: 12px 0;
+  border-top: 1px solid var(--buyer-border, #e5e7eb);
+}
+.buyer-rating-block:first-of-type {
+  border-top: 0;
+  padding-top: 4px;
+}
+.buyer-rating-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.buyer-rating-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.buyer-rating-stars {
+  display: flex;
+  gap: 4px;
+}
+.buyer-star-btn {
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 2px;
+}
+.buyer-star-btn--on {
+  color: #f59e0b;
+}
+.buyer-rating-input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--buyer-border, #d1d5db);
+  font-size: 14px;
 }
 </style>
