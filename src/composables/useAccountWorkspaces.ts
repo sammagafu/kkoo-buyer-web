@@ -105,18 +105,19 @@ export function useAccountWorkspaces() {
         href: hasCrm ? bizWebPath('/seller/crm') : undefined,
         cta: t('buyerXp.hub.workspaces.openCrm'),
       },
-      {
-        title: t('buyerXp.hub.workspaces.adminDashboard'),
-        icon: 'solar:shield-user-bold',
-        available: hasAdmin || hasStaff,
-        status:
-          hasAdmin || hasStaff
-            ? t('buyerXp.hub.workspaces.available')
-            : t('buyerXp.hub.workspaces.restricted'),
-        role: hasAdmin ? ROLES.ADMIN : hasStaff ? ROLES.STAFF : null,
-        href: hasAdmin || hasStaff ? adminWebPath('/dashboard') : undefined,
-        cta: t('buyerXp.hub.workspaces.openAdmin'),
-      },
+      ...(hasAdmin || hasStaff
+        ? [
+            {
+              title: t('buyerXp.hub.workspaces.adminDashboard'),
+              icon: 'solar:shield-user-bold',
+              available: true,
+              status: t('buyerXp.hub.workspaces.available'),
+              role: hasAdmin ? ROLES.ADMIN : ROLES.STAFF,
+              href: adminWebPath('/dashboard?role=admin'),
+              cta: t('buyerXp.hub.workspaces.openAdmin'),
+            },
+          ]
+        : []),
     ]
   })
 

@@ -104,7 +104,10 @@ function inferAvailableAccountRoles(user: User | null): AccountRole[] {
   ) {
     roles.add(ROLES.ADMIN)
   }
-  if (roleStrings.includes('staff') || user.is_staff === true || user.isStaff === true) {
+  if (
+    !roles.has(ROLES.ADMIN) &&
+    (roleStrings.includes('staff') || user.is_staff === true || user.isStaff === true)
+  ) {
     roles.add(ROLES.STAFF)
   }
   if (roleStrings.includes('seller') || user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true) {

@@ -263,26 +263,20 @@ const workspaceCards = computed(() => [
     href: roleAvailability.value.has(ROLES.CRM_MEMBER) ? bizWebPath('/seller/crm') : undefined,
     cta: 'Open CRM',
   },
-  {
-    title: 'Admin dashboard',
-    icon: 'solar:shield-user-bold',
-    available: roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF),
-    status: roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF) ? 'Available' : 'Restricted',
-    role: roleAvailability.value.has(ROLES.ADMIN)
-      ? ROLES.ADMIN
-      : roleAvailability.value.has(ROLES.STAFF)
-        ? ROLES.STAFF
-        : null,
-    route:
-      roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF)
-        ? undefined
-        : null,
-    href:
-      roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF)
-        ? adminWebPath('/dashboard')
-        : undefined,
-    cta: 'Open admin',
-  },
+  ...(roleAvailability.value.has(ROLES.ADMIN) || roleAvailability.value.has(ROLES.STAFF)
+    ? [
+        {
+          title: 'Admin dashboard',
+          icon: 'solar:shield-user-bold',
+          available: true,
+          status: 'Available',
+          role: roleAvailability.value.has(ROLES.ADMIN) ? ROLES.ADMIN : ROLES.STAFF,
+          route: undefined,
+          href: adminWebPath('/dashboard?role=admin'),
+          cta: 'Open admin',
+        },
+      ]
+    : []),
 ])
 
 async function switchRole(role: AccountRole) {
