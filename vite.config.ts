@@ -40,9 +40,12 @@ export default defineConfig({
 
           if (
             id.includes('/vue/') ||
+            id.includes('/@vue/') ||
             id.includes('/vue-router/') ||
             id.includes('/pinia/') ||
-            id.includes('/vue-i18n/')
+            id.includes('/vue-demi/') ||
+            id.includes('/vue-i18n/') ||
+            id.includes('/@intlify/')
           ) {
             return 'framework'
           }
@@ -92,7 +95,7 @@ export default defineConfig({
             return 'date-utils'
           }
 
-          return 'vendor'
+          return undefined
         },
       },
     },
