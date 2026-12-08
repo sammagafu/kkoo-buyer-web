@@ -61,23 +61,26 @@ function getRoleStrings(user: User): string[] {
   return []
 }
 
-/** Infer role from GET /users/me/ or login response. Handles roles[], role, user_type, is_staff, is_seller, etc. */
+/** Infer role from GET /users/me/ or login response. Prioritizes Admin/Staff over Seller when a user holds both. */
 function inferRole(user: User | null): Role | null {
   if (!user) return null
 
   const roles = getRoleStrings(user)
-  if (roles.includes('all')) return ROLES.ADMIN
-  if (roles.includes('admin') || roles.includes('superuser')) return ROLES.ADMIN
-  if (roles.includes('staff')) return ROLES.STAFF
-  if (roles.includes('seller')) return ROLES.SELLER
+  const isAdminFlag = (user as User & { is_admin?: boolean }).is_admin === true
+  const isSuperuserFlag = user.is_superuser === true || user.isSuperuser === true
+  const isStaffFlag = user.is_staff === true || user.isStaff === true
+
+  if (isSuperuserFlag || isAdminFlag || roles.includes('all') || roles.includes('admin') || roles.includes('superuser')) {
+    return ROLES.ADMIN
+  }
+  if (isStaffFlag || roles.includes('staff')) {
+    return ROLES.STAFF
+  }
+  if (roles.includes('seller') || user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true) {
+    return ROLES.SELLER
+  }
   const r = roles[0]
   if (r === ROLES.ADMIN || r === ROLES.STAFF || r === ROLES.SELLER) return r as Role
-
-  if (user.is_superuser === true || user.isSuperuser === true) return ROLES.ADMIN
-  if (user.is_staff === true || user.isStaff === true) return ROLES.STAFF
-  if (user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true)
-    return ROLES.SELLER
-  if ((user as User & { is_admin?: boolean }).is_admin === true) return ROLES.ADMIN
 
   const memberships = (user as User & { business_memberships?: unknown[] }).business_memberships
   if (Array.isArray(memberships) && memberships.length > 0) return ROLES.CRM_MEMBER
@@ -88,30 +91,32 @@ function inferRole(user: User | null): Role | null {
 function inferAvailableAccountRoles(user: User | null): AccountRole[] {
   if (!user) return []
 
-  const roles = new Set<AccountRole>([BUYER_ACCOUNT_ROLE])
+  const roles = new Set<AccountRole>()
   const roleStrings = getRoleStrings(user)
 
-  if (roleStrings.includes('all')) roles.add(ROLES.ADMIN)
-  if (roleStrings.includes('admin') || roleStrings.includes('superuser')) roles.add(ROLES.ADMIN)
-  if (roleStrings.includes('staff')) roles.add(ROLES.STAFF)
-  if (roleStrings.includes('seller')) roles.add(ROLES.SELLER)
-  if (roleStrings.includes(ROLES.CRM_MEMBER)) roles.add(ROLES.CRM_MEMBER)
-
-  if (user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true) {
-    roles.add(ROLES.SELLER)
-  }
-  if (user.is_superuser === true || user.isSuperuser === true || (user as User & { is_admin?: boolean }).is_admin === true) {
+  if (
+    roleStrings.includes('all') ||
+    roleStrings.includes('admin') ||
+    roleStrings.includes('superuser') ||
+    user.is_superuser === true ||
+    user.isSuperuser === true ||
+    (user as User & { is_admin?: boolean }).is_admin === true
+  ) {
     roles.add(ROLES.ADMIN)
   }
-  if (user.is_staff === true || user.isStaff === true) {
+  if (roleStrings.includes('staff') || user.is_staff === true || user.isStaff === true) {
     roles.add(ROLES.STAFF)
+  }
+  if (roleStrings.includes('seller') || user.is_seller === true || user.isSeller === true || user.profile?.is_seller === true) {
+    roles.add(ROLES.SELLER)
   }
 
   const memberships = (user as User & { business_memberships?: unknown[] }).business_memberships
-  if (Array.isArray(memberships) && memberships.length > 0) {
+  if (roleStrings.includes(ROLES.CRM_MEMBER) || (Array.isArray(memberships) && memberships.length > 0)) {
     roles.add(ROLES.CRM_MEMBER)
   }
 
+  roles.add(BUYER_ACCOUNT_ROLE)
   return Array.from(roles)
 }
 
