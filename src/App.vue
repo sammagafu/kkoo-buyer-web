@@ -11,6 +11,9 @@
 import { computed, defineAsyncComponent, onMounted } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import { useBuyerAppShell } from '@/composables/useBuyerAppShell'
+import { useAutoPageTranslate } from '@/i18n/pageTranslator'
+
+useAutoPageTranslate()
 
 const BuyerBottomNav = defineAsyncComponent(() => import('@/components/buyer/BuyerBottomNav.vue'))
 const BuyerShoppingLayout = defineAsyncComponent(() => import('@/layouts/BuyerShoppingLayout.vue'))
