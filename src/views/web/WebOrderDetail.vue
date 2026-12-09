@@ -789,7 +789,7 @@ function resolveItemName(item: Record<string, unknown>): string {
 function formatPaymentMethodLabel(raw: unknown): string {
   const code = String(raw ?? '').trim().toLowerCase()
   const map: Record<string, string> = {
-    selcom: 'Selcom (M-Pesa / Card)',
+    selcom: 'Pay with Mobile or Card',
     mobile_money: 'Mobile Money',
     mpesa: 'M-Pesa',
     mixx: 'Mixx by Yas',

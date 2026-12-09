@@ -119,7 +119,12 @@ async function loadPaymentMethods() {
       if (SMART_CART_ONLINE.has(code)) payCode = code
       else if (SMART_CART_ONLINE.has(provider)) payCode = provider
       if (!payCode || options.some((o) => o.value === payCode)) continue
-      options.push({ value: payCode, text: m.label || payCode })
+      const rawLabel = m.label || payCode
+      const displayLabel =
+        payCode === 'selcom' || rawLabel.toLowerCase().includes('selcom')
+          ? 'Pay with Mobile or Card'
+          : rawLabel
+      options.push({ value: payCode, text: displayLabel })
     }
     paymentOptions.value = options
     if (!options.some((o) => o.value === paymentMethod.value)) {

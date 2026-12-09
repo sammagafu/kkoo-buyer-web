@@ -11,6 +11,7 @@ const EXACT_PHRASES: Record<string, Pair> = {
   'number of packages': { sw: 'Idadi ya vifurushi', fr: 'Nombre de packs' },
   'your full name': { sw: 'Jina lako kamili', fr: 'Votre nom complet' },
   'pay full bill': { sw: 'Lipa bili yote', fr: 'Payer la totalité' },
+  'pay with mobile or card': { sw: 'Lipa kwa Simu au Kadi', fr: 'Payer par Mobile ou Carte' },
   'split bill with friends': { sw: 'Gawana bili na marafiki', fr: 'Partager avec des amis' },
   'equal split': { sw: 'Gawana sawa', fr: 'Partage égal' },
   'custom amounts': { sw: 'Kiasi maalum', fr: 'Montants personnalisés' },

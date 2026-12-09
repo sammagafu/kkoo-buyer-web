@@ -151,7 +151,7 @@
             @click="paymentMethod = 'selcom'"
           >
             <Icon icon="solar:smartphone-2-bold" aria-hidden="true" />
-            <span>Selcom / Mobile Money</span>
+            <span>Pay with Mobile or Card</span>
             <span v-if="selcomBadgeLabel" class="buyer-ride-chip__badge">{{ selcomBadgeLabel }}</span>
           </button>
         </div>

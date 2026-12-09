@@ -473,7 +473,12 @@ const paymentSelectOptions = computed(() =>
   paymentMethods.value
     .filter((m) => m.is_enabled !== false)
     .map((m, i) => {
-      const baseLabel = m.label || m.code
+      const rawLabel = m.label || m.code
+      const isSelcom =
+        String(m.code || '').toLowerCase() === 'selcom' ||
+        String(m.provider || '').toLowerCase() === 'selcom' ||
+        rawLabel.toLowerCase().includes('selcom')
+      const baseLabel = isSelcom ? 'Pay with Mobile or Card' : rawLabel
       const suffix = isMockMode.value
         ? 'Simulated test mode (no real charge)'
         : i === 0
