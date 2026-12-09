@@ -1,8 +1,12 @@
 <template>
   <div class="booking-rooms-panel">
-    <header v-if="showHeader" class="booking-rooms-panel__head">
-      <p class="booking-rooms-panel__kicker">{{ t('buyerXp.booking.roomsServices') }}</p>
-      <h2 class="booking-rooms-panel__title">{{ title }}</h2>
+    <header v-if="showHeader || menuItems.length > 1" class="booking-rooms-panel__head booking-rooms-panel__head--bar">
+      <div v-if="showHeader">
+        <p class="booking-rooms-panel__kicker">{{ t('buyerXp.booking.roomsServices') }}</p>
+        <h2 class="booking-rooms-panel__title">{{ title }}</h2>
+      </div>
+      <span v-else class="kkoo-catalog-toolbar__count">{{ menuItems.length }} {{ menuItems.length === 1 ? 'room' : 'rooms' }}</span>
+      <BuyerViewModeToggle v-if="menuItems.length > 1" v-model="roomsViewMode" compact />
     </header>
 
     <p v-if="loading" class="shop-products__status">{{ t('buyerXp.booking.loadingRooms') }}</p>
@@ -16,7 +20,11 @@
       icon="solar:bed-bold"
     />
 
-    <ul v-if="menuItems.length" class="booking-rooms-list">
+    <ul
+      v-if="menuItems.length"
+      class="booking-rooms-list"
+      :class="{ 'booking-rooms-list--grid': roomsViewMode === 'grid' }"
+    >
       <li v-for="item in menuItems" :key="`${item.id}-${item.title}`" class="booking-room-row">
         <div
           class="booking-room-row__media"
@@ -102,7 +110,9 @@ import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import type { RestaurantMenuItem } from '@/api/superApp'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
+import BuyerViewModeToggle from '@/components/buyer/experience/BuyerViewModeToggle.vue'
 import SeatCountPicker from '@/components/buyer/SeatCountPicker.vue'
+import { useCatalogViewMode } from '@/composables/useCatalogViewMode'
 import { resolveAssetUrl } from '@/utils/assetUrl'
 
 type MenuItem = RestaurantMenuItem & {
@@ -117,6 +127,7 @@ type MenuItem = RestaurantMenuItem & {
 
 const paxByItem = reactive<Record<string, number>>({})
 const brokenCovers = reactive<Record<string, boolean>>({})
+const { viewMode: roomsViewMode } = useCatalogViewMode('booking-rooms', 'list')
 
 withDefaults(
   defineProps<{

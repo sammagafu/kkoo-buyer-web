@@ -1,0 +1,693 @@
+// Unified clean product cards, venue cards, Send Me picker & rooms grid/list
+// Device-adaptive: iOS Apple Glass ([data-device-ui="ios"]) vs Android Material 3 ([data-device-ui="android"])
+
+:root {
+  --kkoo-card-radius: 1rem;
+  --kkoo-card-media-radius: 0.78rem;
+  --kkoo-card-bg: #ffffff;
+  --kkoo-card-border: rgba(31, 27, 46, 0.09);
+  --kkoo-card-shadow: 0 2px 10px rgba(24, 18, 38, 0.05);
+  --kkoo-card-shadow-hover: 0 10px 26px rgba(24, 18, 38, 0.1);
+  --kkoo-card-plate: #f4f2f8;
+  --kkoo-card-ink: #1b1626;
+  --kkoo-card-muted: #665d75;
+  --kkoo-card-blur: none;
+  --kkoo-toggle-bg: #f1edf7;
+  --kkoo-toggle-active-bg: #ffffff;
+  --kkoo-toggle-active-ink: #5c308f;
+}
+
+[data-bs-theme="dark"] {
+  --kkoo-card-bg: #1b1626;
+  --kkoo-card-border: rgba(255, 255, 255, 0.1);
+  --kkoo-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --kkoo-card-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --kkoo-card-plate: #241e32;
+  --kkoo-card-ink: #f5f2fa;
+  --kkoo-card-muted: #aba2ba;
+  --kkoo-toggle-bg: rgba(255, 255, 255, 0.07);
+  --kkoo-toggle-active-bg: rgba(255, 255, 255, 0.14);
+  --kkoo-toggle-active-ink: #f7a829;
+}
+
+// iOS / Apple Glass surface system
+[data-device-ui="ios"] {
+  --kkoo-card-radius: 1.25rem;
+  --kkoo-card-media-radius: 0.95rem;
+  --kkoo-card-bg: rgba(255, 255, 255, 0.74);
+  --kkoo-card-border: rgba(255, 255, 255, 0.65);
+  --kkoo-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 28px rgba(31, 22, 54, 0.08);
+  --kkoo-card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 36px rgba(31, 22, 54, 0.13);
+  --kkoo-card-blur: blur(18px) saturate(165%);
+  --kkoo-toggle-bg: rgba(255, 255, 255, 0.56);
+  --kkoo-toggle-active-bg: rgba(255, 255, 255, 0.92);
+}
+
+[data-device-ui="ios"][data-bs-theme="dark"] {
+  --kkoo-card-bg: rgba(34, 28, 48, 0.66);
+  --kkoo-card-border: rgba(255, 255, 255, 0.16);
+  --kkoo-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 30px rgba(0, 0, 0, 0.36);
+  --kkoo-card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 16px 38px rgba(0, 0, 0, 0.48);
+  --kkoo-toggle-bg: rgba(255, 255, 255, 0.08);
+  --kkoo-toggle-active-bg: rgba(255, 255, 255, 0.18);
+}
+
+// Android / Material 3 surface system
+[data-device-ui="android"] {
+  --kkoo-card-radius: 1rem;
+  --kkoo-card-media-radius: 0.75rem;
+  --kkoo-card-blur: none;
+}
+
+// —— Page header + toolbar layout ——
+.kkoo-page-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.kkoo-catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.kkoo-catalog-toolbar--header {
+  align-items: flex-end;
+}
+
+.kkoo-catalog-toolbar--header > .buyer-sec-head {
+  margin-bottom: 0;
+  flex: 1 1 auto;
+}
+
+.kkoo-catalog-toolbar__count {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--kkoo-card-muted);
+}
+
+// —— Unified Grid | List Toggle Pill ——
+.kkoo-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: var(--kkoo-toggle-bg);
+  border: 1px solid var(--kkoo-card-border);
+  backdrop-filter: var(--kkoo-card-blur);
+  -webkit-backdrop-filter: var(--kkoo-card-blur);
+  flex-shrink: 0;
+}
+
+.kkoo-view-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 2.05rem;
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--kkoo-card-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.kkoo-view-toggle--compact .kkoo-view-toggle__btn {
+  height: 1.9rem;
+  padding: 0 0.62rem;
+  font-size: 0.76rem;
+}
+
+.kkoo-view-toggle__btn.is-active {
+  background: var(--kkoo-toggle-active-bg);
+  color: var(--kkoo-toggle-active-ink);
+  box-shadow: 0 2px 8px rgba(24, 18, 38, 0.1);
+}
+
+[data-device-ui="android"] .kkoo-view-toggle__btn.is-active {
+  background: color-mix(in srgb, var(--kkoo-primary, #5c308f) 14%, var(--kkoo-card-bg));
+  color: var(--kkoo-primary, #5c308f);
+  box-shadow: none;
+}
+
+[data-device-ui="android"][data-bs-theme="dark"] .kkoo-view-toggle__btn.is-active {
+  background: rgba(247, 168, 41, 0.2);
+  color: #f7a829;
+}
+
+// —— Same Unified Grid Layout Across Catalog, Hotels, Restaurants & Groceries ——
+.shop-product-grid:not(.shop-product-grid--list):not(.shop-product-grid--popular-row),
+.shop-product-grid--four:not(.shop-product-grid--list),
+.buyer-venue-list:not(.buyer-venue-list--rows) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .shop-product-grid:not(.shop-product-grid--list):not(.shop-product-grid--popular-row),
+  .shop-product-grid--four:not(.shop-product-grid--list),
+  .buyer-venue-list:not(.buyer-venue-list--rows) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .shop-product-grid:not(.shop-product-grid--list):not(.shop-product-grid--popular-row),
+  .shop-product-grid--four:not(.shop-product-grid--list),
+  .buyer-venue-list:not(.buyer-venue-list--rows) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+.shop-product-grid--list,
+.buyer-venue-list--rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+
+@media (min-width: 1200px) {
+  .shop-product-grid--list,
+  .buyer-venue-list--rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+}
+
+// —— Clean, Easy-to-Read Product Cards (Grid & List) ——
+.buyer-shopping-shell .store-product-card,
+.store-product-card {
+  height: 100%;
+  border-radius: var(--kkoo-card-radius);
+}
+
+.store-product-card--featured {
+  --featured-card-bg: var(--kkoo-card-bg);
+  --featured-card-ink: var(--kkoo-card-ink);
+  --featured-card-muted: var(--kkoo-card-muted);
+  --featured-card-plate: var(--kkoo-card-plate);
+  --featured-card-badge-bg: rgba(92, 48, 143, 0.92);
+  --featured-card-badge-ink: #ffffff;
+  --featured-card-shadow: var(--kkoo-card-shadow);
+}
+
+.store-product-card--featured .store-product-card__featured-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.65rem;
+  border-radius: var(--kkoo-card-radius);
+  background: var(--kkoo-card-bg);
+  border: 1px solid var(--kkoo-card-border);
+  box-shadow: var(--kkoo-card-shadow);
+  backdrop-filter: var(--kkoo-card-blur);
+  -webkit-backdrop-filter: var(--kkoo-card-blur);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.store-product-card--featured:hover .store-product-card__featured-shell,
+.store-product-card--featured:focus-within .store-product-card__featured-shell {
+  transform: translateY(-2px);
+  box-shadow: var(--kkoo-card-shadow-hover);
+  border-color: color-mix(in srgb, var(--kkoo-primary, #5c308f) 28%, var(--kkoo-card-border));
+}
+
+// Preserve true 2-column grid cards on mobile phones (override legacy row-conversion media query)
+@media (max-width: 767.98px) {
+  .store-product-card--featured .store-product-card__featured-shell {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.55rem;
+  }
+
+  .store-product-card--featured .store-product-card__featured-visual {
+    flex: none;
+    width: 100%;
+  }
+
+  .store-product-card--featured .store-product-card__image-wrap--featured {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .store-product-card--featured .store-product-card__body--featured {
+    padding: 0.65rem 0.2rem 0.2rem;
+    gap: 0.35rem;
+  }
+
+  .store-product-card--featured .store-product-card__desc {
+    display: none;
+  }
+
+  .store-product-card--featured .store-product-card__title {
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .store-product-card--featured .store-product-card__price {
+    font-size: 0.94rem;
+  }
+}
+
+.store-product-card--featured .store-product-card__image-wrap--featured,
+.buyer-shopping-shell .store-product-card__image-wrap {
+  border-radius: var(--kkoo-card-media-radius);
+  background: var(--kkoo-card-plate);
+}
+
+.store-product-card__status-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(27, 22, 38, 0.78);
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  backdrop-filter: blur(8px);
+}
+
+.store-product-card__status-badge--discount {
+  background: #f7a829;
+  color: #1c1300;
+}
+
+.store-product-card--featured .store-product-card__wish {
+  background: rgba(255, 255, 255, 0.86);
+  color: #2b1d3d;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+[data-bs-theme="dark"] .store-product-card--featured .store-product-card__wish {
+  background: rgba(27, 22, 38, 0.74);
+  color: #f5f2fa;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.store-product-card--featured .store-product-card__wish--active {
+  color: #e11d48 !important;
+}
+
+.store-product-card--featured .store-product-card__body--featured {
+  padding: 0.75rem 0.25rem 0.25rem;
+  gap: 0.4rem;
+}
+
+.store-product-card__store {
+  margin: 0 0 0.18rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--kkoo-card-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.store-product-card--featured .store-product-card__title,
+.store-product-card--row .store-product-card__title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--kkoo-card-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.store-product-card--featured .store-product-card__desc,
+.store-product-card--row .store-product-card__desc {
+  margin: 0.22rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--kkoo-card-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.store-product-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.28rem 0 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--kkoo-card-muted);
+}
+
+.store-product-card__rating-icon {
+  color: #f7a829;
+  font-size: 0.88rem;
+}
+
+.store-product-card__price-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.store-product-card__was {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--kkoo-card-muted);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.buyer-shopping-shell .store-product-card--featured .store-product-card__price,
+.buyer-shopping-shell .store-product-card--row .store-product-card__price,
+.store-product-card__price {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--kkoo-card-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.store-product-card--featured .store-product-card__cart-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--kkoo-primary, #5c308f);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(92, 48, 143, 0.24);
+}
+
+.store-product-card--featured .store-product-card__cart-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: 1.1rem;
+}
+
+[data-bs-theme="dark"] .store-product-card--featured .store-product-card__cart-btn,
+[data-bs-theme="dark"] .store-product-card__cart-btn--row {
+  background: #f7a829;
+  color: #1c1300;
+  box-shadow: 0 4px 12px rgba(247, 168, 41, 0.25);
+}
+
+// —— Clean List / Row Product Card ——
+.buyer-shopping-shell .store-product-card--row,
+.store-product-card--row {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: stretch;
+  padding: 0.75rem;
+  border-radius: var(--kkoo-card-radius);
+  background: var(--kkoo-card-bg);
+  border: 1px solid var(--kkoo-card-border);
+  box-shadow: var(--kkoo-card-shadow);
+  backdrop-filter: var(--kkoo-card-blur);
+  -webkit-backdrop-filter: var(--kkoo-card-blur);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.buyer-shopping-shell .store-product-card--row:hover,
+.store-product-card--row:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--kkoo-card-shadow-hover);
+  border-color: color-mix(in srgb, var(--kkoo-primary, #5c308f) 28%, var(--kkoo-card-border));
+}
+
+.store-product-card__row-media {
+  position: relative;
+  width: 6.75rem;
+  height: 6.75rem;
+}
+
+.store-product-card__row-media .store-product-card__visual,
+.store-product-card__row-media .store-product-card__image-wrap {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.store-product-card__body--row {
+  padding: 0.1rem 0;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.store-product-card__row-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.store-product-card__cart-btn--row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 2.15rem;
+  padding: 0 0.85rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--kkoo-primary, #5c308f);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.store-product-card__cart-btn--row:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 575.98px) {
+  .buyer-shopping-shell .store-product-card--row,
+  .store-product-card--row {
+    grid-template-columns: 5.75rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 0.65rem;
+  }
+
+  .store-product-card__row-media {
+    width: 5.75rem;
+    height: 5.75rem;
+  }
+
+  .store-product-card__cart-btn--row span {
+    display: none;
+  }
+
+  .store-product-card__cart-btn--row {
+    width: 2.15rem;
+    padding: 0;
+  }
+}
+
+// —— Venue Cards (Restaurants, Hotels, Groceries) — Same Adaptive Surface ——
+.buyer-venue,
+.buyer-venue--row,
+.buyer-venue--grid {
+  border-radius: var(--kkoo-card-radius);
+  background: var(--kkoo-card-bg);
+  border: 1px solid var(--kkoo-card-border);
+  box-shadow: var(--kkoo-card-shadow);
+  backdrop-filter: var(--kkoo-card-blur);
+  -webkit-backdrop-filter: var(--kkoo-card-blur);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.buyer-venue:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--kkoo-card-shadow-hover);
+  border-color: color-mix(in srgb, var(--kkoo-primary, #5c308f) 28%, var(--kkoo-card-border));
+}
+
+.buyer-venue--grid {
+  padding: 0.65rem;
+  gap: 0.55rem;
+}
+
+.buyer-venue--grid .buyer-venue__hero {
+  border-radius: var(--kkoo-card-media-radius);
+}
+
+.buyer-venue--grid .buyer-venue__name {
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--kkoo-card-ink);
+}
+
+.buyer-venue--grid .buyer-venue__addr,
+.buyer-venue--grid .buyer-venue__meta {
+  font-size: 0.76rem;
+}
+
+@media (max-width: 639.98px) {
+  .buyer-venue--grid {
+    padding: 0.55rem;
+  }
+
+  .buyer-venue__actions--grid {
+    gap: 0.35rem;
+  }
+
+  .buyer-venue__actions--grid .buyer-venue__chip {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.72rem;
+  }
+}
+
+// —— Hotels Grid Stage & Rooms Grid/List ——
+.booking-stays-grid-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.booking-rooms-panel__head--bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.booking-rooms-list--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 639.98px) {
+  .booking-rooms-list--grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.booking-rooms-list--grid .booking-room-row {
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  background: var(--kkoo-card-bg);
+  border-color: var(--kkoo-card-border);
+  box-shadow: var(--kkoo-card-shadow);
+  backdrop-filter: var(--kkoo-card-blur);
+  -webkit-backdrop-filter: var(--kkoo-card-blur);
+}
+
+.booking-rooms-list--grid .booking-room-row__media {
+  flex: none;
+  width: 100%;
+  height: 9.5rem;
+}
+
+// —— Send Me Product Picker Grid / List ——
+.send-picker__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.85rem 0.65rem;
+}
+
+.send-picker__controls .send-picker__search {
+  flex: 1;
+  margin: 0;
+}
+
+.send-picker__list--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.send-picker__row {
+  border-radius: var(--kkoo-card-radius);
+  background: var(--kkoo-card-bg);
+  border: 1px solid var(--kkoo-card-border);
+  box-shadow: var(--kkoo-card-shadow);
+  backdrop-filter: var(--kkoo-card-blur);
+  -webkit-backdrop-filter: var(--kkoo-card-blur);
+  color: var(--kkoo-card-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.send-picker__row:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--kkoo-card-shadow-hover);
+  border-color: color-mix(in srgb, var(--kkoo-primary, #5c308f) 28%, var(--kkoo-card-border));
+}
+
+.send-picker__row--grid {
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  padding: 0.55rem;
+  gap: 0.55rem;
+}
+
+.send-picker__row--grid .send-picker__thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--kkoo-card-media-radius);
+}
+
+.send-picker__row--grid .send-picker__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.send-picker__row--grid .send-picker__title {
+  font-size: 0.84rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.send-picker__row--grid .send-picker__store {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.send-picker__row--grid .send-picker__price {
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+}

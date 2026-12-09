@@ -86,7 +86,40 @@
         />
       </div>
 
-      <div v-else class="booking-stays-shell" :class="{ 'booking-stays-shell--split': browseMode === 'split' }">
+      <div v-else-if="browseMode === 'grid'" class="booking-stays-grid-stage">
+        <section class="buyer-venue-list" aria-label="Hotels">
+          <BuyerVenueCard
+            v-for="hotel in visibleHotels"
+            :key="hotelKey(hotel)"
+            layout="grid"
+            :name="hotelName(hotel)"
+            :address="hotelAddress(hotel) || t('buyerXp.booking.hospitality')"
+            :meta="hotelCardMeta(hotel)"
+            :image-url="hotelCoverUrl(hotel)"
+            kind="hotel"
+            icon="solar:buildings-2-bold"
+            :ride-to="rideLinkFor(hotel)"
+            :detail-to="canOpenDetail(hotel) ? venueDetailLink('hotel', hotelId(hotel)!) : undefined"
+            @view="selectHotel(hotel)"
+          />
+        </section>
+
+        <BookingRoomsPanel
+          v-if="selectedHotel"
+          class="booking-stays-map-stage__rooms"
+          :title="activeHotelName"
+          :loading="loadingMenu"
+          :menu-error="menuError"
+          :menu-items="menuItems"
+          :adding="adding"
+          :add-message="addMessage"
+          :add-error="addError"
+          :hotel-slug="hotelSlug"
+          @add-to-cart="addToCart"
+        />
+      </div>
+
+      <div v-else class="booking-stays-shell">
         <aside class="booking-stays-picker" aria-label="Hotels">
           <button
             v-for="hotel in visibleHotels"
@@ -119,17 +152,6 @@
             </span>
           </button>
         </aside>
-
-        <div v-if="browseMode === 'split'" class="booking-stays-shell__map">
-          <BuyerHotelsMap
-            :hotels="visibleHotels"
-            :center-lat="mapLat"
-            :center-lng="mapLng"
-            :selected-hotel-id="activeHotelId"
-            expand
-            @select="selectHotel"
-          />
-        </div>
 
         <main class="booking-stays-detail" aria-label="Rooms and services">
           <div v-if="selectedHotel" class="booking-stays-detail__hero" :style="hotelCoverStyle(selectedHotel)">
@@ -223,6 +245,7 @@ import BuyerSearchBar from '@/components/buyer/experience/BuyerSearchBar.vue'
 import BuyerHotelsMap from '@/components/buyer/experience/BuyerHotelsMap.vue'
 import BookingRoomsPanel from '@/components/buyer/experience/BookingRoomsPanel.vue'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
+import BuyerVenueCard from '@/components/buyer/experience/BuyerVenueCard.vue'
 
 type MenuItem = RestaurantMenuItem & {
   description?: string
@@ -231,15 +254,15 @@ type MenuItem = RestaurantMenuItem & {
   image_url?: string
   photos?: Array<{ url?: string; is_primary?: boolean }>
 }
-type BrowseMode = 'list' | 'map' | 'split'
+type BrowseMode = 'grid' | 'list' | 'map'
 
 const { t } = useI18n()
 const { adding, addMessage, addError, addProduct: addProductToCart } = useAddToCart()
 
 const viewModes = computed(() => [
+  { id: 'grid' as BrowseMode, label: 'Grid', icon: 'solar:widget-2-bold' },
   { id: 'list' as BrowseMode, label: t('buyerXp.booking.list'), icon: 'solar:list-bold' },
   { id: 'map' as BrowseMode, label: t('buyerXp.booking.map'), icon: 'solar:map-bold' },
-  { id: 'split' as BrowseMode, label: t('buyerXp.booking.split'), icon: 'solar:widget-5-bold' },
 ])
 
 const hotels = ref<HotelRow[]>([])
@@ -252,7 +275,7 @@ const hotelError = ref('')
 const menuError = ref('')
 const searchTerm = ref('')
 const openOnly = ref(false)
-const browseMode = ref<BrowseMode>('list')
+const browseMode = ref<BrowseMode>('grid')
 const mapLat = ref(defaultMapCenter().lat)
 const mapLng = ref(defaultMapCenter().lng)
 
@@ -295,6 +318,16 @@ function canOpenDetail(hotel: HotelRow) {
 
 function typicalReady(hotel: HotelRow) {
   return hotelTypicalReadyLabel(hotel.prep_time_minutes, t)
+}
+
+function hotelCardMeta(hotel: HotelRow) {
+  const parts: string[] = []
+  if (hotel.open_now) parts.push(t('buyerXp.booking.open'))
+  const dist = formatHotelDistance(hotelDistanceMeters(hotel))
+  if (dist) parts.push(dist)
+  const ready = typicalReady(hotel)
+  if (ready) parts.push(ready)
+  return parts.join(' · ')
 }
 
 function rideLinkFor(hotel: HotelRow) {

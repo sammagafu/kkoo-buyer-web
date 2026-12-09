@@ -157,8 +157,13 @@
     <!-- Groceries / compact shop -->
     <template v-else>
       <header v-if="viewMode === 'directory'" class="buyer-page-head">
-        <h1 class="buyer-page-head__title">{{ compact ? t('buyerXp.marketplace.groceries') : t('buyerXp.marketplace.shop') }}</h1>
-        <p v-if="compact" class="buyer-page-head__meta">{{ t('buyerXp.marketplace.groceryMeta') }}</p>
+        <div class="kkoo-page-head-row">
+          <div>
+            <h1 class="buyer-page-head__title">{{ compact ? t('buyerXp.marketplace.groceries') : t('buyerXp.marketplace.shop') }}</h1>
+            <p v-if="compact" class="buyer-page-head__meta">{{ t('buyerXp.marketplace.groceryMeta') }}</p>
+          </div>
+          <BuyerViewModeToggle v-model="storesLayout" />
+        </div>
         <BuyerSearchBar
           v-model="searchTerm"
           :placeholder="compact ? t('buyerXp.marketplace.searchGroceryStores') : t('buyerXp.marketplace.searchProducts')"
@@ -198,7 +203,12 @@
         <RouterLink :to="rideLink" class="fulfillment-action__btn">{{ t('buyerXp.marketplace.requestBoda') }}</RouterLink>
       </div>
 
-      <section v-if="viewMode === 'directory'" class="buyer-venue-list" aria-label="Grocery stores">
+      <section
+        v-if="viewMode === 'directory'"
+        class="buyer-venue-list"
+        :class="{ 'buyer-venue-list--rows': storesLayout === 'list' }"
+        aria-label="Grocery stores"
+      >
         <p v-if="loadingStores" class="shop-products__status">{{ t('buyerXp.marketplace.loadingStores') }}</p>
         <p v-else-if="storeLoadError" class="shop-products__status shop-products__status--error">{{ storeLoadError }}</p>
         <BuyerEmptyState
@@ -227,6 +237,7 @@
         <BuyerVenueCard
           v-for="store in filteredStores"
           :key="storeKey(store)"
+          :layout="storesLayout"
           :name="store.business_name || t('buyerXp.marketplace.storeFallback')"
           :address="store.business_address"
           :image-url="venueImageUrl(store)"
@@ -293,6 +304,8 @@ import BuyerVenueCard from '@/components/buyer/experience/BuyerVenueCard.vue'
 import BuyerProductGridSection from '@/components/buyer/experience/BuyerProductGridSection.vue'
 import BuyerSearchBar from '@/components/buyer/experience/BuyerSearchBar.vue'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
+import BuyerViewModeToggle from '@/components/buyer/experience/BuyerViewModeToggle.vue'
+import { useCatalogViewMode } from '@/composables/useCatalogViewMode'
 import BuyerCampaignCarousel from '@/components/buyer/BuyerCampaignCarousel.vue'
 import BuyerCampaignStrip from '@/components/buyer/BuyerCampaignStrip.vue'
 import { useAuthDisplay } from '@/composables/useAuthDisplay'
@@ -319,6 +332,7 @@ const auth = useAuthStore()
 const { carouselCampaigns, stripCampaigns, loadHomeCampaigns, dismissCarousel, dismissStrip, trackImpression } = useBuyerCampaigns()
 const openBuyerCart = inject<() => void>('openBuyerCart', () => {})
 const { adding, addError, addMessage, addProduct: addProductToCart } = useAddToCart()
+const { viewMode: storesLayout } = useCatalogViewMode('grocery-stores', 'grid')
 const xpRoot = ref<HTMLElement | null>(null)
 useBuyerReveal(xpRoot)
 

@@ -1,8 +1,13 @@
 <template>
   <div class="buyer-xp buyer-xp--wide eats-main">
     <header v-if="viewMode === 'directory'" class="buyer-page-head">
-      <h1 class="buyer-page-head__title">{{ t('buyerXp.eats.title') }}</h1>
-      <p class="buyer-page-head__meta">{{ t('buyerXp.eats.meta') }}</p>
+      <div class="kkoo-page-head-row">
+        <div>
+          <h1 class="buyer-page-head__title">{{ t('buyerXp.eats.title') }}</h1>
+          <p class="buyer-page-head__meta">{{ t('buyerXp.eats.meta') }}</p>
+        </div>
+        <BuyerViewModeToggle v-model="eatsLayout" />
+      </div>
       <BuyerSearchBar v-model="searchTerm" :placeholder="t('buyerXp.eats.searchPlaceholder')" />
     </header>
 
@@ -43,7 +48,12 @@
       :restaurant-name="activeRestaurant.business_name"
     />
 
-    <section v-if="viewMode === 'directory'" class="buyer-venue-list" aria-label="Restaurants">
+    <section
+      v-if="viewMode === 'directory'"
+      class="buyer-venue-list"
+      :class="{ 'buyer-venue-list--rows': eatsLayout === 'list' }"
+      aria-label="Restaurants"
+    >
       <p v-if="loadingRestaurants" class="shop-products__status">{{ t('buyerXp.eats.loadingRestaurants') }}</p>
       <p v-else-if="restaurantError" class="shop-products__status shop-products__status--error">{{ restaurantError }}</p>
       <BuyerEmptyState
@@ -64,6 +74,7 @@
       <BuyerVenueCard
         v-for="restaurant in filteredRestaurants"
         :key="entryKey(restaurant)"
+        :layout="eatsLayout"
         :name="restaurant.business_name || t('buyerXp.common.restaurantFallback')"
         :address="restaurant.business_address"
         :meta="restaurantMeta(restaurant)"
@@ -78,6 +89,10 @@
     </section>
 
     <section v-else class="shop-products" aria-label="Menu">
+      <div v-if="!loadingMenu && !menuError && displayMenuItems.length" class="kkoo-catalog-toolbar">
+        <span class="kkoo-catalog-toolbar__count">{{ displayMenuItems.length }} {{ displayMenuItems.length === 1 ? 'dish' : 'dishes' }}</span>
+        <BuyerViewModeToggle v-model="eatsMenuLayout" compact />
+      </div>
       <p v-if="loadingMenu" class="shop-products__status">{{ t('buyerXp.eats.loadingMenu') }}</p>
       <p v-else-if="menuError" class="shop-products__status shop-products__status--error">{{ menuError }}</p>
       <BuyerEmptyState
@@ -93,10 +108,11 @@
         </template>
       </BuyerEmptyState>
 
-      <div v-else class="shop-product-grid shop-product-grid--four">
+      <div v-else class="shop-product-grid shop-product-grid--four" :class="{ 'shop-product-grid--list': eatsMenuLayout === 'list' }">
         <BuyerStoreProductCard
           v-for="item in displayMenuItems"
           :key="String(item.id)"
+          :layout="eatsMenuLayout"
           :title="item.title"
           :description="item.description"
           :price-label="formatPrice(item.price ?? item.base_price ?? item.discount_price)"
@@ -150,6 +166,8 @@ import BuyerStoreProductCard from '@/components/buyer/BuyerStoreProductCard.vue'
 import BuyerSearchBar from '@/components/buyer/experience/BuyerSearchBar.vue'
 import BuyerVenueCard from '@/components/buyer/experience/BuyerVenueCard.vue'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
+import BuyerViewModeToggle from '@/components/buyer/experience/BuyerViewModeToggle.vue'
+import { useCatalogViewMode } from '@/composables/useCatalogViewMode'
 import { resolveAssetUrl, venueImageIsLogo, venueImageUrl } from '@/utils/assetUrl'
 import { venueDetailLink } from '@/utils/buyerDetailLinks'
 import { formatApiError } from '@/utils/formatApiError'
@@ -158,6 +176,8 @@ const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const { adding, addError, addMessage, addProduct: addProductToCart } = useAddToCart()
+const { viewMode: eatsLayout } = useCatalogViewMode('eats-directory', 'grid')
+const { viewMode: eatsMenuLayout } = useCatalogViewMode('eats-menu', 'grid')
 
 const restaurants = ref<RestaurantListItem[]>([])
 const menuItems = ref<RestaurantMenuItem[]>([])

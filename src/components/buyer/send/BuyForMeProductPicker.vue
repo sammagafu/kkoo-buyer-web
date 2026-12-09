@@ -10,9 +10,12 @@
             </button>
           </header>
 
-          <div class="send-picker__search">
-            <Icon icon="solar:magnifer-linear" aria-hidden="true" />
-            <input v-model.trim="search" type="search" placeholder="Search products…" autocomplete="off" />
+          <div class="send-picker__controls">
+            <div class="send-picker__search">
+              <Icon icon="solar:magnifer-linear" aria-hidden="true" />
+              <input v-model.trim="search" type="search" placeholder="Search products…" autocomplete="off" />
+            </div>
+            <BuyerViewModeToggle v-model="pickerViewMode" compact icon-only />
           </div>
 
           <div class="send-picker__body">
@@ -27,14 +30,19 @@
               :message="emptyMessage"
               :icon="emptyIcon"
             />
-            <ul v-else class="send-picker__list">
+            <ul v-else class="send-picker__list" :class="{ 'send-picker__list--grid': pickerViewMode === 'grid' }">
               <li v-for="prod in displayProducts" :key="productKey(prod)">
-                <button type="button" class="send-picker__row" @click="selectProduct(prod)">
+                <button
+                  type="button"
+                  class="send-picker__row"
+                  :class="{ 'send-picker__row--grid': pickerViewMode === 'grid' }"
+                  @click="selectProduct(prod)"
+                >
                   <div class="send-picker__thumb" aria-hidden="true">
                     <KkooMediaImg
                       v-if="imageSrc(prod) && !failedImages[productKey(prod)]"
                       :src="imageSrc(prod)"
-                      media-slot="thumb"
+                      media-slot="card"
                       alt=""
                       @error="failedImages[productKey(prod)] = true"
                     />
@@ -43,8 +51,9 @@
                   <div class="send-picker__copy">
                     <p class="send-picker__title">{{ prod.title || 'Product' }}</p>
                     <p class="send-picker__store">{{ offerLabel(prod) }}</p>
+                    <strong v-if="pickerViewMode === 'grid'" class="send-picker__price">{{ formatPrice(offerPrice(prod)) }}</strong>
                   </div>
-                  <strong class="send-picker__price">{{ formatPrice(offerPrice(prod)) }}</strong>
+                  <strong v-if="pickerViewMode !== 'grid'" class="send-picker__price">{{ formatPrice(offerPrice(prod)) }}</strong>
                 </button>
               </li>
             </ul>
@@ -72,6 +81,8 @@ import { useBuyForMePricingConfig } from '@/composables/useBuyForMePricingConfig
 import { buyForMeCategoryById, type BuyForMeCategoryId } from '@/constants/buyForMeCategories'
 import type { BuyForMeProductSelection } from '@/types/buyForMe'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
+import BuyerViewModeToggle from '@/components/buyer/experience/BuyerViewModeToggle.vue'
+import { useCatalogViewMode } from '@/composables/useCatalogViewMode'
 
 type CatalogProduct = {
   id?: number
@@ -98,6 +109,7 @@ const emit = defineEmits<{ select: [value: BuyForMeProductSelection] }>()
 
 const { load, storeIndex, distanceForSeller, storeNameForSeller, storeSlugForSeller } = useBuyForMeStoreIndex()
 const { load: loadPricingConfig } = useBuyForMePricingConfig()
+const { viewMode: pickerViewMode } = useCatalogViewMode('send-me-picker', 'grid')
 
 const products = ref<CatalogProduct[]>([])
 const loading = ref(false)

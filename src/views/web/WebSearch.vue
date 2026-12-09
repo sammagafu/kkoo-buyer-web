@@ -67,14 +67,18 @@
     </section>
 
     <section v-else-if="hasResults" class="buyer-surface" aria-label="Search results">
-      <BuyerSectionHeader
-        :title="t('buyerXp.search.results', { count: results.length })"
-        :subtitle="t('buyerXp.search.resultsFor', { query: query })"
-      />
-      <div v-if="results.length" class="shop-product-grid">
+      <div class="kkoo-catalog-toolbar kkoo-catalog-toolbar--header">
+        <BuyerSectionHeader
+          :title="t('buyerXp.search.results', { count: results.length })"
+          :subtitle="t('buyerXp.search.resultsFor', { query: query })"
+        />
+        <BuyerViewModeToggle v-if="results.length" v-model="viewMode" compact />
+      </div>
+      <div v-if="results.length" class="shop-product-grid" :class="{ 'shop-product-grid--list': viewMode === 'list' }">
         <BuyerStoreProductCard
           v-for="prod in results"
           :key="String(prod.id)"
+          :layout="viewMode"
           :title="prod.title"
           :description="prod.description"
           :price-label="formatPrice(prod.price ?? prod.base_price)"
@@ -128,6 +132,8 @@ import { Icon } from '@iconify/vue'
 import { catalogPublicApi, catalogSearchApi } from '@/api/catalog'
 import { useAuthStore } from '@/stores/auth'
 import { useAddToCart } from '@/composables/useAddToCart'
+import { useCatalogViewMode } from '@/composables/useCatalogViewMode'
+import BuyerViewModeToggle from '@/components/buyer/experience/BuyerViewModeToggle.vue'
 import BuyerSearchBar from '@/components/buyer/experience/BuyerSearchBar.vue'
 import BuyerSectionHeader from '@/components/buyer/experience/BuyerSectionHeader.vue'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
@@ -157,6 +163,7 @@ type SuggestItem = { label: string; type: string }
 const { t } = useI18n()
 const auth = useAuthStore()
 const router = useRouter()
+const { viewMode } = useCatalogViewMode('search', 'grid')
 const { addProduct: addProductToCart } = useAddToCart()
 const query = ref('')
 const results = ref<Product[]>([])

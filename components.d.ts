@@ -62,6 +62,7 @@ declare module 'vue' {
     BuyerTableBookingPanel: typeof import('./src/components/buyer/BuyerTableBookingPanel.vue')['default']
     BuyerTrackOrderBar: typeof import('./src/components/buyer/experience/BuyerTrackOrderBar.vue')['default']
     BuyerVenueCard: typeof import('./src/components/buyer/experience/BuyerVenueCard.vue')['default']
+    BuyerViewModeToggle: typeof import('./src/components/buyer/experience/BuyerViewModeToggle.vue')['default']
     BuyForMeDeliverySection: typeof import('./src/components/buyer/send/BuyForMeDeliverySection.vue')['default']
     BuyForMeItemEditor: typeof import('./src/components/buyer/send/BuyForMeItemEditor.vue')['default']
     BuyForMeProductPicker: typeof import('./src/components/buyer/send/BuyForMeProductPicker.vue')['default']

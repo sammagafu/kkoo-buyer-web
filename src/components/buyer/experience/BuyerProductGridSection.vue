@@ -1,5 +1,10 @@
 <template>
   <div>
+    <div v-if="showToggleRow" class="kkoo-catalog-toolbar">
+      <span class="kkoo-catalog-toolbar__count">{{ products.length }} {{ products.length === 1 ? 'item' : 'items' }}</span>
+      <BuyerViewModeToggle v-model="internalViewMode" compact />
+    </div>
+
     <p v-if="loading" class="shop-products__status">{{ t('buyerXp.products.loading') }}</p>
     <p v-else-if="error" class="shop-products__status shop-products__status--error">{{ error }}</p>
     <BuyerEmptyState
@@ -22,17 +27,19 @@
       class="shop-product-grid"
       :class="{
         'shop-product-grid--popular-row': layout === 'popular-row',
-        'shop-product-grid--list': cardLayout === 'list',
+        'shop-product-grid--list': effectiveLayout === 'list',
         'shop-product-grid--four': columns === 'four',
       }"
     >
       <BuyerStoreProductCard
         v-for="prod in products"
         :key="productKey(prod)"
-        :layout="cardLayout"
+        :layout="effectiveLayout"
         :title="prod.title"
         :description="layout === 'popular-row' ? undefined : prod.description"
-        :price-label="formatPrice(prod.price ?? prod.base_price)"
+        :price-label="formatPrice(effectivePrice(prod))"
+        :compare-at-label="compareAtLabel(prod)"
+        :discount-percent="discountPercent(prod)"
         :image-url="productImage(prod)"
         :store-label="showStoreLabel ? prod.store_name : undefined"
         :product-id="prod.id"
@@ -58,6 +65,8 @@ import { useRouter, RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import BuyerStoreProductCard from '@/components/buyer/BuyerStoreProductCard.vue'
 import BuyerEmptyState from '@/components/buyer/experience/BuyerEmptyState.vue'
+import BuyerViewModeToggle from '@/components/buyer/experience/BuyerViewModeToggle.vue'
+import { useCatalogViewMode, type CatalogViewMode } from '@/composables/useCatalogViewMode'
 import { resolveAssetUrl } from '@/utils/assetUrl'
 
 const router = useRouter()
@@ -70,6 +79,7 @@ export type GridProduct = {
   description?: string
   price?: number
   base_price?: number
+  discount_price?: number
   cover_image?: string
   image_url?: string
   photos?: Array<{ url?: string; is_primary?: boolean }>
@@ -93,7 +103,9 @@ const props = withDefaults(
     adding?: boolean
     showStoreLabel?: boolean
     layout?: 'default' | 'popular-row'
-    cardLayout?: 'grid' | 'list'
+    cardLayout?: CatalogViewMode
+    showViewToggle?: boolean
+    viewScope?: string
     columns?: 'default' | 'four'
     emptyTitle?: string
     emptyMessage?: string
@@ -104,7 +116,8 @@ const props = withDefaults(
     showEmptyAction?: boolean
   }>(),
   {
-    cardLayout: 'grid',
+    showViewToggle: true,
+    viewScope: 'catalog',
     columns: 'default',
     emptyIcon: 'solar:bag-smile-bold',
     emptyTone: 'default',
@@ -115,6 +128,23 @@ const props = withDefaults(
 
 defineEmits<{ add: [product: GridProduct, quantity?: number] }>()
 
+const { viewMode: internalViewMode } = useCatalogViewMode(props.viewScope, props.cardLayout ?? 'grid')
+
+const showToggleRow = computed(
+  () =>
+    props.showViewToggle &&
+    props.layout !== 'popular-row' &&
+    !props.cardLayout &&
+    !props.loading &&
+    props.products.length > 0,
+)
+
+const effectiveLayout = computed<CatalogViewMode>(() => {
+  if (props.layout === 'popular-row') return 'grid'
+  if (props.cardLayout) return props.cardLayout
+  return internalViewMode.value
+})
+
 const emptyTitleResolved = computed(
   () => props.emptyTitle || t('buyerXp.products.emptyTitle'),
 )
@@ -124,6 +154,24 @@ const emptyMessageResolved = computed(
 
 function productKey(prod: GridProduct) {
   return String(prod.id ?? `${prod.store_id}-${prod.title}`)
+}
+
+function effectivePrice(prod: GridProduct) {
+  return prod.discount_price ?? prod.price ?? prod.base_price
+}
+
+function compareAtLabel(prod: GridProduct) {
+  const sale = prod.discount_price
+  const anchor = prod.base_price ?? prod.price
+  if (sale == null || anchor == null || Number(anchor) <= Number(sale)) return null
+  return formatPrice(anchor)
+}
+
+function discountPercent(prod: GridProduct) {
+  const sale = prod.discount_price
+  const anchor = prod.base_price ?? prod.price
+  if (sale == null || anchor == null || Number(anchor) <= Number(sale) || Number(anchor) <= 0) return null
+  return Math.round(((Number(anchor) - Number(sale)) / Number(anchor)) * 100)
 }
 
 function formatPrice(val?: number | null) {

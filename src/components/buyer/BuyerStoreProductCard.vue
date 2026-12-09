@@ -3,7 +3,7 @@
     class="store-product-card"
     :class="layout === 'grid' ? 'store-product-card--grid store-product-card--featured' : 'store-product-card--row'"
   >
-    <!-- Featured grid catalogue card -->
+    <!-- Clean Grid Card -->
     <template v-if="layout === 'grid'">
       <div class="store-product-card__featured-shell">
         <div class="store-product-card__featured-visual">
@@ -18,11 +18,17 @@
                 @error="imageError = true"
               />
               <div v-else class="store-product-card__image store-product-card__placeholder" aria-hidden="true">
-                <Icon icon="solar:bowl-bold" class="store-product-card__placeholder-icon" />
+                <Icon icon="solar:bag-smile-bold-duotone" class="store-product-card__placeholder-icon" />
               </div>
             </div>
           </button>
-          <span v-if="statusBadge" class="store-product-card__status-badge">{{ statusBadge }}</span>
+          <span
+            v-if="statusBadge"
+            class="store-product-card__status-badge"
+            :class="{ 'store-product-card__status-badge--discount': isDiscountBadge }"
+          >
+            {{ statusBadge }}
+          </span>
           <button
             v-if="productId"
             type="button"
@@ -43,11 +49,14 @@
             <p v-if="description" class="store-product-card__desc">{{ description }}</p>
             <p v-if="ratingLine" class="store-product-card__rating">
               <Icon icon="solar:star-bold" class="store-product-card__rating-icon" aria-hidden="true" />
-              {{ ratingLine }}
+              <span>{{ ratingLine }}</span>
             </p>
           </button>
           <div class="store-product-card__foot">
-            <p v-if="priceLabel" class="store-product-card__price">{{ priceLabel }}</p>
+            <div class="store-product-card__price-stack">
+              <span v-if="compareAtLabel" class="store-product-card__was">{{ compareAtLabel }}</span>
+              <p v-if="priceLabel" class="store-product-card__price">{{ priceLabel }}</p>
+            </div>
             <button
               type="button"
               class="store-product-card__cart-btn"
@@ -63,47 +72,75 @@
       </div>
     </template>
 
-    <!-- List / row layout -->
+    <!-- Clean List / Row Card -->
     <template v-else>
-      <button type="button" class="store-product-card__visual" @click="emit('open')">
-        <div class="store-product-card__image-wrap">
-          <KkooMediaImg
-            v-if="imageUrl && !imageError"
-            :src="imageUrl"
-            media-slot="card"
-            :alt="title || t('buyerXp.products.productFallback')"
-            img-class="store-product-card__image store-product-card__image--cover"
-            @error="imageError = true"
-          />
-          <div v-else class="store-product-card__image store-product-card__placeholder" aria-hidden="true">
-            <Icon icon="solar:gallery-minimalistic-bold-duotone" class="store-product-card__placeholder-icon" />
+      <div class="store-product-card__row-media">
+        <button type="button" class="store-product-card__visual" @click="emit('open')">
+          <div class="store-product-card__image-wrap">
+            <KkooMediaImg
+              v-if="imageUrl && !imageError"
+              :src="imageUrl"
+              media-slot="card"
+              :alt="title || t('buyerXp.products.productFallback')"
+              img-class="store-product-card__image store-product-card__image--cover"
+              @error="imageError = true"
+            />
+            <div v-else class="store-product-card__image store-product-card__placeholder" aria-hidden="true">
+              <Icon icon="solar:bag-smile-bold-duotone" class="store-product-card__placeholder-icon" />
+            </div>
           </div>
-          <div class="store-product-card__badges">
-            <span v-if="showPreorderBadge" class="store-product-card__preorder">{{ t('buyerXp.products.preorder') }}</span>
-            <span v-if="categoryLabel" class="store-product-card__category">{{ categoryLabel }}</span>
-          </div>
-        </div>
-      </button>
-      <div class="store-product-card__body">
+        </button>
+        <span
+          v-if="statusBadge"
+          class="store-product-card__status-badge store-product-card__status-badge--row"
+          :class="{ 'store-product-card__status-badge--discount': isDiscountBadge }"
+        >
+          {{ statusBadge }}
+        </span>
+      </div>
+
+      <div class="store-product-card__body store-product-card__body--row">
         <button type="button" class="store-product-card__head store-product-card__head--open" @click="emit('open')">
           <div class="store-product-card__copy">
             <p v-if="storeLabel" class="store-product-card__store">{{ storeLabel }}</p>
             <h3 class="store-product-card__title">{{ displayTitle }}</h3>
             <p v-if="description" class="store-product-card__desc">{{ description }}</p>
+            <p v-if="ratingLine" class="store-product-card__rating">
+              <Icon icon="solar:star-bold" class="store-product-card__rating-icon" aria-hidden="true" />
+              <span>{{ ratingLine }}</span>
+            </p>
           </div>
-          <p v-if="priceLabel" class="store-product-card__price">{{ priceLabel }}</p>
         </button>
-        <div v-if="productId" class="store-product-card__actions store-product-card__actions--wish-only" @click.stop>
-          <button
-            type="button"
-            class="store-product-card__favorite"
-            :class="{ 'store-product-card__favorite--active': favorited }"
-            :disabled="togglingFavorite"
-            :aria-label="favorited ? t('buyerXp.product.removeFavorite') : t('buyerXp.product.saveFavorite')"
-            @click="toggleFavorite"
-          >
-            <Icon :icon="favorited ? 'solar:heart-bold' : 'solar:heart-linear'" aria-hidden="true" />
-          </button>
+
+        <div class="store-product-card__row-foot" @click.stop>
+          <div class="store-product-card__price-stack">
+            <span v-if="compareAtLabel" class="store-product-card__was">{{ compareAtLabel }}</span>
+            <p v-if="priceLabel" class="store-product-card__price">{{ priceLabel }}</p>
+          </div>
+          <div class="store-product-card__actions-end">
+            <button
+              v-if="productId"
+              type="button"
+              class="store-product-card__favorite"
+              :class="{ 'store-product-card__favorite--active': favorited }"
+              :disabled="togglingFavorite"
+              :aria-label="favorited ? t('buyerXp.product.removeFavorite') : t('buyerXp.product.saveFavorite')"
+              @click="toggleFavorite"
+            >
+              <Icon :icon="favorited ? 'solar:heart-bold' : 'solar:heart-linear'" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              class="store-product-card__cart-btn store-product-card__cart-btn--row"
+              :class="{ 'store-product-card__cart-btn--bounce': cartBounce }"
+              :disabled="disabled || adding"
+              :aria-label="t('buyerXp.products.add')"
+              @click="onAddClick"
+            >
+              <Icon icon="solar:cart-large-2-bold" aria-hidden="true" />
+              <span>{{ t('buyerXp.products.add') }}</span>
+            </button>
+          </div>
         </div>
       </div>
     </template>
@@ -124,6 +161,8 @@ const props = withDefaults(
     title?: string
     description?: string
     priceLabel?: string
+    compareAtLabel?: string | null
+    discountPercent?: number | null
     imageUrl?: string | null
     categoryLabel?: string
     storeLabel?: string
@@ -165,7 +204,12 @@ const showPreorderBadge = computed(() => {
   return mode === 'preorder' || Boolean(props.allowPreorder)
 })
 
+const isDiscountBadge = computed(() => Boolean(props.discountPercent && props.discountPercent > 0))
+
 const statusBadge = computed(() => {
+  if (props.discountPercent && props.discountPercent > 0) {
+    return `−${Math.round(props.discountPercent)}%`
+  }
   const custom = String(props.badgeLabel ?? '').trim()
   if (custom) return custom
   if (showPreorderBadge.value) return t('buyerXp.products.preorder').toUpperCase()
@@ -186,11 +230,8 @@ const ratingLine = computed(() => {
 const displayTitle = computed(() => {
   const raw = (props.title || '').trim()
   const base = raw || t('buyerXp.products.productFallback')
-  if (props.layout === 'grid' && base.length > 64) {
-    return `${base.slice(0, 64)}…`
-  }
-  if (typeof window !== 'undefined' && window.innerWidth < 576 && base.length > 120) {
-    return `${base.slice(0, 120)}…`
+  if (props.layout === 'grid' && base.length > 68) {
+    return `${base.slice(0, 68)}…`
   }
   return base
 })
