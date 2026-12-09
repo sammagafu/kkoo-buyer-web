@@ -57,115 +57,7 @@
       </div>
     </section>
 
-    <!-- 2. Open Hairline Payout Estimator -->
-    <section class="lh-ed-section">
-      <div class="lh-ed-page">
-        <header class="lh-ed-head">
-          <p class="lh-kicker">Transparent Dar es Salaam Economics</p>
-          <h2 class="lh-ed-h2">See what you keep every month in TZS.</h2>
-          <p class="lh-ed-sub">
-            Slide your monthly order volume and average basket size. Share your free
-            <strong>yourshop.kkooapp.co.tz</strong> link to pay 0% commission for your first 90 days.
-          </p>
-        </header>
-
-        <div class="lh-ed-calc">
-          <div class="lh-ed-calc__controls">
-            <div>
-              <p class="merchant-group-label">Order Channel</p>
-              <div class="lh-ed-underline-tabs" role="radiogroup" aria-label="Select commission channel">
-                <button
-                  v-for="ch in channels"
-                  :key="ch.id"
-                  type="button"
-                  role="radio"
-                  class="lh-ed-underline-tab"
-                  :class="{ 'is-active': selectedChannel === ch.id }"
-                  :aria-checked="selectedChannel === ch.id"
-                  @click="selectedChannel = ch.id"
-                >
-                  {{ ch.label }}
-                </button>
-              </div>
-            </div>
-
-            <div class="lh-ed-slider-group">
-              <div class="lh-ed-slider-head">
-                <label for="merchant-orders-slider">Monthly Orders</label>
-                <strong>{{ monthlyOrders }} orders / mo</strong>
-              </div>
-              <input
-                id="merchant-orders-slider"
-                v-model.number="monthlyOrders"
-                type="range"
-                min="10"
-                max="500"
-                step="5"
-                class="lh-ed-range"
-              />
-              <div class="lh-ed-slider-bounds">
-                <span>10 orders</span>
-                <span>250 orders</span>
-                <span>500 orders</span>
-              </div>
-            </div>
-
-            <div class="lh-ed-slider-group">
-              <div class="lh-ed-slider-head">
-                <label for="merchant-aov-slider">Average Order Value (TZS)</label>
-                <strong>{{ formatTzs(avgOrderValue) }}</strong>
-              </div>
-              <input
-                id="merchant-aov-slider"
-                v-model.number="avgOrderValue"
-                type="range"
-                min="10000"
-                max="150000"
-                step="5000"
-                class="lh-ed-range"
-              />
-              <div class="lh-ed-slider-bounds">
-                <span>TZS 10,000</span>
-                <span>TZS 75,000</span>
-                <span>TZS 150,000</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="lh-ed-calc__result">
-            <div>
-              <p class="lh-ed-calc__eyebrow">
-                Estimated Monthly Net Payout · {{ activeChannel.rate }}% Fee
-              </p>
-              <p class="lh-ed-calc__total">{{ formatTzs(monthlyNetPayout) }}</p>
-              <p class="lh-ed-calc__note">
-                {{ activeChannel.summary }} — settled to M-Pesa, Airtel Money, Mixx by Yas, or Bank.
-              </p>
-            </div>
-
-            <div class="lh-ed-calc__breakdown">
-              <div class="lh-ed-calc__row">
-                <span>Monthly Gross Sales (GMV)</span>
-                <strong>{{ formatTzs(monthlyGmv) }}</strong>
-              </div>
-              <div class="lh-ed-calc__row">
-                <span>KkooApp Commission ({{ activeChannel.rate }}%)</span>
-                <strong>{{ monthlyCommission === 0 ? 'TZS 0' : `- ${formatTzs(monthlyCommission)}` }}</strong>
-              </div>
-              <div
-                v-if="selectedChannel === 'microsite'"
-                class="lh-ed-calc__row lh-ed-calc__row--accent"
-              >
-                <span>90-Day Microsite Savings vs 2% Marketplace</span>
-                <strong>+{{ formatTzs(threeMonthSavings) }} saved</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Simple Text-Underline Tab Switcher for Verticals -->
+    <!-- 2. Simple Text-Underline Tab Switcher for Verticals -->
     <section class="lh-ed-section">
       <div class="lh-ed-page">
         <header class="lh-ed-head">
@@ -350,32 +242,11 @@ import MarketingLayout from './MarketingLayout.vue'
 import LhButton from './partials/house/LhButton.vue'
 import { houseRoles } from '@/config/landing-house'
 import { bizSignInUrl } from '@/config/landing-links'
-import { formatTzs } from '@/utils/kkooPricing'
 
 const heroImage = houseRoles.find((r) => r.key === 'sell')!.image
 
 const merchantWhatsappUrl =
   'https://wa.me/255788419991?text=Hi%20KkooApp%2C%20I%20want%20to%20launch%20my%20free%20storefront%20in%20Dar%20es%20Salaam'
-
-const channels = [
-  { id: 'microsite', label: 'Your Microsite (0% · 90 days)', rate: 0, summary: 'Direct Instagram & WhatsApp traffic' },
-  { id: 'marketplace', label: 'Marketplace (2%)', rate: 2, summary: 'New buyers discovering you on KkooApp' },
-  { id: 'elite', label: 'Seller Elite (1%)', rate: 1, summary: 'High-volume verified Dar es Salaam sellers' },
-] as const
-
-type ChannelId = (typeof channels)[number]['id']
-const selectedChannel = ref<ChannelId>('microsite')
-const monthlyOrders = ref(120)
-const avgOrderValue = ref(45000)
-
-const activeChannel = computed(
-  () => channels.find((c) => c.id === selectedChannel.value) ?? channels[0],
-)
-
-const monthlyGmv = computed(() => monthlyOrders.value * avgOrderValue.value)
-const monthlyCommission = computed(() => Math.round(monthlyGmv.value * (activeChannel.value.rate / 100)))
-const monthlyNetPayout = computed(() => monthlyGmv.value - monthlyCommission.value)
-const threeMonthSavings = computed(() => Math.round(monthlyGmv.value * 0.02 * 3))
 
 const verticalTabs = [
   {

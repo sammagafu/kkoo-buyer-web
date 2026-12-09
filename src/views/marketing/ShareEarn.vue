@@ -47,115 +47,7 @@
       </div>
     </section>
 
-    <!-- 2. Open Hairline-Divided Monthly Earnings Calculator -->
-    <section class="lh-ed-section">
-      <div class="lh-ed-page">
-        <header class="lh-ed-head">
-          <p class="lh-kicker">Monthly Earnings Calculator</p>
-          <h2 class="lh-ed-h2">See what consistent sharing pays every month.</h2>
-          <p class="lh-ed-sub">
-            Combine product link commissions ({{ shareCommissionRate }}%), friend and shop referrals,
-            and monthly streak bonuses — all paid out in TZS via Mobile Money.
-          </p>
-        </header>
-
-        <div class="lh-ed-calc">
-          <div class="lh-ed-calc__controls">
-            <div class="lh-ed-slider-group">
-              <div class="lh-ed-slider-head">
-                <label for="share-orders-slider">Product orders from your links / month</label>
-                <strong>{{ monthlyLinkOrders }} orders</strong>
-              </div>
-              <input
-                id="share-orders-slider"
-                v-model.number="monthlyLinkOrders"
-                type="range"
-                min="5"
-                max="150"
-                step="5"
-                class="lh-ed-range"
-              />
-              <div class="lh-ed-slider-bounds">
-                <span>5 orders</span>
-                <span>75 orders</span>
-                <span>150 orders</span>
-              </div>
-            </div>
-
-            <div class="lh-ed-slider-group">
-              <div class="lh-ed-slider-head">
-                <label for="share-price-slider">Average product price (TZS)</label>
-                <strong>{{ formatTzs(avgProductPrice) }}</strong>
-              </div>
-              <input
-                id="share-price-slider"
-                v-model.number="avgProductPrice"
-                type="range"
-                min="15000"
-                max="150000"
-                step="5000"
-                class="lh-ed-range"
-              />
-              <div class="lh-ed-slider-bounds">
-                <span>TZS 15,000</span>
-                <span>TZS 80,000</span>
-                <span>TZS 150,000</span>
-              </div>
-            </div>
-
-            <div class="lh-ed-slider-group">
-              <div class="lh-ed-slider-head">
-                <label for="share-friends-slider">Friends invited / month</label>
-                <strong>{{ friendsInvited }} friends</strong>
-              </div>
-              <input
-                id="share-friends-slider"
-                v-model.number="friendsInvited"
-                type="range"
-                min="0"
-                max="50"
-                step="1"
-                class="lh-ed-range"
-              />
-              <div class="lh-ed-slider-bounds">
-                <span>0 friends</span>
-                <span>25 friends</span>
-                <span>50 friends</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="lh-ed-calc__result">
-            <div>
-              <p class="lh-ed-calc__eyebrow">
-                Estimated Monthly Earnings · {{ shareCommissionRate }}% Product Rate
-              </p>
-              <p class="lh-ed-calc__total">{{ formatTzs(totalMonthlyEarnings) }}</p>
-              <p class="lh-ed-calc__note">
-                Paid directly to M-Pesa, Airtel Money, or Mixx by Yas once the 24-hour delivery escrow clears.
-              </p>
-            </div>
-
-            <div class="lh-ed-calc__breakdown">
-              <div class="lh-ed-calc__row">
-                <span>Product Share Commission ({{ shareCommissionRate }}%)</span>
-                <strong>{{ formatTzs(productShareCommission) }}</strong>
-              </div>
-              <div class="lh-ed-calc__row">
-                <span>Invite Rewards ({{ friendsInvited }} × TZS 2,500)</span>
-                <strong>{{ formatTzs(inviteRewards) }}</strong>
-              </div>
-              <div class="lh-ed-calc__row lh-ed-calc__row--accent">
-                <span>Loyalty &amp; Streak Bonus</span>
-                <strong>+ {{ formatTzs(loyaltyBonus) }}</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Borderless Numbered Hairline Rail (01–03) -->
+    <!-- 2. Borderless Numbered Hairline Rail (01–03) -->
     <section class="lh-ed-section">
       <div class="lh-ed-page">
         <header class="lh-ed-head">
@@ -242,13 +134,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import MarketingLayout from './MarketingLayout.vue'
 import LhButton from './partials/house/LhButton.vue'
 import { houseRoles } from '@/config/landing-house'
 import { useKkooPricing } from '@/composables/useKkooPricing'
-import { formatTzs } from '@/utils/kkooPricing'
 
 const heroImage = houseRoles.find((r) => r.key === 'earn')!.image
 
@@ -259,24 +150,6 @@ onMounted(() => {
 })
 
 const shareCommissionRate = computed(() => config.value.creator.shareCommissionPercent || 5)
-
-const monthlyLinkOrders = ref(30)
-const avgProductPrice = ref(45000)
-const friendsInvited = ref(10)
-
-const productShareCommission = computed(() =>
-  Math.round(monthlyLinkOrders.value * avgProductPrice.value * (shareCommissionRate.value / 100)),
-)
-const inviteRewards = computed(() => friendsInvited.value * 2500)
-const loyaltyBonus = computed(() => {
-  if (monthlyLinkOrders.value >= 80) return 35000
-  if (monthlyLinkOrders.value >= 40) return 20000
-  if (monthlyLinkOrders.value >= 15) return 10000
-  return 5000
-})
-const totalMonthlyEarnings = computed(
-  () => productShareCommission.value + inviteRewards.value + loyaltyBonus.value,
-)
 
 const earningPillars = [
   {
