@@ -2004,7 +2004,7 @@ export default {
     eyebrow: 'CAREERS · DAR ES SALAAM',
     heroTitle: 'Build Tanzania’s commerce backbone at',
     heroAccent: 'KkooApp',
-    heroLead: 'Join our team at 4th Floor, Togo Tower, Dar es Salaam — building escrow-protected shopping, electric delivery fleets, and merchant Point of Sale tools.',
+    heroLead: 'Join our team at 4th Floor, Togo Tower, Dar es Salaam — building escrow-protected shopping, reliable local delivery, and merchant Point of Sale tools.',
     heroCardTitle: 'Apply online',
     heroCardCopy: 'Share your background and a short note — our hiring team reviews every application directly.',
     loading: 'Loading roles…',
@@ -2794,7 +2794,7 @@ export default {
       },
       restaurants: {
         title: 'Restaurant Partner Help',
-        lead: 'Put your Dar es Salaam kitchen online with fast EV food delivery, pickup, and synced Point of Sale.',
+        lead: 'Put your Dar es Salaam kitchen online with fast hot food delivery, pickup, and synced Point of Sale.',
         cta: 'Register your restaurant',
         q1: 'How do I list my restaurant or kitchen on KkooApp?',
         a1: 'Sign up through Merchant Onboarding, select Restaurant / Kitchen as your business type, complete Identity Verification, upload your menu with TZS prices, and go live.',

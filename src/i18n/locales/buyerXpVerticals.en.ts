@@ -313,7 +313,7 @@ export const buyerXpVerticals = {
     fleetHint: 'Choose Express for fast urgent drops, or low-cost Standard delivery arriving on the next scheduled window.',
     standardEv: 'Standard — next day',
     express: 'Express',
-    expressHint: 'Priority same-day electric delivery across all serviceable areas.',
+    expressHint: 'Priority same-day express delivery across all serviceable areas.',
     expressUnavailable: 'Area not serviceable',
     paymentRecommended: 'Recommended',
     preorderTitle: 'Pre-order items in cart',

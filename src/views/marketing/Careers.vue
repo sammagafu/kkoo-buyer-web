@@ -20,7 +20,7 @@
             </span>
             <span class="lh-ed-assurance__item">
               <Icon icon="solar:bolt-bold" width="16" height="16" aria-hidden="true" />
-              {{ isHustle ? 'Resume optional · Fast local review' : 'Commerce · EV Logistics · Engineering' }}
+              {{ isHustle ? 'Resume optional · Fast local review' : 'Commerce · Logistics · Engineering' }}
             </span>
           </div>
         </div>
@@ -34,7 +34,7 @@
           <p class="lh-ed-kicker">Why Build at KkooApp</p>
           <h2 class="lh-ed-h2">Building from 4th Floor, Togo Tower, Dar es Salaam.</h2>
           <p class="lh-ed-sub">
-            We are solving everyday trust, electric delivery, and shop operations for real Tanzanian merchants, riders, and shoppers — not slide-deck demos.
+            We are solving everyday trust, fast local delivery, and shop operations for real Tanzanian merchants, riders, and shoppers — not slide-deck demos.
           </p>
         </header>
 

@@ -85,7 +85,7 @@ export const coverageCities: readonly CoverageCountryGroup[] = [
         name: 'Dar es Salaam',
         status: 'live',
         phaseLabel: 'Live Now',
-        services: ['Shop', 'Food', 'Groceries', 'EV Express', 'EV Waves', 'Rides'],
+        services: ['Shop', 'Food', 'Groceries', 'Express Delivery', 'Scheduled Delivery', 'Rides'],
       },
       {
         name: 'Arusha',
