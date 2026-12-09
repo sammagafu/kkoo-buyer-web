@@ -392,6 +392,16 @@ html.theme-dark {
     border-color: color-mix(in srgb, #0f766e 45%, var(--buyer-border));
   }
 
+  .seat-picker__badge {
+    color: var(--kkoo-accent, #f7a829);
+    background: rgba(247, 168, 41, 0.16);
+  }
+
+  .seat-picker__canvas {
+    background: color-mix(in srgb, var(--buyer-surface) 85%, var(--kkoo-primary, #5c308f) 15%);
+    border-color: var(--buyer-border-strong);
+  }
+
   .buyer-hotels-map__hint,
   .buyer-hotels-map__empty {
     color: var(--buyer-muted);

@@ -72,6 +72,7 @@ export type GridProduct = {
   base_price?: number
   cover_image?: string
   image_url?: string
+  photos?: Array<{ url?: string; is_primary?: boolean }>
   skus?: { id?: number }[]
   store_name?: string
   store_id?: number | string
@@ -141,6 +142,12 @@ function productReviewCount(prod: GridProduct) {
 }
 
 function productImage(prod: GridProduct) {
+  const photos = prod.photos
+  if (Array.isArray(photos) && photos.length) {
+    const primary = photos.find((p) => p?.is_primary) ?? photos[0]
+    const fromPhotos = resolveAssetUrl(primary?.url)
+    if (fromPhotos) return fromPhotos
+  }
   return resolveAssetUrl(prod.cover_image ?? prod.image_url) ?? null
 }
 

@@ -58,7 +58,22 @@
         </button>
       </div>
 
+      <BookingRoomsPanel
+        v-if="vertical === 'hotel'"
+        :title="venueName"
+        :loading="loading"
+        :menu-error="error"
+        :menu-items="displayProducts"
+        :adding="adding"
+        :add-message="addMessage"
+        :add-error="addError"
+        hotel-slug=""
+        :show-header="false"
+        @add-to-cart="addHotelRoom"
+      />
+
       <BuyerProductGridSection
+        v-else
         :products="displayProducts"
         :loading="loading"
         :error="error"
@@ -150,6 +165,7 @@ import {
 import BuyerFulfillmentBar from '@/components/buyer/BuyerFulfillmentBar.vue'
 import BuyerTableBookingPanel from '@/components/buyer/BuyerTableBookingPanel.vue'
 import BuyerSearchBar from '@/components/buyer/experience/BuyerSearchBar.vue'
+import BookingRoomsPanel from '@/components/buyer/experience/BookingRoomsPanel.vue'
 import BuyerProductGridSection, { type GridProduct } from '@/components/buyer/experience/BuyerProductGridSection.vue'
 import FoodComboSheet from '@/components/buyer/eats/FoodComboSheet.vue'
 
@@ -392,6 +408,14 @@ async function loadVenue() {
 
 async function addProduct(prod: GridProduct, quantity = 1) {
   const ok = await addProductToCart(prod, quantity)
+  if (ok) {
+    hasCartItems.value = true
+    addMessage.value = t('buyerXp.common.addedToCart')
+  }
+}
+
+async function addHotelRoom(payload: { item: GridProduct; pax?: number }) {
+  const ok = await addProductToCart(payload.item, 1)
   if (ok) {
     hasCartItems.value = true
     addMessage.value = t('buyerXp.common.addedToCart')

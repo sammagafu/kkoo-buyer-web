@@ -96,8 +96,17 @@
             :class="{ 'booking-stay-option--active': hotelId(hotel) === activeHotelId }"
             @click="selectHotel(hotel)"
           >
-            <span class="booking-stay-option__cover" :style="hotelCoverStyle(hotel)" aria-hidden="true">
-              <Icon icon="solar:buildings-2-bold" />
+            <span class="booking-stay-option__cover" :style="hotelCoverBgStyle(hotel)" aria-hidden="true">
+              <img
+                v-if="hotelCoverUrl(hotel)"
+                :src="hotelCoverUrl(hotel)!"
+                :alt="hotelName(hotel)"
+                class="booking-stay-option__img"
+                loading="lazy"
+                decoding="async"
+                @error="markHotelCoverBroken(hotel)"
+              />
+              <Icon v-else icon="solar:buildings-2-bold" class="booking-stay-option__icon" />
             </span>
             <span class="booking-stay-option__copy">
               <strong class="booking-stay-option__name">{{ hotelName(hotel) }}</strong>
@@ -186,7 +195,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import { RouterLink } from 'vue-router'
@@ -296,11 +305,32 @@ function rideLinkFor(hotel: HotelRow) {
   })
 }
 
-function hotelCoverStyle(hotel: HotelRow) {
-  const cover =
+const brokenHotelCovers = reactive<Record<string, boolean>>({})
+
+function hotelCoverUrl(hotel: HotelRow): string | null {
+  const key = hotelKey(hotel)
+  if (brokenHotelCovers[key]) return null
+  return (
     resolveAssetUrl(
       String(hotel.cover_image || hotel.image_url || hotel.logo_url || '').trim() || null,
     ) || null
+  )
+}
+
+function markHotelCoverBroken(hotel: HotelRow) {
+  brokenHotelCovers[hotelKey(hotel)] = true
+}
+
+function hotelCoverBgStyle(hotel: HotelRow) {
+  const seed = hotelName(hotel).length + Number(hotelId(hotel) ?? 0)
+  const [from, to] = coverPalettes[seed % coverPalettes.length]
+  return {
+    background: `linear-gradient(135deg, ${from} 0%, ${to} 100%)`,
+  }
+}
+
+function hotelCoverStyle(hotel: HotelRow) {
+  const cover = hotelCoverUrl(hotel)
   if (cover) {
     return {
       backgroundImage: `linear-gradient(180deg, rgba(15, 23, 42, 0.15), rgba(15, 23, 42, 0.45)), url(${cover})`,
@@ -308,11 +338,7 @@ function hotelCoverStyle(hotel: HotelRow) {
       backgroundPosition: 'center',
     }
   }
-  const seed = hotelName(hotel).length + Number(hotelId(hotel) ?? 0)
-  const [from, to] = coverPalettes[seed % coverPalettes.length]
-  return {
-    background: `linear-gradient(135deg, ${from} 0%, ${to} 100%)`,
-  }
+  return hotelCoverBgStyle(hotel)
 }
 
 async function initLocation() {
