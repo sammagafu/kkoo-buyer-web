@@ -131,14 +131,14 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
   buyers: {
     badge: 'Buyers · Dar es Salaam',
     title: 'Buyer Help & FAQs',
-    lead: 'Answers on Selcom escrow, 24-hour refunds, EV bike and tricycle waves, 10% off online rides, and account deletion in Dar es Salaam.',
+    lead: 'Answers on buyer protection, 24-hour refunds, fast & affordable delivery, 10% off online rides, and account deletion in Dar es Salaam.',
     ctaHeading: 'Ready to shop Dar with zero scam risk?',
     ctaLabel: 'Browse Marketplace',
     ctaTo: buyerRoutes.marketplace,
     faqs: [
       {
-        q: 'How does Selcom escrow and the 24-hour money-back guarantee protect my order?',
-        a: 'When you pay online via M-Pesa, Airtel Money, Mixx by Yas, or card through Selcom, your TZS payment is protected until delivery is confirmed. If an item arrives wrong, damaged, or missing, report it in Order History within 24 hours of delivery so our team can verify and refund you.',
+        q: 'How does buyer escrow and the 24-hour money-back guarantee protect my order?',
+        a: 'When you Pay with Mobile or Card (M-Pesa, Airtel Money, Mixx by Yas, or Visa/Mastercard), your TZS payment is protected until delivery is confirmed. If an item arrives wrong, damaged, or missing, report it in Order History within 24 hours of delivery so our team can verify and refund you.',
         links: [
           { to: '/refund-policy', label: 'Read Refund Policy' },
           { to: '/safety', label: 'See Safety Standards' },
@@ -146,11 +146,11 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
       },
       {
         q: 'How do I get 10% off Bodaboda, Bajaj, and Car rides in Dar es Salaam?',
-        a: 'Choose online payment via Selcom Mobile Money when booking your Bodaboda, Bajaj, or Car trip. The 10% cashless discount is calculated automatically on your TZS fare before you confirm pickup.',
+        a: 'Choose Pay with Mobile or Card when booking your Bodaboda, Bajaj, or Car trip. The 10% cashless discount is calculated automatically on your TZS fare before you confirm pickup.',
       },
       {
-        q: 'When should I pick EV Bike Express vs. Scheduled EV Tricycle Waves?',
-        a: 'Pick EV Bike Express when you want urgent shopping, parcels, or meals delivered across covered Dar es Salaam wards in under 45 minutes. Pick EV Tricycle Waves (departing daily at 10:00, 14:00, and 17:30 EAT) for lower-cost delivery on weekly groceries, Kariakoo wholesale boxes, and larger items.',
+        q: 'When should I pick Express Delivery vs. Standard Scheduled Delivery?',
+        a: 'Pick Express Delivery when you want urgent shopping, parcels, or hot meals brought quickly across covered Dar es Salaam wards. Pick Standard Scheduled Delivery for lower-cost delivery on everyday shopping, weekly groceries, Kariakoo boxes, and larger orders.',
         links: [{ to: '/coverage', label: 'Check Dar es Salaam zones' }],
       },
       {
@@ -200,8 +200,8 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
       },
       {
         q: 'How are orders picked up and delivered to my buyers?',
-        a: 'Mark orders ready in KkooApp Business to dispatch an owned EV express bike (<45 min), schedule bulk or Kariakoo boxes on our 10:00 / 14:00 / 17:30 EAT EV tricycle waves, or offer counter self-pickup.',
-        links: [{ to: '/coverage', label: 'View Dar EV delivery zones' }],
+        a: 'Mark orders ready in KkooApp Business to dispatch a verified courier for fast Express drops, schedule affordable Standard Delivery for everyday or bulk orders, or offer counter self-pickup.',
+        links: [{ to: '/coverage', label: 'View Dar delivery zones' }],
       },
       {
         q: 'When and how do TZS payouts settle to my account?',
@@ -225,31 +225,31 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
   riders: {
     badge: 'Riders & Drivers · Dar es Salaam',
     title: 'Rider & Driver Help',
-    lead: 'Drive your own Bodaboda, Bajaj, or Car — or join our owned electric bike and tricycle fleet across Dar es Salaam with clear TZS payouts.',
+    lead: 'Drive your own Bodaboda, Bajaj, or Car — or deliver on steady daily routes across Dar es Salaam with clear TZS payouts.',
     ctaHeading: 'Ready to ride and earn across Dar es Salaam?',
     ctaLabel: 'Apply as a Rider',
     ctaTo: buyerRoutes.courier,
     faqs: [
       {
-        q: 'Can I deliver with KkooApp if I do not own a motorbike or vehicle?',
-        a: 'Yes. Alongside independent Bodaboda, Bajaj, and Car owners, KkooApp operates an owned fleet of electric bikes (EV Express) and electric tricycles (EV Waves) in Dar es Salaam that qualified riders can apply to join.',
-        links: [{ to: '/courier', label: 'Explore EV Fleet & Earnings' }],
+        q: 'Can I apply for dedicated daily delivery routes on KkooApp?',
+        a: 'Yes. Alongside independent Bodaboda, Bajaj, and Car owners who work flexibly, qualified riders in Dar es Salaam can apply for dedicated local delivery routes with steady order volume.',
+        links: [{ to: '/courier', label: 'Explore Rider Earnings' }],
       },
       {
         q: 'What is required to pass Rider Identity Verification?',
         a: 'Submit your National ID (NIDA), a valid Tanzanian driving license matching your vehicle class, a clear live selfie, and registration/insurance documents if operating your own Bodaboda, Bajaj, or Car.',
       },
       {
-        q: 'How do EV Tricycle Wave shifts (10:00, 14:00, 17:30 EAT) work?',
-        a: 'Scheduled wave riders pick up batched neighborhood and Kariakoo parcels along an optimized route three times daily, delivering steady multi-drop earnings with less idle waiting.',
-        links: [{ to: '/coverage', label: 'See Dar es Salaam wave zones' }],
+        q: 'How do scheduled delivery shifts work?',
+        a: 'Dedicated delivery partners pick up local shop and neighborhood orders along planned routes, giving you steady multi-drop earnings with less idle waiting.',
+        links: [{ to: '/coverage', label: 'See Dar es Salaam delivery zones' }],
       },
       {
         q: 'When and how do riders receive TZS payouts?',
         a: 'Completed deliveries and passenger rides credit directly to your KkooApp Riders ledger and pay out on schedule to M-Pesa, Airtel Money, or Mixx by Yas with zero hidden deductions.',
       },
       {
-        q: 'How does the 10% Selcom Mobile Money ride discount affect my earnings?',
+        q: 'How does the 10% online payment ride discount affect my earnings?',
         a: 'Cashless riders save time on change and disputes while KkooApp tracks every fare transparently in your earnings summary — no cash-handling headaches.',
       },
       {
@@ -265,7 +265,7 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
   restaurants: {
     badge: 'Restaurants & Kitchens · Dar es Salaam',
     title: 'Restaurant Partner Help',
-    lead: 'Bring your Dar es Salaam kitchen online with a free menu microsite, 0% microsite commission for 90 days, synced Point of Sale, and hot EV delivery.',
+    lead: 'Bring your Dar es Salaam kitchen online with a free menu microsite, 0% microsite commission for 90 days, synced Point of Sale, and fast hot food delivery.',
     ctaHeading: 'List your restaurant or kitchen on KkooApp.',
     ctaLabel: 'Register Your Restaurant',
     ctaTo: buyerRoutes.merchant,
@@ -285,7 +285,7 @@ const audienceConfigs: Record<AudienceKey, AudienceConfig> = {
       },
       {
         q: 'How does KkooApp keep meals hot during Dar es Salaam traffic?',
-        a: 'Dispatch times rider arrival to your kitchen prep estimate and prioritizes nearby EV express bikes and verified couriers equipped for food handoffs.',
+        a: 'Dispatch times rider arrival to your kitchen prep estimate and prioritizes nearby verified couriers equipped for hot food handoffs.',
         links: [{ to: '/coverage', label: 'Check Dar es Salaam Express wards' }],
       },
       {

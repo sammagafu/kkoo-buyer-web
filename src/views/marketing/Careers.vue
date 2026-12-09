@@ -205,10 +205,10 @@
                 <Icon icon="solar:scooter-bold" width="24" height="24" />
               </span>
               <div class="careers-earn-card__body">
-                <span class="lh-ed-badge lh-ed-badge--gold-on-dark">Own Vehicle or EV Fleet</span>
+                <span class="lh-ed-badge lh-ed-badge--gold-on-dark">Flexible or Dedicated Routes</span>
                 <h3>Ride &amp; Deliver with KkooApp</h3>
                 <p>
-                  Bring your own Bodaboda, Bajaj, or Car — or apply to ride our owned EV bikes and scheduled EV tricycles across Dar es Salaam with reliable Mobile Money payouts.
+                  Bring your own Bodaboda, Bajaj, or Car — or apply for dedicated local delivery routes across Dar es Salaam with reliable Mobile Money payouts.
                 </p>
                 <span class="careers-earn-card__cta">
                   Explore Rider Earnings
@@ -270,8 +270,8 @@ const culturePillars = [
   },
   {
     icon: 'solar:bolt-circle-bold',
-    title: 'Electric Urban Logistics',
-    body: 'Scale our owned EV bike express network and scheduled 10:00, 14:00, and 17:30 EAT EV tricycle waves across Dar es Salaam.',
+    title: 'Modern Urban Logistics',
+    body: 'Scale fast express drops and affordable scheduled local delivery across Dar es Salaam and East Africa.',
   },
   {
     icon: 'solar:shop-2-bold',

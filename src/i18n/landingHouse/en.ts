@@ -27,23 +27,23 @@ export default {
       title: 'Shop Dar with zero scam risk.',
       titleLine1: 'Shop Dar.',
       titleLine2: 'Zero scam risk.',
-      lead: 'Order from trusted local shops, get hot meals fast, or book a Bodaboda, Bajaj, or Car for 10% less with Selcom Mobile Money — every order backed by escrow protection.',
-      assurance: 'BRELA 209048183 · Selcom Escrow · 10% off online rides · Live GPS',
-      imageAlt: 'KkooApp shopping, food, rides, and EV delivery in Dar es Salaam',
+      lead: 'Order from trusted local shops, get hot meals fast, or book a Bodaboda, Bajaj, or Car for 10% less when paying with Mobile or Card — every order backed by buyer protection.',
+      assurance: 'BRELA 209048183 · 24h Buyer Protection · 10% off online rides · Live GPS',
+      imageAlt: 'KkooApp shopping, food, rides, and delivery in Dar es Salaam',
     },
     heroStats: [
-      { value: '24h', label: 'Escrow dispute protection' },
-      { value: '10% off', label: 'Selcom mobile-money rides' },
+      { value: '24h', label: 'Buyer dispute protection' },
+      { value: '10% off', label: 'Online ride payments' },
       { value: 'Dar', label: 'Live across Dar es Salaam' },
     ],
     buy: {
       title: 'Everything Dar needs, delivered safely',
-      lead: 'Shop Kariakoo and neighborhood stores, order hot meals and fresh groceries, or save 10% on Selcom Mobile Money rides — all under one verified account.',
+      lead: 'Shop Kariakoo and neighborhood stores, order hot meals and fresh groceries, or save 10% on online rides — all under one verified account.',
     },
     services: {
       shop: {
         title: 'Shop',
-        detail: 'Kariakoo & neighborhood stores delivered via EV bikes and daily waves — backed by Selcom escrow.',
+        detail: 'Kariakoo & neighborhood stores with fast or affordable scheduled delivery — backed by buyer protection.',
         action: 'Buy from verified shops',
         cta: 'Browse shops',
       },
@@ -61,13 +61,13 @@ export default {
       },
       grocery: {
         title: 'Groceries',
-        detail: 'Fresh produce and household basics tracked live — express EV bike or scheduled daily waves.',
+        detail: 'Fresh produce and household basics tracked live — fast express or low-cost standard delivery.',
         action: 'Get daily essentials',
         cta: 'Shop groceries',
       },
       ride: {
         title: 'Ride',
-        detail: 'Book a Bodaboda, Bajaj, or Car across Dar — save 10% automatically with Selcom Mobile Money.',
+        detail: 'Book a Bodaboda, Bajaj, or Car across Dar — save 10% automatically when paying with Mobile or Card.',
         action: 'Book a ride',
         cta: 'Book ride',
       },
@@ -124,10 +124,10 @@ export default {
       },
       ride: {
         name: 'Deliver & Ride',
-        title: 'Drive your own vehicle or ride our owned EV fleet.',
-        lead: 'Bring your own Bodaboda, Bajaj, or Car — or join our owned electric bike & tricycle fleet for steady express and scheduled wave drops across Dar.',
+        title: 'Drive your own vehicle or join our delivery network.',
+        lead: 'Bring your own Bodaboda, Bajaj, or Car — or apply for dedicated delivery routes with steady orders and daily TZS payouts across Dar.',
         cta: 'Become a rider',
-        imageAlt: 'KkooApp riders and electric delivery fleet in Dar es Salaam',
+        imageAlt: 'KkooApp riders and delivery network in Dar es Salaam',
       },
       earn: {
         name: 'Share & Earn',
@@ -197,7 +197,7 @@ export default {
       pathSellTitle: 'Sell on KkooApp',
       pathSellCopy: 'Open a free storefront with 0% microsite commission for 90 days.',
       pathDeliverTitle: 'Deliver & earn',
-      pathDeliverCopy: 'Drive your Bodaboda, Bajaj, Car, or join our EV fleet.',
+      pathDeliverCopy: 'Drive your Bodaboda, Bajaj, Car, or deliver across Dar.',
       haveAccount: 'Already have an account?',
       signIn: 'Sign in',
       back: 'Back',
@@ -230,7 +230,7 @@ export default {
       sellHint: 'Get your free yourshop.kkooapp.co.tz storefront, Point of Sale, and 0% microsite commission for 90 days.',
       sellCta: 'Continue to seller signup',
       deliverTitle: 'Ride & deliver with KkooApp',
-      deliverHint: 'See Bodaboda, Bajaj, Car, and EV fleet requirements and apply online.',
+      deliverHint: 'See Bodaboda, Bajaj, Car, and delivery partner requirements and apply online.',
       deliverCta: 'See rider page',
     },
     regions: {
@@ -241,19 +241,19 @@ export default {
     },
     features: {
       title: 'Why Dar es Salaam chooses KkooApp',
-      lead: 'Built around real local trust — Selcom escrow protection, electric delivery fleets, and 10% cheaper cashless rides.',
+      lead: 'Built around real local trust — protected checkout, affordable reliable delivery, and 10% cheaper cashless rides.',
       items: {
         escrow: {
-          title: 'Zero-scam Selcom Escrow',
-          text: 'Pay with M-Pesa, Airtel Money, Mixx by Yas, or card. Claim a 24-hour refund if an order arrives wrong or missing.',
+          title: 'Zero-scam Buyer Protection',
+          text: 'Pay with Mobile or Card (M-Pesa, Airtel Money, Mixx by Yas, Visa/Mastercard). Claim a 24-hour refund if an order arrives wrong or missing.',
         },
         tracking: {
-          title: 'EV Express & Daily Waves',
-          text: 'Follow every drop on live GPS — under-45-minute EV bike express or affordable 10:00, 14:00, and 17:30 EAT tricycle waves.',
+          title: 'Fast Express & Low-Cost Standard',
+          text: 'Follow every drop on live GPS — choose quick express delivery when it’s urgent or save with reliable scheduled delivery.',
         },
         oneApp: {
           title: '10% Off Online Rides',
-          text: 'Book verified Bodaboda, Bajaj, and Car rides across Dar es Salaam and save 10% automatically with Selcom Mobile Money.',
+          text: 'Book verified Bodaboda, Bajaj, and Car rides across Dar es Salaam and save 10% automatically when paying with Mobile or Card.',
         },
         pos: {
           title: 'Free Storefront + Point of Sale',

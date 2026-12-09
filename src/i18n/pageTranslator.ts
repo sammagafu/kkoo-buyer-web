@@ -51,15 +51,15 @@ const EXACT_PHRASES: Record<string, Pair> = {
   },
   'apply on whatsapp': { sw: 'Omba kupitia WhatsApp', fr: 'Postuler sur WhatsApp' },
   'get riders app': { sw: 'Pakua App ya Madereva', fr: 'Télécharger l’app Livreurs' },
-  'two clear fleet tracks': { sw: 'Njia Mbili Wazi za Kazi', fr: 'Deux options de flotte claires' },
-  'bring your own vehicle or ride kkooapp electric.': {
-    sw: 'Leta chombo chako au endesha magari ya umeme ya KkooApp.',
-    fr: 'Utilisez votre véhicule ou conduisez un véhicule électrique KkooApp.',
+  'two clear ways to earn': { sw: 'Njia Mbili Wazi za Kupata Kipato', fr: 'Deux options claires pour gagner' },
+  'drive your own vehicle or deliver on dedicated routes.': {
+    sw: 'Endesha chombo chako au fanya uwasilishaji kwenye njia maalum.',
+    fr: 'Conduisez votre véhicule ou livrez sur des tournées dédiées.',
   },
   'track 01 · own vehicle': { sw: 'Njia 01 · Chombo Chako', fr: 'Option 01 · Votre véhicule' },
   'independent riders': { sw: 'Madereva Huru', fr: 'Livreurs indépendants' },
-  'track 02 · zero fuel cost': { sw: 'Njia 02 · Hakuna Gharama ya Mafuta', fr: 'Option 02 · Zéro carburant' },
-  'kkooapp owned electric fleet': { sw: 'Magari ya Umeme ya KkooApp', fr: 'Flotte électrique KkooApp' },
+  'track 02 · steady daily routes': { sw: 'Njia 02 · Njia za Kila Siku', fr: 'Option 02 · Tournées régulières' },
+  'dedicated delivery partners': { sw: 'Washirika Maalum wa Uwasilishaji', fr: 'Partenaires de livraison dédiés' },
   'onboarding & road safety': { sw: 'Usajili na Usalama Barabarani', fr: 'Inscription & sécurité routière' },
   'what you need to get verified and stay protected on every shift.': {
     sw: 'Unachohitaji ili kuthibitishwa na kulindwa kwenye kila zamu.',

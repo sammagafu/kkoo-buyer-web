@@ -274,7 +274,7 @@ export const buyerXpVerticalsFr = {
     fulfillmentDelivery: 'Livraison à votre adresse',
     fulfillmentPickup: 'Retrait chez le vendeur',
     fulfillmentDineIn: 'Sur place',
-    fleetHint: 'Notre flotte de véhicules électriques et tricycles livre. Le standard arrive le lendemain matin. Un véhicule électrique porte une commande, ou une supplémentaire sur le même trajet.',
+    fleetHint: 'Choisissez Express pour les livraisons urgentes ou Standard à tarif réduit sur le prochain créneau programmé.',
     standardEv: 'Standard — lendemain',
     express: 'Express',
     expressHint: 'Livraison prioritaire le jour même dans toutes les zones desservies.',

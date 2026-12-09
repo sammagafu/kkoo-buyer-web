@@ -10,8 +10,7 @@
               Built dense in Dar es Salaam first — expanding city by city.
             </h1>
             <p class="lh-ed-lead">
-              Express delivery by owned electric e-bikes and local riders, affordable scheduled EV
-              tricycle waves at 10:00, 14:00, and 17:30 EAT, and Bodaboda, Bajaj, and Car rides
+              Fast express drops, affordable scheduled delivery, and Bodaboda, Bajaj, and Car rides
               across Dar es Salaam.
             </p>
             <div class="lh-ed-actions">
@@ -23,9 +22,9 @@
               </LhButton>
             </div>
             <p class="lh-ed-meta-line">
-              <span>EV Bike Express (&lt;45 min)</span>
+              <span>Fast Express Delivery</span>
               <span aria-hidden="true">·</span>
-              <span>3 Daily EV Tricycle Waves</span>
+              <span>Low-Cost Scheduled Delivery</span>
               <span aria-hidden="true">·</span>
               <span>{{ apiSynced ? 'Live network synced' : `${zones.length} Dar es Salaam zones active` }}</span>
             </p>
@@ -41,7 +40,7 @@
           <p class="lh-kicker">Dar es Salaam Live Zones</p>
           <h2 class="lh-ed-h2">Check if your neighborhood is covered right now.</h2>
           <p class="lh-ed-sub">
-            Search your ward or filter by EV Express speed, scheduled EV tricycle waves, and
+            Search your ward or filter by Express delivery, affordable Scheduled delivery, and
             passenger rides.
           </p>
         </header>
@@ -96,7 +95,7 @@
             <p class="cov-zone-row__services">
               <span v-if="zone.express">Express {{ zone.expressEta }}</span>
               <span v-if="zone.express && (zone.waves || zone.rides)" aria-hidden="true"> · </span>
-              <span v-if="zone.waves">Waves 10:00 / 14:00 / 17:30</span>
+              <span v-if="zone.waves">Scheduled delivery</span>
               <span v-if="zone.waves && zone.rides" aria-hidden="true"> · </span>
               <span v-if="zone.rides">Rides</span>
             </p>
@@ -107,7 +106,7 @@
           <h3>Don't see "{{ searchQuery }}" yet?</h3>
           <p>
             We add new Dar es Salaam micro-zones every week based on real neighborhood demand.
-            Drop your area below and we will notify you first when EV delivery and rides switch on.
+            Drop your area below and we will notify you first when delivery and rides switch on.
           </p>
           <LhButton variant="primary" @click="prefillCity(searchQuery)">
             Request "{{ searchQuery }}" on Waitlist
@@ -173,7 +172,7 @@
               <h2 class="lh-ed-h2">Request your neighborhood or city next.</h2>
               <p class="lh-ed-sub">
                 Tell us where you live or run a shop. Every request goes straight to our Dar es
-                Salaam operations desk and shapes our next EV fleet and merchant launch.
+                Salaam operations desk and shapes our next delivery and merchant launch.
               </p>
 
               <p class="cov-quick-line">
@@ -252,7 +251,7 @@
                 <label class="lh-ed-field lh-ed-field--on-dark">
                   <span>What would you like first?</span>
                   <select v-model="form.interest" class="lh-ed-input lh-ed-input--on-dark">
-                    <option value="Shop & EV Delivery">Shop &amp; EV Delivery</option>
+                    <option value="Shop & Delivery">Shop &amp; Delivery</option>
                     <option value="Restaurants & Groceries">Restaurants &amp; Groceries</option>
                     <option value="Passenger Rides (Bodaboda, Bajaj, Car)">
                       Passenger Rides (Bodaboda, Bajaj, Car)
@@ -323,7 +322,7 @@ const curatedDarZones: DarZone[] = [
   {
     name: 'Sinza',
     district: 'Kinondoni',
-    hubNote: 'Dense retail shops, late-night grills, and fast EV express pickup.',
+    hubNote: 'Dense retail shops, late-night grills, and fast express pickup.',
     express: true,
     expressEta: '25–35 min',
     waves: true,
@@ -332,7 +331,7 @@ const curatedDarZones: DarZone[] = [
   {
     name: 'Mikocheni',
     district: 'Kinondoni',
-    hubNote: 'Supermarkets, home offices, and full 3× daily EV tricycle waves.',
+    hubNote: 'Supermarkets, home offices, and affordable daily scheduled delivery.',
     express: true,
     expressEta: '25–40 min',
     waves: true,
@@ -341,7 +340,7 @@ const curatedDarZones: DarZone[] = [
   {
     name: 'Kariakoo',
     district: 'Ilala',
-    hubNote: 'Wholesale & retail hub — express bike dispatch plus bulk EV tricycle runs.',
+    hubNote: 'Wholesale & retail hub — fast express dispatch plus low-cost bulk delivery.',
     express: true,
     expressEta: '20–35 min',
     waves: true,
@@ -395,7 +394,7 @@ const curatedDarZones: DarZone[] = [
   {
     name: 'Temeke',
     district: 'Temeke',
-    hubNote: 'Scheduled 10:00, 14:00, and 17:30 EV tricycle waves plus passenger rides.',
+    hubNote: 'Affordable scheduled delivery plus passenger rides.',
     express: true,
     expressEta: '35–45 min',
     waves: true,
@@ -413,7 +412,7 @@ const curatedDarZones: DarZone[] = [
   {
     name: 'Oysterbay',
     district: 'Kinondoni',
-    hubNote: 'Quick EV bike deliveries, specialty grocers, and cashless rides.',
+    hubNote: 'Quick express deliveries, specialty grocers, and cashless rides.',
     express: true,
     expressEta: '25–40 min',
     waves: true,
@@ -422,9 +421,9 @@ const curatedDarZones: DarZone[] = [
   {
     name: 'Tegeta',
     district: 'Kinondoni North',
-    hubNote: 'Scheduled EV tricycle waves (10:00, 14:00, 17:30 EAT) and passenger rides.',
+    hubNote: 'Affordable scheduled delivery and passenger rides.',
     express: false,
-    expressEta: 'Wave route',
+    expressEta: 'Scheduled route',
     waves: true,
     rides: true,
   },
@@ -435,7 +434,7 @@ const defaultRoadmap: RoadmapCity[] = [
     name: 'Dar es Salaam',
     country: 'Tanzania',
     status: 'live',
-    services: 'Shop · Food · Groceries · EV Express · Scheduled Waves · Rides',
+    services: 'Shop · Food · Groceries · Express & Scheduled Delivery · Rides',
   },
   {
     name: 'Arusha',
@@ -475,8 +474,8 @@ const apiSynced = ref(false)
 
 const filterPills = [
   { id: 'all', label: 'All Zones' },
-  { id: 'express', label: 'EV Express (<45 min)' },
-  { id: 'waves', label: 'EV Waves (10:00 · 14:00 · 17:30)' },
+  { id: 'express', label: 'Express Delivery' },
+  { id: 'waves', label: 'Scheduled Delivery' },
   { id: 'rides', label: 'Passenger Rides' },
 ] as const
 
@@ -588,7 +587,7 @@ const form = reactive({
   city: '',
   phone: '',
   email: '',
-  interest: 'Shop & EV Delivery',
+  interest: 'Shop & Delivery',
   notes: '',
 })
 

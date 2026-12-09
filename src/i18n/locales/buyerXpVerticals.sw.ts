@@ -274,7 +274,7 @@ export const buyerXpVerticalsSw = {
     fulfillmentDelivery: 'Uwasilishaji hadi anwani yako',
     fulfillmentPickup: 'Chukua kutoka kwa muuzaji',
     fulfillmentDineIn: 'Kula mahali',
-    fleetHint: 'Msafara wetu wa umeme na baiskeli tatu hutoa. Kawaida inafika asubuhi ijayo. Gari la umeme huchukua agizo moja, au moja zaidi kwenye njia ileile.',
+    fleetHint: 'Chagua Haraka (Express) kwa maagizo ya dharura, au Uwasilishaji wa Kawaida wenye gharama nafuu katika dirisha linalofuata.',
     standardEv: 'Kawaida — kesho',
     express: 'Haraka',
     expressHint: 'Uwasilishaji wa haraka siku hiyo hiyo katika maeneo yote tunayohudumia.',

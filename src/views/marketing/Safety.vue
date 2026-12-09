@@ -145,12 +145,12 @@ const pillars: readonly SafetyPillar[] = [
   {
     id: 'riders',
     icon: 'solar:user-id-bold',
-    title: 'Verified Riders & Owned EV Fleet Checks',
-    body: 'Whether your parcel arrives on our owned electric bikes and scheduled EV tricycles or an independent Bodaboda, Bajaj, or Car, every driver passes strict onboarding.',
+    title: 'Verified Riders & Vehicle Safety Checks',
+    body: 'Whether your parcel arrives via express delivery, scheduled delivery, or an independent Bodaboda, Bajaj, or Car, every driver passes strict onboarding.',
     bullets: [
       'NIDA Identity Verification & liveness selfie',
       'Valid Tanzanian driving license check',
-      'Routine EV battery & brake inspections',
+      'Routine vehicle safety & brake inspections',
     ],
     link: { to: { name: 'pages.courier' }, label: 'See rider standards' },
   },

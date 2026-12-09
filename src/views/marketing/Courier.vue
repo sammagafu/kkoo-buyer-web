@@ -23,8 +23,8 @@
               Earn more on every trip — on your bike or ours.
             </h1>
             <p class="lh-ed-lead">
-              Drive passenger rides on your Bodaboda, Bajaj, or Car, or join our owned electric bike
-              and electric tricycle delivery fleet. Transparent earnings with daily Mobile Money payouts.
+              Drive passenger rides on your Bodaboda, Bajaj, or Car, or deliver local shop orders
+              on steady daily routes across Dar es Salaam. Transparent earnings with daily Mobile Money payouts.
             </p>
             <div class="lh-ed-actions">
               <LhButton
@@ -52,7 +52,7 @@
             <p class="lh-ed-meta-line">
               <span>Daily M-Pesa, Airtel Money &amp; Mixx by Yas payouts</span>
               <span aria-hidden="true">·</span>
-              <span>TZS 0 fuel on owned EV fleet</span>
+              <span>Steady daily order volume</span>
               <span aria-hidden="true">·</span>
               <span>112 SOS &amp; dispute protection</span>
             </p>
@@ -75,14 +75,14 @@
       </div>
     </section>
 
-    <!-- 2. Open 2-Column Hairline Split: Independent Riders vs Owned Electric Fleet -->
+    <!-- 2. Open 2-Column Hairline Split: Independent Riders vs Dedicated Delivery Partners -->
     <section class="lh-ed-section lh-ed-section--ruled">
       <div class="lh-ed-page">
         <header class="lh-ed-head">
-          <p class="lh-kicker">Two Clear Fleet Tracks</p>
-          <h2 class="lh-ed-h2">Bring your own vehicle or ride KkooApp Electric.</h2>
+          <p class="lh-kicker">Two Clear Ways to Earn</p>
+          <h2 class="lh-ed-h2">Drive your own vehicle or deliver on dedicated routes.</h2>
           <p class="lh-ed-sub">
-            Choose full independence with your own Bodaboda, Bajaj, or Car, or zero petrol bills on our company electric fleet.
+            Choose full independence with your own Bodaboda, Bajaj, or Car, or apply for steady daily delivery shifts across Dar es Salaam.
           </p>
         </header>
 
@@ -112,17 +112,17 @@
           </article>
 
           <article class="lh-ed-split__col courier-track">
-            <p class="lh-kicker">Track 02 · Zero Fuel Cost</p>
-            <h3 class="courier-track__title">KkooApp Owned Electric Fleet</h3>
-            <p class="courier-track__subtitle">EV Bikes &amp; Tricycles</p>
+            <p class="lh-kicker">Track 02 · Steady Daily Routes</p>
+            <h3 class="courier-track__title">Dedicated Delivery Partners</h3>
+            <p class="courier-track__subtitle">Express &amp; Scheduled Deliveries</p>
             <p class="courier-track__lead">
-              No bike? No fuel worries. Ride our maintained electric fleet on priority express drops and scheduled Dar waves.
+              Want predictable daily earnings? Join our dedicated Dar es Salaam delivery partner team for priority local drops.
             </p>
             <ul class="courier-track__list" role="list">
-              <li>Zero petrol costs — battery swaps and routine fleet maintenance handled</li>
-              <li>EV e-bikes receive priority &lt;45-minute express marketplace and food runs</li>
-              <li>EV tricycles run batched 10:00, 14:00, and 17:30 EAT Dar es Salaam waves</li>
-              <li>Predictable route density across Sinza, Kariakoo, Mikocheni, Masaki and beyond</li>
+              <li>Consistent daily dispatch volume from verified Dar es Salaam shops</li>
+              <li>Priority assignment on fast express marketplace and meal orders</li>
+              <li>Structured neighborhood delivery routes across Sinza, Kariakoo, Mikocheni, Masaki and beyond</li>
+              <li>Clear TZS earnings with reliable Mobile Money payouts</li>
             </ul>
             <a
               :href="evFleetWhatsappUrl"
@@ -130,7 +130,7 @@
               rel="noopener noreferrer"
               class="lh-ed-text-link"
             >
-              Apply for Owned EV Fleet
+              Apply for Dedicated Delivery
               <Icon icon="solar:arrow-right-linear" width="15" height="15" aria-hidden="true" />
             </a>
           </article>
@@ -220,7 +220,7 @@ const heroImage = houseRoles.find((r) => r.key === 'ride')!.image
 const riderWhatsappUrl =
   'https://wa.me/255788419991?text=Hi%20KkooApp%2C%20I%20want%20to%20join%20as%20a%20rider'
 const evFleetWhatsappUrl =
-  'https://wa.me/255788419991?text=Hi%20KkooApp%2C%20I%20want%20to%20apply%20for%20the%20owned%20EV%20e-bike%20or%20EV%20tricycle%20fleet'
+  'https://wa.me/255788419991?text=Hi%20KkooApp%2C%20I%20want%20to%20apply%20for%20dedicated%20delivery%20routes'
 
 const onboardingChecklist = [
   {
@@ -233,7 +233,7 @@ const onboardingChecklist = [
     num: '02',
     icon: 'solar:document-text-bold',
     title: 'Valid Driving License',
-    copy: 'An active Tanzania driving license matching your Bodaboda, Bajaj, Car, or owned EV fleet class — plus a quick safety inspection if bringing your own vehicle.',
+    copy: 'An active Tanzania driving license matching your Bodaboda, Bajaj, Car, or delivery vehicle class — plus a quick safety inspection.',
   },
   {
     num: '03',

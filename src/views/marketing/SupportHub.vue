@@ -109,8 +109,8 @@
           <p class="lh-kicker">Guides by Role</p>
           <h2 class="lh-ed-h2">Pick your role for Dar es Salaam answers.</h2>
           <p class="lh-ed-sub">
-            Clear answers covering Selcom escrow, free merchant storefronts, EV fleet and rider
-            payouts, and restaurant kitchens.
+            Clear answers covering buyer protection, free merchant storefronts, rider onboarding
+            and payouts, and restaurant kitchens.
           </p>
         </header>
 
@@ -228,10 +228,10 @@
                     <span>Category *</span>
                     <select v-model="form.category" class="lh-ed-input lh-ed-input--on-dark">
                       <option value="order_issue">Order Issue / Missing Item</option>
-                      <option value="payment_refund">Selcom Payment or Refund</option>
+                      <option value="payment_refund">Payment or Refund</option>
                       <option value="ride_issue">Ride or Delivery Issue</option>
                       <option value="seller_onboarding">Seller Storefront &amp; Point of Sale</option>
-                      <option value="rider_onboarding">Rider / EV Fleet Onboarding</option>
+                      <option value="rider_onboarding">Rider &amp; Courier Onboarding</option>
                       <option value="safety_report">Safety or Abuse Report</option>
                       <option value="general">General Question</option>
                     </select>

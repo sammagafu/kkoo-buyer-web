@@ -310,7 +310,7 @@ export const buyerXpVerticals = {
     fulfillmentDelivery: 'Delivery to your address',
     fulfillmentPickup: 'Pick up from seller',
     fulfillmentDineIn: 'Dine in at venue',
-    fleetHint: 'Our electric vehicle and tricycle fleet delivers. Standard arrives the next morning. An electric vehicle carries one order, or one extra on a similar route.',
+    fleetHint: 'Choose Express for fast urgent drops, or low-cost Standard delivery arriving on the next scheduled window.',
     standardEv: 'Standard — next day',
     express: 'Express',
     expressHint: 'Priority same-day electric delivery across all serviceable areas.',

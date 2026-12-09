@@ -393,8 +393,8 @@ const verticalTabs = [
         copy: 'New customers across Dar es Salaam pay upfront with confidence because KkooApp verifies delivery before release.',
       },
       {
-        title: 'EV Bike Express or 3 Daily Tricycle Waves',
-        copy: 'Dispatch urgent orders in under 45 minutes or batch bulky parcels on our 10:00, 14:00, and 17:30 waves.',
+        title: 'Fast Express or Low-Cost Standard Delivery',
+        copy: 'Dispatch urgent orders quickly or ship everyday and bulky orders with lower-cost scheduled delivery.',
       },
     ],
     outcomeMetric: '0% for 90 Days',
@@ -409,7 +409,7 @@ const verticalTabs = [
     capabilities: [
       {
         title: 'Live Kitchen Queue & Prep Timers',
-        copy: 'Accept orders in one tap and dispatch nearby EV bikes right as the meal comes off the grill.',
+        copy: 'Accept orders in one tap and dispatch a nearby verified courier right as the meal comes off the grill.',
       },
       {
         title: 'Combos, Add-Ons & Happy-Hour Promos',
@@ -428,11 +428,11 @@ const verticalTabs = [
     id: 'groceries',
     label: 'Groceries',
     title: 'Deliver heavy household baskets affordably across Dar es Salaam.',
-    lead: 'Pair quick counter checkout with scheduled electric tricycle waves built specifically for multi-bag grocery deliveries.',
+    lead: 'Pair quick counter checkout with affordable scheduled delivery built for multi-bag grocery orders.',
     capabilities: [
       {
-        title: 'Scheduled EV Tricycle Waves',
-        copy: 'Ship crates, water packs, and weekly groceries on 10:00, 14:00, and 17:30 EAT routes at lower delivery rates.',
+        title: 'Affordable Scheduled Delivery',
+        copy: 'Ship crates, water packs, and weekly groceries across Dar es Salaam at lower delivery rates.',
       },
       {
         title: '1-Tap Repeat Baskets',
@@ -443,7 +443,7 @@ const verticalTabs = [
         copy: 'Every in-store Point of Sale scan updates your online microsite stock automatically so you never oversell.',
       },
     ],
-    outcomeMetric: '3 Daily Waves',
+    outcomeMetric: 'Low-Cost Delivery',
     outcomeCopy: 'Serve high-value family baskets across Kinondoni, Ilala, and Ubungo without owning a delivery van.',
     cta: 'Launch Your Mini-Mart',
   },
@@ -488,14 +488,14 @@ const editorialPillars = [
   {
     num: '02',
     icon: 'solar:shield-check-bold',
-    title: 'Instant Selcom Checkout & Escrow',
+    title: 'Pay with Mobile or Card + Escrow',
     copy: 'Accept M-Pesa, Airtel Money, Mixx by Yas, Halopesa, and cards in one flow. Escrow protects both shop and buyer and settles cleanly after delivery.',
   },
   {
     num: '03',
     icon: 'solar:delivery-bold',
-    title: 'Built-in EV Express & Wave Delivery',
-    copy: 'No scrambling for bodaboda numbers. Dispatch KkooApp electric bikes for <45-minute express drops or schedule 10:00, 14:00, and 17:30 electric tricycle waves.',
+    title: 'Built-In Express & Standard Delivery',
+    copy: 'No scrambling for bodaboda numbers. Dispatch verified KkooApp couriers for fast express drops or affordable scheduled delivery for larger orders.',
   },
   {
     num: '04',
@@ -543,7 +543,7 @@ const faqs = [
   },
   {
     q: 'Do I need my own delivery riders?',
-    a: 'No. KkooApp handles Dar es Salaam fulfillment for you with two fleet options: owned electric bikes and local partner riders for express delivery under 45 minutes, plus owned electric tricycles running scheduled 10:00, 14:00, and 17:30 EAT waves for larger or budget-friendly orders.',
+    a: 'No. KkooApp handles Dar es Salaam delivery for you with verified couriers for fast express drops and affordable scheduled delivery for larger or everyday orders.',
   },
   {
     q: 'Can I use KkooApp Point of Sale for walk-in shop customers too?',

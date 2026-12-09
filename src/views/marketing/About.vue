@@ -46,8 +46,8 @@
             <dd>Free <code>*.kkooapp.co.tz</code> microsite &amp; 0% commission on microsite orders for 90 days</dd>
           </div>
           <div class="about-facts__item">
-            <dt>EV Delivery &amp; Rides</dt>
-            <dd>Owned EV bikes (&lt;45 min), daily EV tricycle waves (10:00, 14:00, 17:30 EAT) &amp; 10% off online rides</dd>
+            <dt>Delivery &amp; Rides</dt>
+            <dd>Fast express delivery, low-cost scheduled delivery &amp; 10% off online rides</dd>
           </div>
           <div class="about-facts__item">
             <dt>Registered Office</dt>
