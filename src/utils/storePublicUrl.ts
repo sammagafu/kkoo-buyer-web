@@ -28,7 +28,6 @@ const RESERVED_STORE_SUBDOMAINS = new Set([
   'market',
   'marketplace',
   'stay',
-  'necha',
   'staging',
   'staging-api',
   'dev',
