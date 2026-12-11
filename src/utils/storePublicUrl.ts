@@ -139,11 +139,23 @@ export function storePublicSubdomainUrl(slugOrId: string): string {
 }
 
 /**
- * Primary share URL — path fallback so customers are never bounced to a host that may lack DNS/TLS.
+ * Primary share URL: https://{slug}.kkooapp.co.tz
+ * Falls back to /store/{slug} for numeric ids, reserved hosts, and local preview.
  */
 export function storePublicUrl(
   slugOrId: string,
   opts?: { buyerOrigin?: string },
 ): string {
-  return storePublicPathUrl(slugOrId, opts)
+  const path = storePublicPathUrl(slugOrId, opts)
+  const buyerOrigin = resolveBuyerOrigin(opts)
+  if (buyerOrigin) {
+    try {
+      if (isLocalHost(new URL(buyerOrigin).hostname)) return path
+    } catch {
+      /* use subdomain when the slug allows it */
+    }
+  } else if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
+    return path
+  }
+  return storePublicSubdomainUrl(slugOrId) || path
 }
