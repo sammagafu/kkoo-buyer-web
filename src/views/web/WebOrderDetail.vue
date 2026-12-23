@@ -219,6 +219,13 @@
         </a>
       </section>
 
+      <section v-if="proof" class="buyer-detail-card">
+        <BuyerSectionHeader title="Delivery proof" />
+        <p v-if="proof.recipient_name" class="mt-2">Received by {{ proof.recipient_name }}</p>
+        <p v-if="proof.notes" class="text-muted">{{ proof.notes }}</p>
+        <img v-if="proof.photo_url" :src="String(proof.photo_url)" alt="Delivery proof" style="max-width: 100%; border-radius: 12px; margin-top: 8px" />
+      </section>
+
       <section v-if="items.length" class="buyer-detail-card">
         <BuyerSectionHeader :title="t('buyerXp.orders.items')" />
         <div class="buyer-order-item-cards">
@@ -373,6 +380,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import { ordersUserApi, logisticsBuyerApi } from '@/api'
+import client from '@/api/client'
 import { formatHumanDateTime } from '@/utils/humanDate'
 import { reviewsApi } from '@/api/reviews'
 import { formatApiError } from '@/utils/formatApiError'
@@ -574,6 +582,7 @@ async function sendNearbyFoodRider() {
 const order = ref<OrderRow | null>(null)
 const subOrders = ref<SubOrderRow[]>([])
 const tracking = ref<Record<string, unknown> | null>(null)
+const proof = ref<Record<string, unknown> | null>(null)
 const loading = ref(false)
 const error = ref('')
 const cancelling = ref(false)
@@ -884,6 +893,12 @@ async function load(silent = false) {
       tracking.value = (tr.data ?? {}) as Record<string, unknown>
     } catch {
       if (!silent) tracking.value = null
+    }
+    try {
+      const proofRes = await client.get(`/orders/${orderId}/proof/`)
+      proof.value = (proofRes.data ?? null) as Record<string, unknown> | null
+    } catch {
+      if (!silent) proof.value = null
     }
     if (['delivered', 'completed'].includes(String(row.status ?? '').toLowerCase())) {
       await loadMyReviews(orderId)

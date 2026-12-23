@@ -45,6 +45,18 @@
           <span class="buyer-ride-detail-meta__label">{{ t('buyerXp.ride.vehicleLabel') }}</span>
           <span class="buyer-ride-detail-meta__value">{{ vehicleLabel }}</span>
         </div>
+        <div v-if="scheduledLabel" class="buyer-ride-detail-meta mt-3">
+          <span class="buyer-ride-detail-meta__label">Scheduled pickup</span>
+          <span class="buyer-ride-detail-meta__value">{{ scheduledLabel }}</span>
+        </div>
+        <div v-if="rideNotes" class="buyer-ride-detail-meta mt-3">
+          <span class="buyer-ride-detail-meta__label">Notes</span>
+          <span class="buyer-ride-detail-meta__value">{{ rideNotes }}</span>
+        </div>
+        <p v-if="relayLabel" class="buyer-ride-detail-meta mt-3">{{ relayLabel }}</p>
+        <p v-if="dispatchStatus === 'scheduled'" class="buyer-ride-detail-meta mt-3">
+          This trip is booked for later. Driver search starts closer to pickup.
+        </p>
         <div v-if="hasMapsLinks" class="buyer-ride-maps">
           <button
             type="button"
@@ -137,6 +149,15 @@
 
       <div class="buyer-ride-detail-actions">
         <button
+          v-if="canSendSos"
+          type="button"
+          class="buyer-venue__chip"
+          :disabled="sendingSos"
+          @click="sendSos"
+        >
+          {{ sendingSos ? 'Sending SOS…' : 'SOS' }}
+        </button>
+        <button
           v-if="canCancel"
           type="button"
           class="buyer-venue__chip buyer-ride-detail-actions__cancel"
@@ -181,13 +202,42 @@ const tracking = ref<TrackingRow | null>(null)
 const loading = ref(false)
 const error = ref('')
 const cancelling = ref(false)
+const sendingSos = ref(false)
+
+const canSendSos = computed(() => {
+  const status = String(tracking.value?.assignment_status ?? rideStatus.value).toLowerCase().replace(/-/g, '_')
+  return ['assigned', 'accepted', 'en_route', 'arriving', 'driver_arrived', 'picked_up', 'in_progress'].includes(status)
+})
 let pollTimer: ReturnType<typeof setInterval> | undefined
 
 const justBooked = computed(() => String(route.query.booked ?? '') === '1')
 
 const rideStatus = computed(() => tracking.value?.status ?? ride.value?.status ?? '')
 
-const displayStatus = computed(() => formatRideStatus(rideStatus.value))
+const dispatchStatus = computed(() =>
+  String(tracking.value?.dispatch_status ?? ride.value?.dispatch_status ?? '').toLowerCase(),
+)
+
+const displayStatus = computed(() =>
+  dispatchStatus.value === 'scheduled' ? 'Booked for later' : formatRideStatus(rideStatus.value),
+)
+
+const scheduledLabel = computed(() => {
+  const later = String(ride.value?.schedule_type ?? tracking.value?.schedule_type ?? '') === 'later'
+  const raw = ride.value?.scheduled_pickup_at ?? tracking.value?.scheduled_pickup_at
+  if (!later || !raw) return ''
+  return formatWhen(raw)
+})
+
+const rideNotes = computed(() => String(ride.value?.notes ?? tracking.value?.notes ?? '').trim())
+
+const relayLabel = computed(() => {
+  const status = String(ride.value?.relay_status ?? tracking.value?.relay_status ?? '').toLowerCase()
+  if (status === 'waiting') return 'This parcel waits for collection, then a car takes it to the dispatch center.'
+  if (status === 'trunk') return 'A car is collecting this parcel for the dispatch center.'
+  if (status === 'last_mile') return 'A boda is taking this parcel from the dispatch center to the drop-off.'
+  return ''
+})
 
 const tripTypeLabel = computed(() => {
   const type = String(ride.value?.trip_type ?? 'passenger').toLowerCase()
@@ -372,6 +422,22 @@ async function load() {
   } finally {
     loading.value = false
     configurePoll()
+  }
+}
+
+async function sendSos() {
+  if (!window.confirm('Send an SOS to Kkoo support for this trip?')) return
+  sendingSos.value = true
+  try {
+    await ridesApi.sendSos(props.id)
+    window.alert('SOS sent. Support has been alerted.')
+    if (window.confirm('Call 112 now?')) {
+      window.location.href = 'tel:112'
+    }
+  } catch (e: unknown) {
+    window.alert(formatApiError(e, 'Could not send SOS'))
+  } finally {
+    sendingSos.value = false
   }
 }
 

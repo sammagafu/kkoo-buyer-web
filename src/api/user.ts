@@ -23,9 +23,17 @@ export const userApi = {
       profile_groups?: Record<string, unknown>
       kyc_complete?: boolean
       documents?: unknown[]
+      required_kyc_profile_fields?: string[]
+      missing_kyc_profile_fields?: string[]
+      required_kyc_document_types?: string[]
+      missing_kyc_document_types?: string[]
+      /** @deprecated prefer required_kyc_* */
       required_profile_fields?: string[]
+      /** @deprecated prefer missing_kyc_* */
       missing_profile_fields?: string[]
+      /** @deprecated prefer required_kyc_* */
       required_document_types?: string[]
+      /** @deprecated prefer missing_kyc_* */
       missing_document_types?: string[]
     }>('/users/seller/profile/details/')
   },

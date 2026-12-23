@@ -689,9 +689,10 @@ html.theme-dark {
     font-size: 0.8125rem;
     font-weight: 700;
     box-sizing: border-box;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
   }
 
   .buyer-xp .buyer-venue__actions .buyer-venue__chip .iconify {

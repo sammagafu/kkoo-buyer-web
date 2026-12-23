@@ -660,6 +660,16 @@ button.buyer-search-bar {
   padding: 0.15rem 0.15rem 0;
 }
 
+.buyer-venue__actions .buyer-venue__chip {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+
 .buyer-venue__actions .buyer-venue__chip--primary {
   grid-column: 1 / -1;
 }
@@ -2033,9 +2043,10 @@ html.theme-dark .buyer-ride-cta {
 
 .buyer-order-card-v2__foot {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.55rem 0.75rem;
   padding: 0.65rem 0.85rem;
   border-top: 1px solid var(--buyer-border, #e5e7eb);
 }
@@ -2048,17 +2059,38 @@ html.theme-dark .buyer-ride-cta {
   margin-bottom: 0.1rem;
 }
 
+.buyer-order-card-v2__total {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
 .buyer-order-card-v2__total strong {
+  display: block;
   font-size: 0.9375rem;
   font-weight: 800;
+  line-height: 1.25;
   color: var(--buyer-ink, #111827);
+  overflow-wrap: anywhere;
 }
 
 .buyer-order-card-v2__actions {
   display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  flex-shrink: 0;
+  min-width: 0;
+}
+
+.buyer-order-card-v2__actions .buyer-venue__chip,
+.buyer-order-card-v2__actions .buyer-order-card-v2__status {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .buyer-order-card-v2__status {
@@ -3394,6 +3426,10 @@ html.theme-dark .buyer-ride-field__hint--warn {
 
 .buyer-form-actions {
   margin-top: 0.85rem;
+}
+
+.buyer-dispute-actions {
+  justify-content: flex-start;
 }
 
 .buyer-stat-grid {

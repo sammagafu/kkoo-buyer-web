@@ -129,9 +129,12 @@ export type MyTicketRow = {
     title: string
     slug: string
     starts_at: string
+    ends_at?: string
     venue_name?: string
     city?: string
+    calendar_url?: string
   }
+  transferred_at?: string
   ticket_class?: {
     name: string
     benefits?: string[]
@@ -170,6 +173,12 @@ export const eventsApi = {
   },
   myTickets() {
     return client.get<{ results: MyTicketRow[] }>('/discover/events/my-tickets/')
+  },
+  transferTicket(id: number, phone: string) {
+    return client.post<{ message: string; calendar_url?: string }>(
+      `/discover/events/tickets/${id}/transfer/`,
+      { phone },
+    )
   },
   mySplits() {
     return client.get<{ results: TicketSplitBill[] }>('/discover/events/my-splits/')

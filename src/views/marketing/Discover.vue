@@ -433,11 +433,29 @@
             <p class="discover-mine-code">{{ ticket.ticket_code }}</p>
             <h3>{{ ticket.event?.title }}</h3>
             <p class="small text-muted mb-1">{{ ticket.ticket_class?.name }} · {{ ticket.quantity }}×</p>
-            <p class="small mb-0">
+            <p class="small mb-2">
               <span :class="ticket.payment_status === 'paid' ? 'text-success' : 'text-warning'">
                 {{ ticket.payment_status === 'paid' ? t('discover.paid') : t('discover.pendingPayment') }}
               </span>
             </p>
+            <div v-if="canTransfer(ticket)" class="d-flex gap-2">
+              <b-form-input
+                v-model="transferPhones[ticket.id]"
+                size="sm"
+                type="tel"
+                :placeholder="t('discover.transferHint')"
+              />
+              <b-button size="sm" variant="outline-primary" :disabled="transferringId === ticket.id" @click="transferTicket(ticket)">
+                {{ transferringId === ticket.id ? '…' : t('discover.transfer') }}
+              </b-button>
+            </div>
+            <a
+              v-if="ticket.event?.calendar_url"
+              class="small d-inline-block mt-2"
+              :href="ticket.event.calendar_url"
+              target="_blank"
+              rel="noopener"
+            >{{ t('discover.addCalendar') }}</a>
           </article>
         </div>
       </b-container>
@@ -482,6 +500,8 @@ const selectedClassId = ref<number | null>(null)
 const quantity = ref(1)
 const attendeeName = ref('')
 const myTickets = ref<MyTicketRow[]>([])
+const transferPhones = ref<Record<number, string>>({})
+const transferringId = ref<number | null>(null)
 const mySplits = ref<TicketSplitBill[]>([])
 const activeCategory = ref('all')
 const groupPackagesOnly = ref(false)
@@ -650,6 +670,39 @@ async function openEvent(event: PlatformEvent) {
     purchaseError.value = formatApiError(e, t('discover.loadFailed'))
   } finally {
     detailLoading.value = false
+  }
+}
+
+function isEventDay(ticket: MyTicketRow) {
+  const startRaw = ticket.event?.starts_at
+  if (!startRaw) return false
+  const start = new Date(startRaw)
+  const end = ticket.event?.ends_at ? new Date(ticket.event.ends_at) : start
+  if (Number.isNaN(start.getTime())) return false
+  const day = (dt: Date) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime()
+  const today = day(new Date())
+  return today >= day(start) && today <= day(end)
+}
+
+function canTransfer(ticket: MyTicketRow) {
+  return ticket.payment_status === 'paid' && ticket.status !== 'checked_in' && !isEventDay(ticket)
+}
+
+async function transferTicket(ticket: MyTicketRow) {
+  const phone = (transferPhones.value[ticket.id] || '').trim()
+  if (!phone) return
+  transferringId.value = ticket.id
+  purchaseMessage.value = ''
+  purchaseError.value = ''
+  try {
+    const { data } = await eventsApi.transferTicket(ticket.id, phone)
+    purchaseMessage.value = data.message || t('discover.transferDone')
+    transferPhones.value[ticket.id] = ''
+    await loadMyTickets()
+  } catch (e) {
+    purchaseError.value = formatApiError(e, 'Could not transfer ticket')
+  } finally {
+    transferringId.value = null
   }
 }
 

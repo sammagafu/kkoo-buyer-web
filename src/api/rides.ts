@@ -9,6 +9,8 @@ export type RideRequestPayload = {
   vehicle_type?: string
   trip_type?: 'passenger' | 'parcel'
   payment_method?: string
+  schedule_type?: 'now' | 'later'
+  scheduled_pickup_at?: string
   pickup_lat?: number
   pickup_lng?: number
   dropoff_lat?: number
@@ -43,6 +45,8 @@ export const ridesApi = {
       trip_type: payload.trip_type ?? 'passenger',
       payment_method: payload.payment_method ?? 'cash',
       notes: payload.notes ?? payload.rider_notes,
+      schedule_type: payload.schedule_type,
+      scheduled_pickup_at: payload.scheduled_pickup_at,
       fare: payload.fare,
     }
     return client.post<{ id?: number; message?: string; payment_gateway_url?: string; simulated?: boolean }>(
@@ -55,6 +59,9 @@ export const ridesApi = {
   },
   getRide(id: number | string) {
     return client.get(`/logistics/passenger/rides/${id}/`)
+  },
+  sendSos(id: number | string, data?: { lat?: number; lng?: number }) {
+    return client.post(`/logistics/passenger/rides/${id}/sos/`, data ?? {})
   },
   cancelRide(id: number | string, data?: { cancel_reason?: string; reason?: string }) {
     return client.post(`/logistics/passenger/rides/${id}/cancel/`, {

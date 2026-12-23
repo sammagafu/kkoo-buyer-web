@@ -134,6 +134,7 @@ export const buyerXpVerticalsSw = {
       wallet: { title: 'Malipo yangu', subtitle: 'Pesa simu na risiti' },
       payments: { title: 'Malipo yangu', subtitle: 'Risiti WhatsApp' },
       rewards: { title: 'Zawadi', subtitle: 'Hadi 1%' },
+      'stamp-cards': { title: 'Kadi za stamp', subtitle: 'Stamp za duka kwenye simu yako' },
       gamification: { title: 'XP', subtitle: 'Mafanikio' },
       'weekly-pass': { title: 'Pasi', subtitle: 'Changamoto' },
       referral: { title: 'Alika marafiki', subtitle: 'Pata pamoja' },
@@ -592,6 +593,11 @@ export const buyerXpVerticalsSw = {
     pointsAmount: 'Pointi za kutoa',
     phone: 'Namba ya pesa simu',
     cashValue: 'Utapokea',
+  },
+  disputes: {
+    orderId: 'Agizo',
+    pickOrder: 'Chagua agizo',
+    noOrders: 'Hakuna agizo la kufungua mgogoro',
   },
   payments: {
     title: 'Malipo yangu',

@@ -181,6 +181,12 @@ export const buyerVerticalRoutes = [
     component: () => import('@/views/web/WebRewards.vue'),
   },
   {
+    path: '/stamp-cards',
+    name: 'buyer.stamp-cards',
+    meta: { title: setTitle('Stamp cards'), ...authShell },
+    component: () => import('@/views/web/WebStampCards.vue'),
+  },
+  {
     path: '/wallet',
     name: 'buyer.wallet',
     redirect: { name: 'buyer.payments' },

@@ -12,12 +12,15 @@
 
       <div class="buyer-ride-field">
         <label>{{ t('buyerXp.disputes.orderId') }}</label>
-        <input
+        <select
           v-model.number="form.order_id"
-          type="number"
-          min="1"
-          :placeholder="t('buyerXp.disputes.orderId')"
-        />
+          :disabled="lockedOrder || ordersLoading"
+        >
+          <option :value="0" disabled>
+            {{ ordersLoading ? t('buyerXp.common.loading') : orderOptions.length ? t('buyerXp.disputes.pickOrder') : t('buyerXp.disputes.noOrders') }}
+          </option>
+          <option v-for="o in orderOptions" :key="o.id" :value="o.id">{{ o.label }}</option>
+        </select>
       </div>
       <div class="buyer-ride-field mt-2">
         <label>{{ t('buyerXp.disputes.reason') }}</label>
@@ -27,7 +30,7 @@
         <label>{{ t('buyerXp.disputes.details') }}</label>
         <textarea v-model="form.description" rows="3" :placeholder="t('buyerXp.disputes.detailsPlaceholder')" />
       </div>
-      <div class="buyer-btn-row buyer-form-actions">
+      <div class="buyer-btn-row buyer-form-actions buyer-dispute-actions">
         <button
           type="button"
           class="buyer-venue__chip buyer-venue__chip--primary"
@@ -67,10 +70,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { disputesUserApi } from '@/api/disputes'
+import { ordersUserApi } from '@/api/orders'
 import { formatApiError } from '@/utils/formatApiError'
 import { orderStatusPillClass } from '@/utils/buyerFormat'
 import BuyerSectionHeader from '@/components/buyer/experience/BuyerSectionHeader.vue'
@@ -87,11 +91,18 @@ const creating = ref(false)
 const createMsg = ref('')
 const createOk = ref(true)
 const ridePrefillId = ref('')
+const ordersLoading = ref(false)
+const orderOptions = ref<{ id: number; label: string }[]>([])
 
 const form = reactive({
   order_id: 0,
   reason: '',
   description: '',
+})
+
+const lockedOrder = computed(() => {
+  const orderId = Number(String(route.query.order_id ?? '').trim())
+  return Number.isFinite(orderId) && orderId > 0
 })
 
 const canSubmit = computed(
@@ -111,21 +122,93 @@ const prefillNote = computed(() => {
   return ''
 })
 
-function applyQueryPrefill() {
-  const orderRaw = String(route.query.order_id ?? '').trim()
-  const rideRaw = String(route.query.ride_id ?? '').trim()
-  const orderId = Number(orderRaw)
-  if (Number.isFinite(orderId) && orderId > 0) {
-    form.order_id = orderId
+function asRows(data: unknown): Record<string, unknown>[] {
+  if (Array.isArray(data)) return data as Record<string, unknown>[]
+  if (data && typeof data === 'object') {
+    const results = (data as { results?: unknown }).results
+    if (Array.isArray(results)) return results as Record<string, unknown>[]
   }
-  if (rideRaw) {
-    ridePrefillId.value = rideRaw
-    const rideNote = t('buyerXp.disputes.rideContext', { ride: rideRaw })
-    if (!form.description.includes(rideNote)) {
-      form.description = form.description.trim()
-        ? `${form.description.trim()}\n\n${rideNote}`
-        : rideNote
+  return []
+}
+
+function orderLabel(row: Record<string, unknown>) {
+  const id = Number(row.id)
+  const number = String(row.order_number ?? row.id ?? '')
+  const status = String(row.status ?? '').replace(/_/g, ' ').trim()
+  return status ? `#${number} · ${status}` : `#${number || id}`
+}
+
+function clickedOrderId() {
+  const orderId = Number(String(route.query.order_id ?? '').trim())
+  return Number.isFinite(orderId) && orderId > 0 ? orderId : 0
+}
+
+function pickDefaultOrder(rows: Record<string, unknown>[]) {
+  const done = new Set(['delivered', 'completed', 'cancelled', 'refunded'])
+  const current = rows.find((row) => !done.has(String(row.status ?? '').toLowerCase()))
+  const chosen = current ?? rows[0]
+  return chosen ? Number(chosen.id) : 0
+}
+
+function ensureOption(id: number, label: string) {
+  if (!orderOptions.value.some((o) => o.id === id)) {
+    orderOptions.value = [{ id, label }, ...orderOptions.value]
+  }
+}
+
+function applyOrderSelection(rows: Record<string, unknown>[]) {
+  const clicked = clickedOrderId()
+  if (clicked) {
+    form.order_id = clicked
+    const match = rows.find((row) => Number(row.id) === clicked)
+    ensureOption(clicked, match ? orderLabel(match) : `#${clicked}`)
+    return
+  }
+  if (String(route.query.ride_id ?? '').trim()) return
+  const stillListed = orderOptions.value.some((o) => o.id === form.order_id)
+  if (form.order_id > 0 && stillListed) return
+  const next = pickDefaultOrder(rows)
+  if (next > 0) form.order_id = next
+}
+
+function applyRidePrefill() {
+  const rideRaw = String(route.query.ride_id ?? '').trim()
+  ridePrefillId.value = rideRaw
+  if (!rideRaw) return
+  const rideNote = t('buyerXp.disputes.rideContext', { ride: rideRaw })
+  if (!form.description.includes(rideNote)) {
+    form.description = form.description.trim()
+      ? `${form.description.trim()}\n\n${rideNote}`
+      : rideNote
+  }
+}
+
+async function loadOrders() {
+  ordersLoading.value = true
+  try {
+    const { data } = await ordersUserApi.list({ page_size: 50 })
+    const rows = asRows(data)
+    orderOptions.value = rows
+      .map((row) => ({ id: Number(row.id), label: orderLabel(row) }))
+      .filter((row) => row.id > 0)
+    const clicked = clickedOrderId()
+    if (clicked && !orderOptions.value.some((o) => o.id === clicked)) {
+      try {
+        const { data: one } = await ordersUserApi.get(clicked)
+        const row = (one && typeof one === 'object' ? one : {}) as Record<string, unknown>
+        const id = Number(row.id) || clicked
+        ensureOption(id, orderLabel({ ...row, id }))
+      } catch {
+        ensureOption(clicked, `#${clicked}`)
+      }
     }
+    applyOrderSelection(rows)
+  } catch {
+    const clicked = clickedOrderId()
+    if (clicked) ensureOption(clicked, `#${clicked}`)
+    applyOrderSelection([])
+  } finally {
+    ordersLoading.value = false
   }
 }
 
@@ -153,10 +236,13 @@ async function create() {
     })
     createMsg.value = t('buyerXp.disputes.submitted')
     createOk.value = true
-    form.order_id = 0
     form.reason = ''
     form.description = ''
-    ridePrefillId.value = ''
+    if (!lockedOrder.value) {
+      ridePrefillId.value = ''
+    } else {
+      applyRidePrefill()
+    }
     await load()
   } catch (e) {
     createMsg.value = formatApiError(e, t('buyerXp.common.couldNotLoad'))
@@ -166,8 +252,17 @@ async function create() {
   }
 }
 
+watch(
+  () => [route.query.order_id, route.query.ride_id],
+  () => {
+    applyRidePrefill()
+    applyOrderSelection([])
+  },
+)
+
 onMounted(() => {
-  applyQueryPrefill()
+  applyRidePrefill()
+  void loadOrders()
   void load()
 })
 </script>

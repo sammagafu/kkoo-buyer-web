@@ -1987,7 +1987,11 @@ export default {
     purchasing: 'Processing…',
     purchaseFailed: 'Could not complete ticket purchase.',
     purchaseCreated: 'Reservation created. Ticket code: {code}',
-    myTickets: 'My tickets',
+    myTickets: 'My events',
+    transfer: 'Transfer',
+    transferHint: 'Their Kkoo phone number',
+    transferDone: 'Ticket sent. They get WhatsApp, My events, and a calendar link.',
+    addCalendar: 'Add to calendar',
     paid: 'Paid',
     pendingPayment: 'Payment pending',
     categories: {

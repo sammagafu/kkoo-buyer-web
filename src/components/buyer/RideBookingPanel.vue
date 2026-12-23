@@ -156,14 +156,28 @@
           </button>
         </div>
 
-        <div v-if="isParcel" class="buyer-ride-notes-wrap">
-          <label class="buyer-ride-notes-label" for="parcel-notes">{{ descriptionLabel }}</label>
+        <div class="buyer-ride-notes-wrap">
+          <label class="buyer-ride-notes-label" for="ride-notes">{{ isParcel ? descriptionLabel : 'Pickup notes' }}</label>
           <textarea
-            id="parcel-notes"
+            id="ride-notes"
             v-model="notes"
             class="buyer-ride-notes"
             rows="2"
-            :placeholder="descriptionPlaceholder"
+            :placeholder="isParcel ? descriptionPlaceholder : 'Gate, landmark, or call on arrival'"
+          />
+        </div>
+        <div class="buyer-ride-notes-wrap">
+          <label class="buyer-ride-notes-label" for="ride-when">When</label>
+          <div class="buyer-ride-pay">
+            <button type="button" class="buyer-ride-chip" :class="{ 'buyer-ride-chip--active': scheduleMode === 'now' }" @click="scheduleMode = 'now'">Now</button>
+            <button type="button" class="buyer-ride-chip" :class="{ 'buyer-ride-chip--active': scheduleMode === 'later' }" @click="scheduleMode = 'later'">{{ isParcel ? 'Deliver later' : 'Later' }}</button>
+          </div>
+          <input
+            v-if="scheduleMode === 'later'"
+            id="ride-when"
+            v-model="scheduledLocal"
+            class="buyer-ride-notes"
+            type="datetime-local"
           />
         </div>
 
@@ -305,6 +319,8 @@ const onlineDiscountMaxTzs = ref<number>(0)
 const routeDistanceKm = ref<number | null>(null)
 const surgeMultiplier = ref<number>(1)
 const notes = ref('')
+const scheduleMode = ref<'now' | 'later'>('now')
+const scheduledLocal = ref('')
 const submitting = ref(false)
 const quoting = ref(false)
 const bookingError = ref('')
@@ -666,6 +682,14 @@ async function submit() {
     return
   }
 
+  if (scheduleMode.value === 'later') {
+    const when = scheduledLocal.value ? new Date(scheduledLocal.value) : null
+    if (!when || Number.isNaN(when.getTime()) || when.getTime() < Date.now() + 10 * 60 * 1000) {
+      stepError.value = 'Choose a pickup time at least 10 minutes from now.'
+      return
+    }
+  }
+
   if (!auth.isAuthenticated) {
     await router.push({ name: 'auth.sign-in', query: { redirectedFrom: route.fullPath } })
     return
@@ -696,7 +720,11 @@ async function submit() {
       vehicle_type: vehicleType.value,
       payment_method: paymentMethod.value,
       trip_type: isParcel.value ? 'parcel' : 'passenger',
-      rider_notes: notes.value.trim() || undefined,
+      notes: notes.value.trim() || undefined,
+      schedule_type: scheduleMode.value,
+      scheduled_pickup_at: scheduleMode.value === 'later' && scheduledLocal.value
+        ? new Date(scheduledLocal.value).toISOString()
+        : undefined,
     })
     const booked = data as { id?: number; payment_gateway_url?: string }
     if (booked.payment_gateway_url && paymentMethod.value === 'selcom') {

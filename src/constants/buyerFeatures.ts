@@ -28,6 +28,7 @@ export const BUYER_ACCOUNT_TILES: BuyerFeatureTile[] = [
   { id: 'reservations', title: 'Reservations', subtitle: 'Tables & hotels', icon: 'solar:calendar-bold', routeName: 'buyer.reservations', auth: true },
   { id: 'payments', title: 'My payments', subtitle: 'Receipts on WhatsApp', icon: 'solar:bill-list-bold', routeName: 'buyer.payments', auth: true },
   { id: 'rewards', title: 'Rewards', subtitle: 'Up to 1% back · redeem on any order', icon: 'solar:gift-bold', routeName: 'buyer.rewards', auth: true },
+  { id: 'stamp-cards', title: 'Stamp cards', subtitle: 'Shop stamps on your phone', icon: 'solar:ticket-bold', routeName: 'buyer.stamp-cards', auth: true },
   { id: 'gamification', title: 'XP & streaks', subtitle: 'Achievements', icon: 'solar:medal-ribbons-star-bold', routeName: 'buyer.gamification', auth: true },
   { id: 'weekly-pass', title: 'Weekly pass', subtitle: 'Challenges', icon: 'solar:ticket-bold', routeName: 'buyer.weekly-pass', auth: true },
   { id: 'referral', title: 'Refer friends', subtitle: 'Earn together', icon: 'solar:users-group-rounded-bold', routeName: 'buyer.referral', auth: true },

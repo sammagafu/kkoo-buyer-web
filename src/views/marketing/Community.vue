@@ -25,27 +25,31 @@
       <!-- 2. Visible Community Guidelines Banner (Apple 1.2 + Child Safety) -->
       <section class="cm-guidelines-wrap" aria-label="Community Guidelines">
         <div class="lh-page">
-          <div class="cm-guidelines">
-            <span class="cm-guidelines__icon" aria-hidden="true">
-              <Icon icon="solar:shield-check-bold" width="22" height="22" />
-            </span>
-            <div class="cm-guidelines__copy">
-              <strong>Community Guidelines &amp; 24-Hour Moderation</strong>
-              <p>
-                Keep discussions respectful and constructive for Buyers, Sellers, and Riders. Harassment, scams,
-                spam, hate speech, and any content endangering minors are strictly prohibited — flagged posts are
-                reviewed within 24 hours, and you can hide or block any author immediately.
-              </p>
+          <aside class="cm-guidelines">
+            <div class="cm-guidelines__head">
+              <span class="cm-guidelines__icon" aria-hidden="true">
+                <Icon icon="solar:shield-check-bold" width="24" height="24" />
+              </span>
+              <div class="cm-guidelines__copy">
+                <p class="cm-guidelines__kicker">Safety · 24-hour review</p>
+                <h2 class="cm-guidelines__title">Community Guidelines</h2>
+              </div>
             </div>
-            <div class="cm-guidelines__links">
+            <p class="cm-guidelines__body">
+              Keep discussions respectful for Buyers, Sellers, and Riders. Harassment, scams, spam, hate speech,
+              and anything that endangers minors are prohibited. Flagged posts are reviewed within 24 hours —
+              you can hide or block any author immediately.
+            </p>
+            <nav class="cm-guidelines__links" aria-label="Safety policies">
               <RouterLink :to="{ name: 'pages.acceptable-use' }" class="cm-guidelines__link">
                 Acceptable Use Policy
               </RouterLink>
+              <span class="cm-guidelines__sep" aria-hidden="true">·</span>
               <RouterLink :to="{ name: 'pages.child-safety' }" class="cm-guidelines__link">
                 Child Safety Standards
               </RouterLink>
-            </div>
-          </div>
+            </nav>
+          </aside>
         </div>
       </section>
 
@@ -195,46 +199,44 @@
           <div v-else-if="visibleThreads.length === 0" class="cm-empty">{{ t('community.empty.threads') }}</div>
           <div v-else class="cm-threads">
             <article v-for="thread in visibleThreads" :key="thread.id" class="cm-panel cm-thread">
-              <div class="cm-thread__top">
-                <div class="cm-thread__meta">
-                  <span class="cm-tag">{{ displayRole(thread.author_role) }}</span>
-                  <span class="cm-author">{{ thread.author_name }}</span>
-                  <span class="cm-age">{{ formatRelativeTime(thread.created_at) }}</span>
-                </div>
-
-                <div class="cm-mod-actions">
-                  <span
-                    v-if="reportedKeys[`thread-${thread.id}`]"
-                    class="cm-reported-badge"
-                    role="status"
-                  >
-                    <Icon icon="solar:check-circle-bold" width="14" height="14" aria-hidden="true" />
-                    Reported — our team reviews reports within 24 hours
-                  </span>
-                  <button
-                    v-else
-                    type="button"
-                    class="cm-mod-btn"
-                    :disabled="reportingKeys[`thread-${thread.id}`]"
-                    @click="reportItem(`thread-${thread.id}`, 'Community Thread', thread.id, thread.author_name, `${thread.title}\n${thread.body}`)"
-                  >
-                    <Icon icon="solar:flag-linear" width="14" height="14" aria-hidden="true" />
-                    {{ reportingKeys[`thread-${thread.id}`] ? 'Reporting…' : 'Report / Flag' }}
-                  </button>
-
-                  <button
-                    type="button"
-                    class="cm-mod-btn"
-                    @click="blockAuthor(thread.author_name)"
-                  >
-                    <Icon icon="solar:forbidden-circle-linear" width="14" height="14" aria-hidden="true" />
-                    Hide / Block Author
-                  </button>
-                </div>
+              <div class="cm-thread__meta">
+                <span class="cm-tag">{{ displayRole(thread.author_role) }}</span>
+                <span class="cm-author">{{ thread.author_name }}</span>
+                <span class="cm-age">{{ formatRelativeTime(thread.created_at) }}</span>
               </div>
 
               <h3 class="cm-thread__title">{{ thread.title }}</h3>
               <p class="cm-thread__body">{{ thread.body }}</p>
+
+              <div class="cm-mod-actions cm-mod-actions--foot">
+                <span
+                  v-if="reportedKeys[`thread-${thread.id}`]"
+                  class="cm-reported-badge"
+                  role="status"
+                >
+                  <Icon icon="solar:check-circle-bold" width="14" height="14" aria-hidden="true" />
+                  Reported — reviewed within 24 hours
+                </span>
+                <button
+                  v-else
+                  type="button"
+                  class="cm-mod-btn"
+                  :disabled="reportingKeys[`thread-${thread.id}`]"
+                  @click="reportItem(`thread-${thread.id}`, 'Community Thread', thread.id, thread.author_name, `${thread.title}\n${thread.body}`)"
+                >
+                  <Icon icon="solar:flag-linear" width="14" height="14" aria-hidden="true" />
+                  {{ reportingKeys[`thread-${thread.id}`] ? 'Reporting…' : 'Report / Flag' }}
+                </button>
+
+                <button
+                  type="button"
+                  class="cm-mod-btn"
+                  @click="blockAuthor(thread.author_name)"
+                >
+                  <Icon icon="solar:forbidden-circle-linear" width="14" height="14" aria-hidden="true" />
+                  Hide / Block Author
+                </button>
+              </div>
 
               <div v-if="visibleReplies(thread).length" class="cm-replies">
                 <div v-for="reply in visibleReplies(thread)" :key="reply.id" class="cm-reply">
@@ -342,10 +344,23 @@
           <div v-else-if="visibleFeatureIdeas.length === 0" class="cm-empty">{{ t('community.empty.features') }}</div>
           <div v-else class="cm-features">
             <article v-for="idea in visibleFeatureIdeas" :key="idea.id" class="cm-panel cm-feature">
-              <div class="cm-feature__head">
-                <div class="cm-feature__tags">
-                  <span class="cm-tag" :class="statusClass(idea.status)">{{ statusLabel(idea.status) }}</span>
-                  <span class="cm-age">{{ displayArea(idea.area) }}</span>
+              <div class="cm-feature__tags">
+                <span class="cm-tag" :class="statusClass(idea.status)">{{ statusLabel(idea.status) }}</span>
+                <span class="cm-age">{{ displayArea(idea.area) }}</span>
+              </div>
+              <h3 class="cm-feature__title">{{ idea.title }}</h3>
+              <p class="cm-feature__body">{{ idea.summary }}</p>
+              <div class="cm-feature__foot">
+                <div class="cm-feature__support">
+                  <LhButton
+                    type="button"
+                    variant="ghost"
+                    :disabled="hasSupportedIdea(idea.id) || voteSubmitting[idea.id]"
+                    @click="voteForIdea(idea.id)"
+                  >
+                    {{ supportLabel(idea.id) }}
+                  </LhButton>
+                  <span class="cm-feature__votes">{{ idea.votes }} {{ t('community.replies.supportersLabel') }}</span>
                 </div>
                 <div class="cm-mod-actions">
                   <span
@@ -364,22 +379,9 @@
                     @click="reportItem(`feature-${idea.id}`, 'Feature Request', idea.id, idea.author_name || 'Community member', `${idea.title}\n${idea.summary}`)"
                   >
                     <Icon icon="solar:flag-linear" width="13" height="13" aria-hidden="true" />
-                    {{ reportingKeys[`feature-${idea.id}`] ? 'Reporting…' : 'Report / Flag' }}
+                    {{ reportingKeys[`feature-${idea.id}`] ? 'Reporting…' : 'Report' }}
                   </button>
                 </div>
-              </div>
-              <h3 class="cm-thread__title">{{ idea.title }}</h3>
-              <p class="cm-thread__body">{{ idea.summary }}</p>
-              <div class="cm-feature__foot">
-                <LhButton
-                  type="button"
-                  variant="ghost"
-                  :disabled="hasSupportedIdea(idea.id) || voteSubmitting[idea.id]"
-                  @click="voteForIdea(idea.id)"
-                >
-                  {{ supportLabel(idea.id) }}
-                </LhButton>
-                <strong>{{ idea.votes }} {{ t('community.replies.supportersLabel') }}</strong>
               </div>
             </article>
           </div>
@@ -1005,49 +1007,63 @@ function formatRelativeTime(value: string) {
   margin-top: 1.65rem;
 }
 
-/* Guidelines Banner */
+/* Guidelines Banner — stacked hierarchy: kicker → title → body → links */
 .cm-guidelines-wrap {
   padding-bottom: 0.5rem;
 }
 
 .cm-guidelines {
   display: grid;
-  gap: 0.9rem;
-  padding: 1.1rem 1.25rem;
+  gap: 0.85rem;
+  max-width: 46rem;
+  padding: 1.35rem 1.4rem 1.25rem;
   border-radius: 1.15rem;
-  background: color-mix(in srgb, var(--lh-primary, #5c308f) 8%, var(--lh-surface, #fff));
-  border: 1px solid color-mix(in srgb, var(--lh-primary, #5c308f) 24%, transparent);
+  background: var(--lh-surface, #fff);
+  border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.1));
+  border-left: 3px solid var(--lh-primary, #5c308f);
 }
 
-@media (min-width: 820px) {
-  .cm-guidelines {
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 1.25rem;
-  }
+.cm-guidelines__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: start;
 }
 
 .cm-guidelines__icon {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--lh-primary, #5c308f) 14%, transparent);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--lh-primary, #5c308f) 12%, transparent);
   color: var(--lh-primary, #5c308f);
+  flex-shrink: 0;
 }
 
-.cm-guidelines__copy strong {
-  display: block;
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--kkoo-ink, var(--lh-text, #1A1423));
-  margin-bottom: 0.25rem;
+.cm-guidelines__kicker {
+  margin: 0 0 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
-.cm-guidelines__copy p {
+.cm-guidelines__title {
   margin: 0;
-  font-size: 0.95rem;
+  font-family: var(--lh-font-display, 'Poppins', sans-serif);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
+}
+
+.cm-guidelines__body {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.6;
   color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
@@ -1056,26 +1072,28 @@ function formatRelativeTime(value: string) {
 .cm-guidelines__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  padding-top: 0.15rem;
+}
+
+.cm-guidelines__sep {
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  opacity: 0.55;
+  font-weight: 600;
 }
 
 .cm-guidelines__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  background: var(--kkoo-surface, var(--lh-surface, #fff));
-  border: 1px solid var(--kkoo-border-strong, var(--lh-border-strong, rgba(26, 26, 26, 0.14)));
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--kkoo-primary-text, #5C308F);
-  text-decoration: none;
-  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
 }
 
 .cm-guidelines__link:hover {
-  border-color: var(--lh-primary, #5c308f);
+  text-decoration-thickness: 2px;
 }
 
 .cm-note {
@@ -1112,8 +1130,8 @@ function formatRelativeTime(value: string) {
 
 .cm-pulse__item {
   display: grid;
-  gap: 0.35rem;
-  padding: 1.15rem 1.2rem;
+  gap: 0.45rem;
+  padding: 1.2rem 1.25rem;
   border-radius: 1.1rem;
   border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
   background: var(--lh-surface, #fff);
@@ -1121,21 +1139,22 @@ function formatRelativeTime(value: string) {
 
 .cm-pulse__item strong {
   font-family: var(--lh-font-display, 'Poppins', sans-serif);
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
   color: var(--lh-text, #1a1a1a);
 }
 
 .cm-pulse__item span {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
   color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
 }
 
-/* Clean Posting Tips */
+/* Clean Posting Tips — grid cards: number meta → title → body */
 .cm-tips {
   display: grid;
   gap: 1rem;
@@ -1153,31 +1172,35 @@ function formatRelativeTime(value: string) {
   grid-template-columns: auto 1fr;
   gap: 0.85rem;
   align-items: start;
-  padding: 1.15rem 1.25rem;
+  height: 100%;
+  padding: 1.2rem 1.25rem;
   border-radius: 1rem;
   background: var(--kkoo-surface, var(--lh-surface, #fff));
   border: 1px solid var(--kkoo-border, var(--lh-border, rgba(26, 26, 26, 0.08)));
 }
 
 .cm-tip__num {
-  font-size: 0.875rem;
-  font-weight: 800;
-  color: var(--kkoo-accent-text, #945200);
-  padding-top: 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
+  padding-top: 0.35rem;
 }
 
 .cm-tip strong {
   display: block;
-  font-size: 0.98rem;
-  font-weight: 800;
-  line-height: 1.3;
+  font-family: var(--lh-font-display, 'Poppins', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--kkoo-ink, var(--lh-text, #1A1423));
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.4rem;
 }
 
 .cm-tip p {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.55;
   color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
@@ -1333,13 +1356,12 @@ function formatRelativeTime(value: string) {
   text-decoration: underline;
 }
 
-/* Thread & moderation actions */
+/* Thread list & feature grid — meta → title → body → actions */
 .cm-threads {
   display: grid;
   gap: 1.25rem;
 }
 
-.cm-thread__top,
 .cm-reply__head {
   display: flex;
   flex-wrap: wrap;
@@ -1348,14 +1370,10 @@ function formatRelativeTime(value: string) {
   gap: 0.65rem;
 }
 
-.cm-thread__top {
-  margin-bottom: 0.7rem;
-}
-
 .cm-thread__meta,
-.cm-feature__head,
 .cm-feature__tags,
 .cm-feature__foot,
+.cm-feature__support,
 .cm-reply__meta {
   display: flex;
   flex-wrap: wrap;
@@ -1363,9 +1381,15 @@ function formatRelativeTime(value: string) {
   gap: 0.55rem;
 }
 
-.cm-feature__head {
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
+.cm-thread__meta,
+.cm-feature__tags {
+  margin-bottom: 0.55rem;
+}
+
+.cm-thread,
+.cm-feature {
+  display: grid;
+  align-content: start;
 }
 
 .cm-mod-actions {
@@ -1375,52 +1399,76 @@ function formatRelativeTime(value: string) {
   gap: 0.45rem;
 }
 
+.cm-mod-actions--foot {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
+}
+
 .cm-mod-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid var(--kkoo-border-strong, var(--lh-border-strong, rgba(26, 26, 26, 0.14)));
+  padding: 0.2rem 0;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  transition: color 160ms ease;
 }
 
 .cm-mod-btn:hover:not(:disabled) {
-  border-color: #dc2626;
   color: #dc2626;
-  background: color-mix(in srgb, #dc2626 7%, transparent);
 }
 
 .cm-reported-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, #10b981 16%, transparent);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
   color: #047857;
   font-size: 0.8125rem;
   font-weight: 700;
 }
 
-.cm-thread__title {
-  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-  line-height: 1.28;
+.cm-thread__title,
+.cm-feature__title {
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.55rem;
+  line-height: 1.22;
 }
 
-.cm-thread__body {
+.cm-thread__body,
+.cm-feature__body {
   margin: 0;
-  font-size: 0.96rem;
+  max-width: 62ch;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--kkoo-text-muted, var(--lh-text-muted, #4E455C));
   line-height: 1.6;
+}
+
+.cm-feature__foot {
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
+}
+
+.cm-feature__votes {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .cm-tag {
@@ -1514,12 +1562,6 @@ function formatRelativeTime(value: string) {
   border-top: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
 }
 
-.cm-feature__foot {
-  margin-top: 1.15rem;
-  justify-content: space-between;
-  gap: 0.85rem;
-}
-
 .cm-empty {
   padding: 1.75rem 1.5rem;
   border-radius: 1.1rem;
@@ -1542,6 +1584,12 @@ function formatRelativeTime(value: string) {
 }
 
 /* Dark mode polish */
+:global([data-bs-theme='dark']) .cm-guidelines {
+  background: color-mix(in srgb, var(--lh-surface, #1a1423) 92%, #000);
+  border-color: color-mix(in srgb, var(--lh-border, rgba(255, 255, 255, 0.12)) 100%, transparent);
+  border-left-color: var(--lh-accent, #f7a829);
+}
+
 :global([data-bs-theme='dark']) .cm-guidelines__icon {
   background: color-mix(in srgb, var(--lh-accent, #f7a829) 18%, transparent);
   color: var(--lh-accent, #f7a829);

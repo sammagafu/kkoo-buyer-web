@@ -134,6 +134,7 @@ export const buyerXpVerticalsFr = {
       wallet: { title: 'Mes paiements', subtitle: 'Mobile money & reçus' },
       payments: { title: 'Mes paiements', subtitle: 'Reçus WhatsApp' },
       rewards: { title: 'Récompenses', subtitle: 'Jusqu\'à 1 % · valable sur toute commande' },
+      'stamp-cards': { title: 'Cartes tampon', subtitle: 'Tampons boutique sur votre téléphone' },
       gamification: { title: 'XP & séries', subtitle: 'Succès' },
       'weekly-pass': { title: 'Pass hebdo', subtitle: 'Défis' },
       referral: { title: 'Parrainer', subtitle: 'Gagnez ensemble' },
@@ -609,6 +610,11 @@ export const buyerXpVerticalsFr = {
     pointsAmount: 'Points à retirer',
     phone: 'Numéro mobile money',
     cashValue: 'Vous recevez',
+  },
+  disputes: {
+    orderId: 'Commande',
+    pickOrder: 'Choisir une commande',
+    noOrders: 'Aucune commande à contester',
   },
   payments: {
     title: 'Mes paiements',
