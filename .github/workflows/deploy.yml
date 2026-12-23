@@ -59,7 +59,9 @@ jobs:
 
             cd "$COMPOSE_DIR"
             export BUYER_WEB_DIR="$BUYER_DIR"
-            docker compose -f docker-compose.prod.yml up -d --build web-buyer
+            # --no-deps: web-buyer depends_on api, and a full compose up can
+            # recreate the API container while the backend deploy is swapping it.
+            docker compose -f docker-compose.prod.yml up -d --no-deps --build web-buyer
 
             echo "Waiting for buyer on :5175…"
             for i in $(seq 1 45); do
