@@ -1970,12 +1970,6 @@ html[data-bs-theme='dark'] {
     border-color: var(--kkoo-border, rgba(235, 224, 255, 0.10));
   }
 
-  .lh-cookie__panel {
-    background: var(--kkoo-surface-raised, #201A2C);
-    border-color: var(--kkoo-border-strong, rgba(235, 224, 255, 0.18));
-    color: var(--kkoo-ink, #F5F2FA);
-  }
-
   .lh-footer__phone:hover,
   .lh-footer__phone:focus-visible {
     color: var(--kkoo-accent, #F7A829);
@@ -2013,11 +2007,6 @@ html[data-bs-theme='dark'] {
     strong {
       color: #1A1423;
     }
-  }
-
-  .lh-cookie__btn--ghost {
-    border-color: var(--kkoo-border-strong, rgba(235, 224, 255, 0.18));
-    color: var(--kkoo-ink, #F5F2FA);
   }
 }
 

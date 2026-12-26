@@ -315,7 +315,7 @@ export const legalDocuments = {
             items: [
               'Performance of a contract: creating your account, fulfilling orders, rides, and deliveries, operating Selcom escrow/settlement, and providing customer support.',
               'Legal obligation: complying with Tanzanian tax (TRA), accounting, anti-fraud, KYC/AML, consumer protection, and lawful regulatory or court orders.',
-              'Consent: optional marketing communications, non-essential cookies, device camera/photo access, push notifications, and location permissions (which you may withdraw at any time).',
+              'Consent: optional marketing communications, device camera/photo access, push notifications, and location permissions (which you may withdraw at any time).',
               'Legitimate & vital interests: maintaining platform security, preventing fraud and account takeover, enforcing Acceptable Use and Child Safety Standards, and protecting user safety during live trips.',
             ],
           },
@@ -417,7 +417,7 @@ export const legalDocuments = {
         blocks: [
           {
             type: 'p',
-            text: 'We use essential and optional cookies and local storage as detailed in our Cookie Policy (/cookie-policy). You can manage optional cookies through our consent banner and browser settings.',
+            text: 'We use essential cookies, browser storage, and our own usage statistics as detailed in our Cookie Policy (/cookie-policy). We do not use third-party advertising or cross-site tracking cookies.',
           },
         ],
       },
@@ -463,20 +463,24 @@ export const legalDocuments = {
           {
             type: 'ul',
             items: [
-              'Essential: keep you signed in, secure forms, remember language, and operate cart, checkout, and consent preferences. These are required for the site to function.',
+              'Essential: keep you signed in, protect social sign-in (Google, Apple, X) with short-lived security cookies, remember language, and operate cart and checkout. These are required for the site to function.',
               'Functional: remember choices such as city, light/dark theme, or recently viewed items to improve convenience.',
-              'Analytics: understand traffic, performance, and feature usage so we can improve the product (used only if you accept optional cookies where required).',
-              'Marketing: measure campaigns and attribute Share & Earn referrals where you have consented.',
+              'Usage statistics: record which pages are visited, using a random session ID that clears when you close the tab. This data stays on KkooApp servers and helps us improve performance and features.',
+              'Referrals: remember a Share & Earn code or the store you ordered from during your visit, so the right person or seller gets credit.',
             ],
+          },
+          {
+            type: 'p',
+            text: 'We do not use third-party advertising, social media, or cross-site tracking cookies.',
           },
         ],
       },
       {
-        title: '3. Cookie consent',
+        title: '3. Your choices',
         blocks: [
           {
             type: 'p',
-            text: `On first visit we display a cookie consent banner. Essential cookies run by default. Optional analytics and marketing cookies run only after you accept, or as otherwise allowed by law. You can reject optional cookies and change your mind at any time by clearing site data or emailing ${DPO_EMAIL}.`,
+            text: `Because we use only essential cookies, browser storage, and our own usage statistics, we do not show a cookie banner. If we add third-party analytics or advertising cookies, we will ask for your consent first and update this policy. You can clear site data in your browser at any time, or email ${DPO_EMAIL} with questions about our usage statistics.`,
           },
         ],
       },
@@ -494,7 +498,7 @@ export const legalDocuments = {
         blocks: [
           {
             type: 'p',
-            text: 'Some cookies or storage keys are set by vetted providers that help us with hosting, analytics, Selcom checkout, maps, or communications. Those providers process data under their own policies and our written contracts with them.',
+            text: 'When you use features from vetted providers, such as Selcom checkout, maps, or Google, Apple, or X sign-in, those providers may set their own cookies on their own sites. They process data under their own policies and our written contracts with them.',
           },
         ],
       },

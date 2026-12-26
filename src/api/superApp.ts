@@ -128,12 +128,17 @@ export interface MenuDisplayProduct {
 
 export interface MenuDisplaySlide {
   id?: string
-  kind?: 'single' | 'combo'
-  design?: 'spotlight' | 'editorial' | 'combo'
+  kind?: 'single' | 'combo' | 'media'
+  design?: 'spotlight' | 'editorial' | 'combo' | 'media'
   headline?: string
   subheadline?: string
   product?: MenuDisplayProduct
   products?: MenuDisplayProduct[]
+  /** Full-screen image or animated GIF (kind === 'media'). */
+  media_url?: string
+  caption?: string
+  /** Seconds this slide stays on screen; falls back to display.rotation_seconds. */
+  duration_seconds?: number
 }
 
 export interface MenuDisplayResponse {

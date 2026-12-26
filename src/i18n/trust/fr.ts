@@ -24,11 +24,6 @@ export default {
     megaNewsDesc: 'Mises à jour produit et annonces.',
     megaPressDesc: 'Kit média et contacts presse.',
     megaInvestorsDesc: 'Thèse et contact investisseurs.',
-    cookieTitle: 'Cookies sur KkooApp',
-    cookieBody:
-      'Nous utilisons des cookies essentiels pour faire fonctionner le site et des cookies optionnels pour améliorer le marketing et les analyses. Vous pouvez changer d’avis à tout moment.',
-    cookieAccept: 'Accepter',
-    cookieReject: 'Refuser les optionnels',
     downloadKicker: 'Apps',
     downloadTitle: 'Télécharger kkooApp',
     downloadLead: 'Testez sur Android ou iPhone.',

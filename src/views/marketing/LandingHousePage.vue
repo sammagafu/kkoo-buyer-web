@@ -29,7 +29,6 @@
       <LhCta />
     </main>
     <LhFooter />
-    <LhCookieConsent />
     <FloatingSupportWidget />
   </div>
 </template>
@@ -40,7 +39,6 @@ import { useRoute, useRouter } from 'vue-router'
 import LhHeader from '@/views/marketing/partials/house/LhHeader.vue'
 import LhHero from '@/views/marketing/partials/house/LhHero.vue'
 import LhFooter from '@/views/marketing/partials/house/LhFooter.vue'
-import LhCookieConsent from '@/views/marketing/partials/house/LhCookieConsent.vue'
 import FloatingSupportWidget from '@/components/support/FloatingSupportWidget.vue'
 import '@/assets/scss/pages/_landing-house-below.scss'
 

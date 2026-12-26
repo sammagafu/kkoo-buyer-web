@@ -18,13 +18,27 @@
         </div>
         <div class="menu-display__topbar-meta">
           <span class="menu-display__badge">{{ currentIndex + 1 }} / {{ slides.length }}</span>
-          <span class="menu-display__badge">{{ rotationSeconds }}s</span>
+          <span class="menu-display__badge">{{ currentSeconds }}s</span>
           <button type="button" class="menu-display__action" @click="enterFullscreen">Fullscreen</button>
         </div>
       </header>
 
       <main class="menu-display__viewport">
-        <section v-if="currentSlide?.kind !== 'combo'" class="menu-slide menu-slide--single" :class="`menu-slide--${currentSlide?.design || 'spotlight'}`">
+        <section v-if="currentSlide?.kind === 'media'" class="menu-slide menu-slide--media">
+          <img
+            v-if="mediaSlideUrl"
+            :key="mediaSlideUrl"
+            :src="mediaSlideUrl"
+            :alt="currentSlide?.caption || storeName"
+            class="menu-slide__media"
+            loading="eager"
+            @error="markImageFailed(mediaSlideUrl)"
+          />
+          <div v-else class="menu-slide__media menu-slide__media--placeholder">{{ currentSlide?.caption || storeName }}</div>
+          <p v-if="currentSlide?.caption" class="menu-slide__caption">{{ currentSlide.caption }}</p>
+        </section>
+
+        <section v-else-if="currentSlide?.kind !== 'combo'" class="menu-slide menu-slide--single" :class="`menu-slide--${currentSlide?.design || 'spotlight'}`">
           <div class="menu-slide__copy">
             <div class="menu-slide__kicker">{{ singleProduct?.category_name || 'Featured menu item' }}</div>
             <h1 class="menu-slide__title">{{ currentSlide?.headline || singleProduct?.title || storeName }}</h1>
@@ -46,6 +60,7 @@
               :alt="singleProduct?.title || 'Featured product'"
               img-class="menu-slide__image"
               lcp
+              @error="markImageFailed(singleProductImage)"
             />
             <div v-else class="menu-slide__image menu-slide__image--placeholder">
               {{ singleProduct?.title || 'Menu item' }}
@@ -64,7 +79,7 @@
 
           <div class="menu-slide__combo-grid">
             <article v-for="product in comboProducts" :key="product.id" class="combo-card">
-              <KkooMediaImg v-if="productImage(product)" :src="productImage(product)" media-slot="card" :alt="product.title || ''" img-class="combo-card__image" />
+              <KkooMediaImg v-if="productImage(product)" :src="productImage(product)" media-slot="card" :alt="product.title || ''" img-class="combo-card__image" @error="markImageFailed(productImage(product))" />
               <div v-else class="combo-card__image combo-card__image--placeholder">{{ product.title || 'Item' }}</div>
               <div class="combo-card__body">
                 <div class="combo-card__title">{{ product.title || 'Untitled item' }}</div>
@@ -88,7 +103,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { superAppApi, type MenuDisplayProduct, type MenuDisplayResponse, type MenuDisplaySlide } from '@/api/superApp'
-import { resolveAssetUrl } from '@/utils/assetUrl'
+import { resolveAssetUrl, sizedAssetUrl } from '@/utils/assetUrl'
 import KkooMediaImg from '@/components/kkoo/KkooMediaImg.vue'
 
 const route = useRoute()
@@ -105,7 +120,9 @@ const singleProduct = computed<MenuDisplayProduct | undefined>(() => currentSlid
 const comboProducts = computed<MenuDisplayProduct[]>(() => Array.isArray(currentSlide.value?.products) ? currentSlide.value?.products ?? [] : [])
 const display = computed(() => payload.value?.display ?? {})
 const storeName = computed(() => payload.value?.store?.business_name || 'Kkoo menu')
-const rotationSeconds = computed(() => Math.max(4, Number(display.value.rotation_seconds || 8)))
+const rotationSeconds = computed(() => Math.max(3, Number(display.value.rotation_seconds || 8)))
+const currentSeconds = computed(() => slideSeconds(currentSlide.value))
+const mediaSlideUrl = computed(() => mediaUrl(currentSlide.value))
 const singleProductImage = computed(() => productImage(singleProduct.value))
 const footerLine = computed(() => {
   if (payload.value?.display?.headline) return payload.value.display.headline
@@ -135,8 +152,16 @@ const screenStyle = computed(() => {
   }
 })
 
+const failedImages = ref(new Set<string>())
+
 function productImage(product?: MenuDisplayProduct) {
-  return resolveAssetUrl(product?.cover_image ?? '')
+  const url = resolveAssetUrl(product?.cover_image ?? '')
+  return url && !failedImages.value.has(url) ? url : null
+}
+
+function markImageFailed(url: string | null) {
+  if (!url || failedImages.value.has(url)) return
+  failedImages.value = new Set(failedImages.value).add(url)
 }
 
 function backgroundGradient(preset: string, fallback: string) {
@@ -152,17 +177,43 @@ function backgroundGradient(preset: string, fallback: string) {
   }
 }
 
+function slideSeconds(slide: MenuDisplaySlide | null | undefined) {
+  const seconds = Number(slide?.duration_seconds)
+  return Number.isFinite(seconds) && seconds > 0 ? Math.max(3, seconds) : rotationSeconds.value
+}
+
+function mediaUrl(slide: MenuDisplaySlide | null | undefined) {
+  if (slide?.kind !== 'media') return null
+  const url = resolveAssetUrl(slide.media_url ?? '')
+  return url && !failedImages.value.has(url) ? url : null
+}
+
+function slidePreloadUrl(slide: MenuDisplaySlide | undefined) {
+  if (!slide) return null
+  if (slide.kind === 'media') return mediaUrl(slide)
+  const url = productImage(slide.product ?? slide.products?.[0])
+  return url ? sizedAssetUrl(url, slide.kind === 'combo' ? 'card' : 'detail') : null
+}
+
+function preloadNextSlide() {
+  const count = slides.value.length
+  const url = slidePreloadUrl(slides.value[(currentIndex.value + 1) % count])
+  if (url) new Image().src = url
+}
+
 function startTicker() {
   stopTicker()
   if (slides.value.length <= 1) return
-  ticker = window.setInterval(() => {
+  preloadNextSlide()
+  ticker = window.setTimeout(() => {
     currentIndex.value = (currentIndex.value + 1) % slides.value.length
-  }, rotationSeconds.value * 1000)
+    startTicker()
+  }, currentSeconds.value * 1000)
 }
 
 function stopTicker() {
   if (ticker != null) {
-    window.clearInterval(ticker)
+    window.clearTimeout(ticker)
     ticker = null
   }
 }
@@ -316,6 +367,7 @@ onBeforeUnmount(() => {
 }
 
 .menu-slide__title {
+  color: inherit;
   font-size: clamp(2.6rem, 7vw, 6rem);
   line-height: 0.96;
   font-weight: 700;
@@ -416,6 +468,42 @@ onBeforeUnmount(() => {
 
 .combo-card__price {
   font-size: 1.2rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--screen-accent, #f0ddc7) 82%, white);
+}
+
+.menu-slide--media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.menu-slide__media {
+  max-width: 100%;
+  max-height: calc(100vh - 16rem);
+  object-fit: contain;
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px rgba(10, 6, 18, 0.35);
+}
+
+.menu-slide__media--placeholder {
+  display: grid;
+  place-items: center;
+  width: min(100%, 60rem);
+  aspect-ratio: 16 / 9;
+  padding: 2rem;
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 700;
+  background: rgba(255, 248, 240, 0.08);
+}
+
+.menu-slide__caption {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
   font-weight: 700;
   color: color-mix(in srgb, var(--screen-accent, #f0ddc7) 82%, white);
 }

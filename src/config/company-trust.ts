@@ -125,5 +125,3 @@ export const coverageCities: readonly CoverageCountryGroup[] = [
     ],
   },
 ]
-
-export const COOKIE_CONSENT_KEY = 'kkoo_cookie_consent_v1'

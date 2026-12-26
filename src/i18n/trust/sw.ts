@@ -24,11 +24,6 @@ export default {
     megaNewsDesc: 'Sasisho za bidhaa na matangazo.',
     megaPressDesc: 'Vifaa vya media na mawasiliano.',
     megaInvestorsDesc: 'Thesis na mawasiliano ya wawekezaji.',
-    cookieTitle: 'Vidakuzi kwenye KkooApp',
-    cookieBody:
-      'Tunatumia vidakuzi muhimu kuendesha tovuti na vidakuzi vya hiari kuboresha uuzaji na analytics. Unaweza kubadilisha maamuzi yako wakati wowote.',
-    cookieAccept: 'Kubali',
-    cookieReject: 'Kataa vya hiari',
     downloadKicker: 'Programu',
     downloadTitle: 'Pakua KkooApp',
     downloadLead: 'Jaribu kwenye Android au iPhone.',
