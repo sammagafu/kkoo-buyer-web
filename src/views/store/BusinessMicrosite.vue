@@ -225,9 +225,6 @@
                 Clear filters
               </button>
             </div>
-            <div class="menu-layout-controls">
-              <span class="menu-layout-label">Catalog</span>
-            </div>
           </div>
 
           <!-- Categories (compact when many) -->
@@ -275,7 +272,7 @@
                 +{{ categoriesWithCounts.length - prominentCategories.length }} more
               </button>
             </div>
-            <div v-if="showCategoryPicker || !hasManyCategories" class="menu-category-picker">
+            <div v-if="hasManyCategories && showCategoryPicker" class="menu-category-picker">
               <div class="menu-category-search-wrap">
                 <Icon icon="solar:magnifier-bold" class="menu-category-search-icon" />
                 <input
@@ -456,6 +453,8 @@ import { setAttributionSource } from '@/composables/useAttributionSource'
 import { resolveAssetUrl } from '@/utils/assetUrl'
 import { storeSlugFromHostname } from '@/utils/storePublicUrl'
 import { sanitizePersonalHtml } from '@/utils/sanitizePersonalHtml'
+import { useLayoutStore } from '@/stores/layout'
+import { applyDocumentTheme } from '@/helpers/theme'
 
 /** Menu item with optional category for filtering (restaurant = from category; grocery = from product). */
 interface MenuItem extends StorePublicProduct {
@@ -495,21 +494,14 @@ onMounted(() => {
   void loadCart()
 })
 
-const MICROSITE_THEME_KEY = 'kkoo_microsite_theme'
-function getInitialMicrositeTheme(): 'light' | 'dark' {
-  try {
-    return localStorage.getItem(MICROSITE_THEME_KEY) === 'dark' ? 'dark' : 'light'
-  } catch {
-    return 'light'
-  }
-}
-const micrositeTheme = ref<'light' | 'dark'>(getInitialMicrositeTheme())
+const layoutStore = useLayoutStore()
+const micrositeTheme = computed<'light' | 'dark'>(() => (layoutStore.layout.theme === 'dark' ? 'dark' : 'light'))
 function toggleMicrositeTheme(): void {
-  micrositeTheme.value = micrositeTheme.value === 'light' ? 'dark' : 'light'
-  try {
-    localStorage.setItem(MICROSITE_THEME_KEY, micrositeTheme.value)
-  } catch {}
+  layoutStore.setTheme(micrositeTheme.value === 'light' ? 'dark' : 'light')
 }
+onMounted(() => {
+  applyDocumentTheme(micrositeTheme.value)
+})
 
 const store = computed(() => payload.value?.store ?? {})
 const storefrontTheme = computed(() => payload.value?.storefront_theme ?? {})
@@ -1097,6 +1089,14 @@ onMounted(load)
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.82);
 }
+.microsite-welcome {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+}
+.microsite-personal,
+.microsite-personal :deep(*) {
+  color: rgba(255, 255, 255, 0.86);
+}
 .microsite-header__cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -1643,7 +1643,7 @@ onMounted(load)
   padding: 0.85rem 1rem;
   border-radius: 1rem;
   border: 1px solid var(--microsite-border);
-  background: color-mix(in srgb, var(--microsite-surface, #fff) 92%, var(--microsite-primary, #5C308F) 8%);
+  background: var(--microsite-surface, #fff);
 }
 .menu-filters-head {
   display: flex;
