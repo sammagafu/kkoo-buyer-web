@@ -137,10 +137,10 @@ html:not([data-bs-theme='dark']) {
   }
 }
 
-// Dark mode: gold for readable accents; purple is reserved for fills
+// Dark mode: lilac for actions and focus. Gold stays a highlight.
 html[data-bs-theme='dark'],
 html.theme-dark {
-  --#{$prefix}input-focus-border-color: #{$kkoo-secondary};
+  --#{$prefix}input-focus-border-color: #b794f0;
 
   .alert-info {
     --#{$prefix}alert-color: #{tint-color($kkoo-primary-light, 20%)};
@@ -150,39 +150,38 @@ html.theme-dark {
 
   .text-primary,
   .link-primary {
-    color: $kkoo-secondary !important;
+    color: #d4b4f7 !important;
   }
 
   .text-info,
   .text-info-emphasis {
-    color: $kkoo-secondary !important;
+    color: #d4b4f7 !important;
   }
 
-  // Outline / ghost labels were locked to dark purple ink — invisible on dark canvas
   .btn-outline-primary {
-    --#{$prefix}btn-color: #{$kkoo-secondary};
-    --#{$prefix}btn-border-color: #{$kkoo-secondary};
-    --#{$prefix}btn-hover-color: #{$kkoo-primary-dark};
-    --#{$prefix}btn-hover-bg: #{$kkoo-secondary};
-    --#{$prefix}btn-hover-border-color: #{$kkoo-secondary};
-    --#{$prefix}btn-active-color: #{$kkoo-primary-dark};
-    --#{$prefix}btn-active-bg: #{$kkoo-secondary};
-    --#{$prefix}btn-active-border-color: #{$kkoo-secondary};
-    --#{$prefix}btn-disabled-color: #{rgba($kkoo-secondary, 0.45)};
-    --#{$prefix}btn-disabled-border-color: #{rgba($kkoo-secondary, 0.35)};
+    --#{$prefix}btn-color: #d4b4f7;
+    --#{$prefix}btn-border-color: #b794f0;
+    --#{$prefix}btn-hover-color: #fff;
+    --#{$prefix}btn-hover-bg: #5c308f;
+    --#{$prefix}btn-hover-border-color: #5c308f;
+    --#{$prefix}btn-active-color: #fff;
+    --#{$prefix}btn-active-bg: #5c308f;
+    --#{$prefix}btn-active-border-color: #5c308f;
+    --#{$prefix}btn-disabled-color: rgba(212, 180, 247, 0.45);
+    --#{$prefix}btn-disabled-border-color: rgba(183, 148, 240, 0.35);
   }
 
   .btn-outline-secondary {
-    --#{$prefix}btn-color: #{$kkoo-secondary};
-    --#{$prefix}btn-border-color: #{rgba($kkoo-secondary, 0.55)};
-    --#{$prefix}btn-hover-color: #{$kkoo-primary-dark};
-    --#{$prefix}btn-hover-bg: #{$kkoo-secondary};
-    --#{$prefix}btn-hover-border-color: #{$kkoo-secondary};
-    --#{$prefix}btn-active-color: #{$kkoo-primary-dark};
-    --#{$prefix}btn-active-bg: #{$kkoo-secondary};
-    --#{$prefix}btn-active-border-color: #{$kkoo-secondary};
-    --#{$prefix}btn-disabled-color: #{rgba($kkoo-secondary, 0.45)};
-    --#{$prefix}btn-disabled-border-color: #{rgba($kkoo-secondary, 0.3)};
+    --#{$prefix}btn-color: #ede9f5;
+    --#{$prefix}btn-border-color: rgba(237, 233, 245, 0.28);
+    --#{$prefix}btn-hover-color: #fff;
+    --#{$prefix}btn-hover-bg: #5c308f;
+    --#{$prefix}btn-hover-border-color: #5c308f;
+    --#{$prefix}btn-active-color: #fff;
+    --#{$prefix}btn-active-bg: #5c308f;
+    --#{$prefix}btn-active-border-color: #5c308f;
+    --#{$prefix}btn-disabled-color: rgba(237, 233, 245, 0.45);
+    --#{$prefix}btn-disabled-border-color: rgba(237, 233, 245, 0.2);
   }
 
   .btn-secondary {
@@ -206,33 +205,32 @@ html.theme-dark {
   .wrapper .main-nav .nav-link.active .nav-icon,
   .wrapper .side-nav .nav-link.active .nav-icon,
   .wrapper .vertical-menu .nav-link.active .nav-icon {
-    color: $kkoo-secondary !important;
+    color: #ede9f5 !important;
   }
 
   .wrapper .main-nav .nav-link.active,
   .wrapper .side-nav .nav-link.active,
   .wrapper .vertical-menu .nav-link.active {
-    background-color: rgba($kkoo-secondary, 0.18) !important;
+    background-color: rgba(92, 48, 143, 0.45) !important;
   }
 
   .wrapper .page-link {
-    color: $kkoo-secondary;
+    color: #d4b4f7;
 
     &:hover {
-      color: tint-color($kkoo-secondary, 12%);
+      color: #ede9f5;
     }
   }
 
   .dropdown-item.active,
   .dropdown-item:active {
-    background-color: rgba($kkoo-secondary, 0.16);
-    color: $kkoo-secondary;
+    background-color: #5c308f;
+    color: #fff;
   }
 
-  // Soft purple chips keep gold numbers/icons readable
   .bg-soft-primary,
   .text-bg-primary-subtle {
-    color: $kkoo-secondary !important;
+    color: #d4b4f7 !important;
   }
 }
 
@@ -344,7 +342,7 @@ html.theme-dark {
   .side-nav .nav-link.active,
   .vertical-menu .nav-link.active {
     background-color: var(--#{$prefix}main-nav-item-active-bg, #{rgba($kkoo-primary, 0.08)});
-    border-inline-start: 3px solid $kkoo-accent;
+    border-inline-start: 3px solid #5c308f;
   }
 
   .main-nav .nav-link.active .nav-icon,

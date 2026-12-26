@@ -2643,6 +2643,7 @@ export default {
     aboutBrand: 'KkooApp',
     aboutTitle: 'Built for Dar es Salaam first.',
     aboutLead: 'Protected local shopping, fast & affordable delivery, 10% cheaper cashless rides, and free storefronts for Tanzanian merchants.',
+    aboutMedicine: 'KkooApp does not sell medicine, pharmacy products, or prescriptions. Medicine ordering, pharmacy stores, medicine reminders, and prescription upload have been removed.',
     aboutImageAlt: 'KkooApp local commerce and delivery across Dar es Salaam',
     aboutBadgeLabel: 'Headquarters',
     aboutBadgeTitle: '4th Floor, Togo Tower · Dar es Salaam',

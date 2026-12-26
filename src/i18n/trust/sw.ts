@@ -51,6 +51,8 @@ export default {
     aboutTitle: 'Imejengwa Dar es Salaam.',
     aboutLead:
       'KkooApp inaunganisha wanunuzi, wauzaji na wapelekaji kwenye jukwaa moja — dhamana ya kurudishiwa pesa ndani ya saa 24 kwa kila agizo linalostahili.',
+    aboutMedicine:
+      'KkooApp haiuzi dawa, bidhaa za duka la dawa, wala dawa za maagizo. Kuagiza dawa, maduka ya dawa, vikumbusho vya dawa, na kupakia maagizo ya daktari vimeondolewa.',
     aboutImageAlt: 'Kutuma na kusogeza bidhaa mjini kupitia KkooApp',
     aboutBadgeLabel: 'Makao makuu',
     aboutBadgeTitle: 'Dar es Salaam',

@@ -57,22 +57,20 @@ html[data-bs-theme="dark"],
     // Heading & link variables
     --#{$prefix}headings-color:                 #{$body-color-dark};
     --#{$prefix}link-color:                     #D4B4F7;
-    --#{$prefix}link-hover-color:               #F9B84A;
+    --#{$prefix}link-hover-color:               #D4B4F7;
 
     --#{$prefix}input-border-color:             rgba(235, 224, 255, 0.18);
     --#{$prefix}input-focus-border-color:       #D4B4F7;
 
-    /* Icons gold in dark mode (sidebar, topbar, and general) */
-    --#{$prefix}icon-color-dark:                #F9B84A;
+    --#{$prefix}icon-color-dark:                #ede9f5;
 }
 
-/* Dark mode: force orange color on icons (Iconify / nav icons) */
 html[data-bs-theme="dark"] {
     .main-nav .nav-icon,
     .main-nav .nav-link .nav-icon,
     .main-nav .nav-icon iconify-icon,
     .main-nav .nav-icon svg {
-        color: $kkoo-secondary !important;
+        color: inherit !important;
     }
     .main-nav .nav-icon svg {
         fill: currentColor;
@@ -80,13 +78,13 @@ html[data-bs-theme="dark"] {
     .main-nav .nav-link:hover .nav-icon,
     .main-nav .nav-link.active .nav-icon,
     .main-nav .nav-link.show .nav-icon {
-        color: $kkoo-secondary !important;
+        color: inherit !important;
     }
     .topbar .topbar-button,
     .topbar .topbar-button iconify-icon,
     .topbar .topbar-button svg,
     .topbar .topbar-item iconify-icon {
-        color: $kkoo-secondary !important;
+        color: var(--#{$prefix}topbar-item-color) !important;
     }
     .topbar .topbar-button svg {
         fill: currentColor;
@@ -94,15 +92,9 @@ html[data-bs-theme="dark"] {
     .topbar .topbar-button:hover,
     .topbar .topbar-button.show.active,
     .topbar .topbar-button:active {
-        color: $kkoo-secondary !important;
+        color: var(--#{$prefix}topbar-item-color) !important;
     }
     /* Dashboard and card stat icons */
-    .dashboard-stat-card .stat-card-icon-wrap iconify-icon,
-    .dashboard-stat-card .stat-card-icon-wrap svg,
-    .dashboard-stat-card .stat-card-icon,
-    .stat-card-icon-wrap iconify-icon {
-        color: $kkoo-secondary !important;
-    }
     .dashboard-stat-card .stat-card-icon-wrap svg {
         fill: currentColor;
     }
@@ -140,11 +132,10 @@ html[data-bs-theme="dark"] {
         color: #C2B8D1 !important;
     }
 
-    /* Seller profile edit: crisp gold links in dark mode */
     .seller-profile-page a:not(.btn) {
-        color: #F9B84A;
+        color: #D4B4F7;
         &:hover {
-            color: #D4B4F7;
+            color: #ede9f5;
         }
     }
 }
@@ -167,9 +158,9 @@ html[data-menu-color="dark"] {
     --#{$prefix}main-nav-bg:                               #{$kkoo-primary-dark};
     --#{$prefix}main-nav-item-color:                       rgba(255, 255, 255, 0.78);
     --#{$prefix}main-nav-item-hover-bg:                    rgba(255, 255, 255, 0.08);
-    --#{$prefix}main-nav-item-hover-color:                 #{$kkoo-secondary};
-    --#{$prefix}main-nav-item-active-bg:                    #{rgba($kkoo-secondary, 0.16)};
-    --#{$prefix}main-nav-item-active-color:               #{$kkoo-secondary};
+    --#{$prefix}main-nav-item-hover-color:                 #ffffff;
+    --#{$prefix}main-nav-item-active-bg:                    rgba(255, 255, 255, 0.12);
+    --#{$prefix}main-nav-item-active-color:               #ffffff;
     --#{$prefix}main-nav-border-color:                     rgba(255, 255, 255, 0.1);
 }
 
@@ -181,9 +172,9 @@ html[data-bs-theme="dark"][data-menu-color="light"] {
     --#{$prefix}main-nav-bg:                               #171220;
     --#{$prefix}main-nav-item-color:                        #F5F2FA;
     --#{$prefix}main-nav-item-hover-bg:                    #292238;
-    --#{$prefix}main-nav-item-hover-color:                  #F9B84A;
-    --#{$prefix}main-nav-item-active-bg:                    #{rgba($kkoo-secondary, 0.18)};
-    --#{$prefix}main-nav-item-active-color:                #F9B84A;
+    --#{$prefix}main-nav-item-hover-color:                  #ffffff;
+    --#{$prefix}main-nav-item-active-bg:                    rgba(92, 48, 143, 0.45);
+    --#{$prefix}main-nav-item-active-color:                #ffffff;
     --#{$prefix}main-nav-border-color:                     rgba(235, 224, 255, 0.10);
 }
 

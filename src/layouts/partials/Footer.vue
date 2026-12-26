@@ -17,7 +17,7 @@
               :title="apiStatus === 'ok' ? 'Backend reachable' : apiStatus === 'error' ? 'Backend unreachable' : 'Checking…'"
             >
               <span class="footer__api-dot" aria-hidden="true" />
-              {{ apiStatus === 'ok' ? 'API connected' : apiStatus === 'error' ? 'API unavailable' : 'Checking API…' }}
+              {{ apiStatus === 'ok' ? 'Server connected' : apiStatus === 'error' ? 'Can’t reach the server' : 'Checking connection…' }}
             </span>
           </p>
         </div>

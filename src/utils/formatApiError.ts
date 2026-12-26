@@ -40,6 +40,11 @@ export function formatApiError(
     }
     if (msg.toLowerCase().includes('promotion') && msg.toLowerCase().includes('not found')) return "This promotion doesn't exist or was deleted."
     if (msg.trim().startsWith('{') && msg.includes('error') && msg.includes('not found')) return "This promotion doesn't exist or was deleted."
+    if (/request failed with status code \d+/i.test(msg) || lowerMsg.includes('status code')) {
+      return fallback === 'Something went wrong'
+        ? 'We could not load this right now. Try again.'
+        : fallback
+    }
     return msg || fallback
   }
   const parts: string[] = []
@@ -97,6 +102,15 @@ export function formatApiError(
     message = 'This promotion doesn’t exist or was deleted.'
   } else if (String(message).trim().startsWith('{') && lower.includes('error') && lower.includes('not found')) {
     message = "This promotion doesn't exist or was deleted."
+  } else if (
+    lower.includes('network error') ||
+    lower.includes('timeout') ||
+    lower.includes('failed to fetch') ||
+    lower.includes('err_network')
+  ) {
+    message = 'Check your internet connection and try again.'
+  } else if (/request failed with status code \d+/i.test(message) || lower.includes('status code')) {
+    message = fallback === 'Something went wrong' ? 'We could not load this right now. Try again.' : fallback
   }
   return message
 }

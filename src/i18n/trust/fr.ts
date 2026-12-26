@@ -51,6 +51,8 @@ export default {
     aboutTitle: 'Construit à Dar.',
     aboutLead:
       'Acheteurs, vendeurs et livreurs sur une seule plateforme — avec remboursement 24 h sur chaque commande éligible.',
+    aboutMedicine:
+      'KkooApp ne vend pas de médicaments, de produits de pharmacie ni d’ordonnances. La commande de médicaments, les pharmacies, les rappels de médicaments et le téléversement d’ordonnances ont été retirés.',
     aboutImageAlt: 'Envoyer et faire circuler des biens en ville avec KkooApp',
     aboutBadgeLabel: 'Siège',
     aboutBadgeTitle: 'Dar es Salaam',

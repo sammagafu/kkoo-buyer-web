@@ -22,6 +22,7 @@
             <p class="about-open__brand">{{ t('trust.aboutBrand') }}</p>
             <h1 id="about-hero-title" class="about-open__title">{{ t('trust.aboutTitle') }}</h1>
             <p class="about-open__lead">{{ t('trust.aboutLead') }}</p>
+            <p class="about-open__note">{{ t('trust.aboutMedicine') }}</p>
             <div class="about-open__cta">
               <LhButton as="router-link" :to="buyerRoutes.marketplace" variant="primary" size="lg" with-well>
                 {{ t('trust.aboutCtaShop') }}
@@ -383,6 +384,14 @@ const featuredCities = computed<CoverageCity[]>(() => {
   color: var(--kkoo-ink, var(--lh-text, #1A1423));
   text-shadow: 0 1px 0 color-mix(in srgb, var(--lh-bg, #f2f2f2) 70%, transparent);
   animation: about-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+.about-open__note {
+  margin: 0.7rem 0 0;
+  max-width: 40rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--kkoo-ink, var(--lh-text, #1A1423));
 }
 
 .about-open__cta {
@@ -950,6 +959,7 @@ const featuredCities = computed<CoverageCity[]>(() => {
   .about-open__brand,
   .about-open__title,
   .about-open__lead,
+  .about-open__note,
   .about-open__cta,
   .about-pulse__board li[data-status='live'] .about-pulse__dot,
   .about-rail__list li {

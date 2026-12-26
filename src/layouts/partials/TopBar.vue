@@ -2,7 +2,7 @@
   <header class="topbar">
     <b-container fluid>
       <div class="navbar-header">
-        <div class="d-flex align-items-center gap-2">
+        <div class="topbar-cluster topbar-cluster--start">
           <!-- Menu Toggle Button -->
           <div class="topbar-item">
             <button type="button" class="button-toggle-menu topbar-button">
@@ -25,7 +25,7 @@
           </form>
         </div>
 
-        <div class="d-flex align-items-center gap-1">
+        <div class="topbar-cluster topbar-cluster--end">
           <router-link
             :to="{ name: 'buyer.messages' }"
             class="topbar-item topbar-button position-relative d-inline-flex align-items-center justify-content-center text-decoration-none"
@@ -413,7 +413,8 @@ html[data-bs-theme="dark"] .topbar-profile-progress-bar-wrap :deep(.progress-bar
   background-color: var(--bs-secondary);
 }
 .topbar-user-trigger {
-  border-radius: 999px;
+  border-radius: 10px;
+  box-shadow: none;
   padding-left: 0.35rem;
   padding-right: 0.5rem;
 }

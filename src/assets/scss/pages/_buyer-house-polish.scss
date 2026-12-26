@@ -214,15 +214,17 @@
 }
 
 .buyer-mhome-header__location {
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--kkoo-surface, var(--buyer-surface));
   border: 1px solid var(--kkoo-border, var(--buyer-border));
+  box-shadow: none;
 }
 
 .buyer-mhome-header__menu,
 .buyer-mhome-header__notify {
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid var(--kkoo-border, var(--buyer-border));
+  box-shadow: none;
 }
 
 .buyer-mhome-greeting {
@@ -518,9 +520,6 @@
   .buyer-page-head__action,
   .buyer-page-head__back,
   .buyer-mhome-header__badge,
-  .buyer-mhome-header__location,
-  .buyer-mhome-header__menu,
-  .buyer-mhome-header__notify,
   .buyer-float-action__badge,
   .buyer-side-nav__badge,
   .menu-filter-pill,
@@ -551,11 +550,18 @@ html.theme-dark {
       color: var(--buyer-ink);
     }
 
+    .buyer-mhome-header__menu,
+    .buyer-mhome-header__notify,
+    .buyer-mhome-header__location {
+      border-radius: 10px;
+      box-shadow: none;
+    }
+
     .buyer-section-head__action:hover,
     .buyer-page-head__action:hover {
-      background: rgba(247, 168, 41, 0.16);
-      color: var(--kkoo-accent, #f7a829);
-      border-color: rgba(247, 168, 41, 0.4);
+      background: rgba(92, 48, 143, 0.28);
+      color: #ede9f5;
+      border-color: rgba(183, 148, 240, 0.4);
     }
 
     .buyer-venue__chip {
@@ -565,9 +571,9 @@ html.theme-dark {
     }
 
     .buyer-venue__chip--primary {
-      background: rgba(247, 168, 41, 0.18);
-      border-color: rgba(247, 168, 41, 0.45);
-      color: var(--kkoo-accent, #f7a829);
+      background: rgba(92, 48, 143, 0.35);
+      border-color: rgba(183, 148, 240, 0.4);
+      color: #ede9f5;
     }
 
     .buyer-status-pill {
@@ -592,9 +598,9 @@ html.theme-dark {
 
     .buyer-filter-chip--active,
     .buyer-category-pill--active {
-      background: rgba(247, 168, 41, 0.2);
-      border-color: rgba(247, 168, 41, 0.45);
-      color: var(--kkoo-accent, #f7a829);
+      background: rgba(92, 48, 143, 0.4);
+      border-color: rgba(183, 148, 240, 0.45);
+      color: #ede9f5;
     }
 
     .buyer-stat-card__value,
@@ -608,15 +614,15 @@ html.theme-dark {
     .btn-outline-primary,
     .btn-outline-secondary,
     .btn-link {
-      color: var(--kkoo-accent, #f7a829) !important;
-      border-color: rgba(247, 168, 41, 0.45);
+      color: #d4b4f7 !important;
+      border-color: rgba(183, 148, 240, 0.45);
     }
 
     .btn-outline-primary:hover,
     .btn-outline-secondary:hover {
-      background: rgba(247, 168, 41, 0.18);
-      color: var(--kkoo-accent, #f7a829) !important;
-      border-color: var(--kkoo-accent, #f7a829);
+      background: #5c308f;
+      color: #fff !important;
+      border-color: #5c308f;
     }
 
     .btn-primary {
