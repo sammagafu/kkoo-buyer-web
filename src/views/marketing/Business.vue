@@ -54,7 +54,7 @@
       :lead="t('businessPage.businessTypes.copy')"
       head-mega
     >
-      <MkProcessGrid :items="businessTypeItems" />
+      <MkProcessGrid :items="businessTypeItems" :numbered="false" />
     </MkSection>
 
     <MkSection
@@ -140,12 +140,18 @@ const operatingFlowItems = computed(() =>
   })),
 )
 
+const businessTypeIcons: Record<string, string> = {
+  restaurant: 'solar:chef-hat-linear',
+  store: 'solar:cart-large-2-linear',
+  retail: 'solar:bag-3-linear',
+}
+
 const businessTypeItems = computed(() =>
   ['restaurant', 'store', 'retail'].map((key) => ({
     key,
     title: t(`businessPage.businessTypes.${key}.title`),
     copy: t(`businessPage.businessTypes.${key}.copy`),
-    icon: 'solar:shop-linear',
+    icon: businessTypeIcons[key],
   })),
 )
 
@@ -159,9 +165,9 @@ const faqs = computed(() =>
 
 <style scoped>
 .ex-signin {
+  width: min(100% - (var(--lh-page-pad, 1rem) * 2), var(--lh-content-max, 75rem));
   margin: 0 auto;
-  padding: 0.25rem clamp(1rem, 4vw, 2rem) clamp(1.5rem, 4vw, 2.5rem);
-  max-width: var(--lh-content-max, 72rem);
+  padding: 1.25rem 0 0;
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--lh-text-muted, rgba(26, 26, 26, 0.62));
@@ -179,19 +185,24 @@ const faqs = computed(() =>
 
 .mk-faq {
   display: grid;
-  max-width: 44rem;
-  border-top: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
+  gap: 0.75rem;
 }
 
 .mk-faq details {
-  border-bottom: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
-  padding: 1.1rem 0;
+  border-radius: 1rem;
+  border: 1px solid var(--lh-border, rgba(26, 26, 26, 0.08));
+  background: var(--lh-surface, #fff);
 }
 
 .mk-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem;
   cursor: pointer;
   font-family: var(--lh-font-display, var(--kkoo-font-display));
-  font-weight: 700;
+  font-weight: 600;
   color: var(--lh-text, #1a1a1a);
   list-style: none;
 }
@@ -200,9 +211,34 @@ const faqs = computed(() =>
   display: none;
 }
 
+.mk-faq summary::after {
+  content: '+';
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, #5c308f 10%, transparent);
+  color: #5c308f;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.mk-faq details[open] summary::after {
+  content: '−';
+}
+
 .mk-faq p {
-  margin: 0.75rem 0 0;
+  margin: 0;
+  padding: 0 1.35rem 1.2rem;
   line-height: 1.65;
   color: var(--lh-text-muted, rgba(26, 26, 26, 0.62));
+}
+
+:root[data-bs-theme='dark'] .mk-faq summary::after {
+  background: rgba(183, 148, 240, 0.14);
+  color: #d4b4f7;
 }
 </style>

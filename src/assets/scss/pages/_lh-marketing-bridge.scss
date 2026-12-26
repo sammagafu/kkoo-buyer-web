@@ -304,6 +304,12 @@
     background: color-mix(in srgb, var(--lh-bg, var(--kkoo-canvas, #F7F3EE)) 92%, var(--lh-text, var(--kkoo-ink, #1A1423)) 8%);
   }
 
+  section.mk-band.lp-section {
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    border-radius: var(--lh-radius-shell, 1.5rem);
+    background: color-mix(in srgb, #5c308f 5%, var(--lh-bg, var(--kkoo-canvas, #F7F3EE)));
+  }
+
   .mk-cta,
   .se-cta-shell,
   .cta-shell {

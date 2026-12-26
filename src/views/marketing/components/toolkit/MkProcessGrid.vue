@@ -5,7 +5,7 @@
       :key="item.key ?? item.title"
       class="lh-process-card"
     >
-      <span class="lh-process-card__num" aria-hidden="true">{{ formatIndex(index) }}</span>
+      <span v-if="numbered" class="lh-process-card__num" aria-hidden="true">{{ formatIndex(index) }}</span>
       <span v-if="item.icon" class="lh-process-card__icon" aria-hidden="true">
         <Icon :icon="item.icon" width="20" height="20" />
       </span>
@@ -25,9 +25,13 @@ export type MkProcessItem = {
   icon?: string
 }
 
-defineProps<{
-  items: MkProcessItem[]
-}>()
+withDefaults(
+  defineProps<{
+    items: MkProcessItem[]
+    numbered?: boolean
+  }>(),
+  { numbered: true },
+)
 
 function formatIndex(index: number) {
   return String(index + 1).padStart(2, '0')
